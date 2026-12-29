@@ -16,6 +16,7 @@
  ["afterlight","Afterlight","Checks","Investigate six missing frames in a lighthouse animation and compare three repairs."],
  ["pitch-clock","Pitch Clock","Tools","Rehearse a one-minute presentation with editable prompts and a timer that pauses when you leave."],
  ["parallax","Parallax","Checks","Recheck a performance claim when one workload disagrees with the headline result.","parallax/Parallax.html"],
+ ["tide","Tide","Learn","Compare the whole set of invented estimates with the smaller set that a reader sees."],
  ["eventfile","Eventfile","Tools","Read fictional event notices and separate an admission decision from a travel grant."],
  ["encore-seating","Encore","Planning","Fit groups on a standby list into separated seats. Compare three ways to make the call."],
  ["gapline","Gapline","Travel","Walk a fictional campus between classes and find a schedule that leaves enough time.","gapline/"],

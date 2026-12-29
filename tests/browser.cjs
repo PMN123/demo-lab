@@ -50,6 +50,10 @@ async function interact(page, slug) {
     await page.locator('#toggle').click();
     await page.getByText('Pause',{exact:true}).click();
     assert.match(await page.locator('#toggle').innerText(),/Resume/);
+  } else if(slug==='tide'){
+    assert.equal(await page.locator('#all-pct').innerText(),'20.9%');
+    await page.locator('#effect').selectOption('interaction');
+    assert.equal(await page.locator('#reported-pct').innerText(),'31.6%');
   } else if(slug==='cuecheck'){
     assert.match(await page.locator('#summary').innerText(),/3 cues/);
     await page.getByRole('button',{name:'Fix timing',exact:true}).click();
