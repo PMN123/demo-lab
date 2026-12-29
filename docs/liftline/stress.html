@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'">
+  <title>Liftline · Stress test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+    <rect width="34" height="34" rx="9" fill="#c5f77d"/>
+    <path d="M10 24V8m-5 5 5-5 5 5m9-3v16m-5-5 5 5 5-5" fill="none" stroke="#17281f" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>Liftline</div>
+  <nav aria-label="Liftline views"><a href="index.html">Review desk</a><a href="lab.html">Simulation</a><a href="evidence.html">Outage replay</a><a aria-current="page" href="stress.html">Stress test</a></nav>
+  <div class="controls"><span class="sim">Synthetic data</span></div>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <div class="eyebrow">Synthetic test bench · 08:15</div>
+      <h1>Which routes fail?</h1>
+      <p>Replay a single faulty lift report across every transfer. Compare errors and missed trips under three rules.</p>
+    </div>
+  </section>
+  <section class="layout">
+    <article class="card story">
+      <div class="row"><h2>Trip groups</h2><span id="n" class="pill"></span></div>
+      <div id="plot"></div>
+      <p id="trade" aria-live="polite"></p>
+      <div class="scroll" id="metrics"></div>
+      <p class="footnote">Wrong means the proposed path uses a failed lift. Deferred means the system offers no timely path even though one exists. Unavailable means it offers none and none fits.</p>
+    </article>
+    <article class="card decision test">
+      <label class="eyebrow" for="fault">Inspect a failure</label>
+      <select id="fault"></select>
+      <div id="record" aria-live="polite"></div>
+    </article>
+    <article class="card story">
+      <h2>What the rules trust</h2>
+      <dl>
+        <dt>Last signal</dt><dd>Keep the latest sensor reading indefinitely. Assume a missing signal means open.</dd>
+        <dt>Fresh signal</dt><dd>Require one unambiguous sensor reading within 30 minutes. Ignore the text.</dd>
+        <dt>Liftline</dt><dd>Also require the classifier and note checks to support the sensor. Any uncertainty removes the lift from the route search.</dd>
+      </dl>
+    </article>
+    <article class="card story">
+      <h2>Why errors remain</h2>
+      <p>Compare “Confirmed in service” with “Unreported failure after both checks.” The evidence is identical. Only the test label changes. Another observation is needed to tell them apart.</p>
+      <p id="modelcheck" class="footnote"></p>
+      <p class="footnote">These scenarios deliberately repeat failures. Their frequencies cannot estimate risk on a real transit system.</p>
+    </article>
+  </section>
+  <footer>16 conditions × 5 lifts × 3 trip patterns × 2 network states · One request per group · No rider weighting</footer>
+</main>
+<script src="scenarios.js"></script><script src="dispatch.js"></script><script src="engine.js"></script>
+<script src="fixtures/faults.js"></script><script src="risk.js"></script><script src="stress.js"></script>
+</body>
+</html>

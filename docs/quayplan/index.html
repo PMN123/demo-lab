@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="description" content="An offline, synthetic ferry transfer simulator. Compare a first-come queue with an exact constraint planner.">
+  <title>Quayplan · Ferry transfer lab</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+  <script src="planner.js" defer></script>
+  <script src="desk.js" defer></script>
+</head>
+<body>
+<a href="#results" class="skip">Skip to results</a>
+<header class="top">
+  <div class="wrap topline">
+    <div class="wordmark">
+      <svg aria-hidden="true" width="42" height="42" viewBox="0 0 42 42"><rect width="42" height="42" rx="11" fill="#133b46"/><path fill="#ffbe76" d="M12 20v-7h7V9h4v4h7v7l-9-2z"/><path fill="#f0fbef" d="m7 23 14-3 14 3-5 7c-5-3-7 3-10 0-4-2-5 1-8 0z"/><path fill="none" stroke="#6bdacc" stroke-width="2" d="M9 33q3 2 6 0t6 0 6 0 6 0"/></svg>
+      <span>Quayplan</span>
+      <span class="tag mono">Ferry transfer lab</span>
+    </div>
+    <nav aria-label="Tools">
+      <span class="synthetic"><span class="dot"></span>Synthetic data</span>
+      <button class="subtle" id="explain">Method</button>
+      <button class="solid" id="save"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Save results</button>
+    </nav>
+  </div>
+</header>
+<noscript>Enable JavaScript locally to use this simulation. Nothing is transmitted.</noscript>
+<main class="wrap">
+  <div class="intro">
+    <div><span class="eyebrow">Evening crossing &nbsp; / &nbsp; 18:00 local</span><h1>Hold the shuttle?</h1></div>
+    <p>Seven parties are connecting to two gates. Test how a delayed ferry changes who can make the crossing.</p>
+  </div>
+  <div class="grid">
+    <aside class="controls panel" aria-label="Change assumptions">
+      <div class="row"><h2>Scenario</h2><button id="reset" class="bare">Reset</button></div>
+      <div class="presets" role="group" aria-label="Scenario presets">
+        <button data-case="late" aria-pressed="true">Late ferry</button>
+        <button data-case="cutoff" aria-pressed="false">Missed cutoff</button>
+        <button data-case="bay" aria-pressed="false">Bay outage</button>
+        <button data-case="peak" aria-pressed="false">Full quay</button>
+      </div>
+      <div class="control">
+        <div class="row"><label for="delay">Ferry delay</label><output for="delay" id="delayRead"></output></div>
+        <input type="range" id="delay" min="0" max="24" value="8" step="1" aria-describedby="delayHint">
+        <small id="delayHint">Only parties F and G arrive on this ferry.</small>
+      </div>
+      <div class="control">
+        <div class="row"><label for="limit">Hold limit</label><output for="limit" id="limitRead"></output></div>
+        <input type="range" id="limit" min="0" max="10" value="4" step="1" aria-describedby="limitHint">
+        <small id="limitHint">Extra minutes allowed per shuttle.</small>
+      </div>
+      <div class="control">
+        <div class="row"><label for="party">Party G size</label><output for="party" id="partyRead"></output></div>
+        <input type="range" id="party" min="1" max="6" value="3" step="1" aria-describedby="partyHint">
+        <small id="partyHint">Each party must travel together.</small>
+      </div>
+      <div class="options">
+        <label class="toggle" for="outage"><span>Q3 bay out of service</span><input id="outage" type="checkbox"></label>
+        <small>Q1 and Q3 normally have one wheelchair bay each. Q2 has none.</small>
+        <label for="policy">First priority</label>
+        <select id="policy">
+          <option value="access">Parties needing a bay</option>
+          <option value="riders">Total riders connected</option>
+        </select>
+        <small id="tradeHint">A bay requirement is always binding.</small>
+      </div>
+    </aside>
+    <div class="stage" id="results" tabindex="-1">
+      <section class="headline" aria-label="Optimized results">
+        <div class="row"><span class="eyebrow">Suggested plan</span><span class="tag-light" id="proof"></span></div>
+        <h2 id="decision"></h2>
+        <p id="story"></p>
+        <div class="metrics">
+          <div><span>Riders connected</span><strong id="riders"></strong></div>
+          <div><span>First come</span><strong id="first"></strong></div>
+          <div><span>Bay requests met</span><strong id="bays"></strong></div>
+        </div>
+      </section>
+      <span class="sr" id="announcement" role="status" aria-live="polite"></span>
+      <section class="panel departures" aria-labelledby="depTitle">
+        <div class="row boardhead">
+          <h2 id="depTitle">Departure board</h2>
+          <div class="segments" role="group" aria-label="Departure board method">
+            <button data-view="optimum" aria-pressed="true">Suggested</button>
+            <button data-view="baseline" aria-pressed="false">First come</button>
+          </div>
+        </div>
+        <div class="board" id="board"></div>
+        <div class="row boardfoot"><span id="boardSummary"></span><span id="boardWait"></span></div>
+      </section>
+      <section class="panel issues" id="issues" hidden aria-label="Unassigned parties"></section>
+    </div>
+  </div>
+  <section class="panel analysis" aria-labelledby="curvetitle">
+    <div class="plottext">
+      <span class="eyebrow">Sensitivity check</span>
+      <h2 id="curvetitle">What does one more minute buy?</h2>
+      <p id="curveText"></p>
+      <small>Choose a bar to change the hold limit. Labels show connected riders.</small>
+    </div>
+    <div class="plot" id="curve" role="group" aria-label="Suggested riders connected by maximum hold in minutes"></div>
+  </section>
+  <section class="panel manifest" aria-labelledby="manTitle">
+    <div class="row">
+      <h2 id="manTitle">Party by party</h2>
+      <span class="eyebrow">Fictional terminal · 24-hour clock</span>
+    </div>
+    <div class="responsive">
+      <table>
+        <caption class="sr">Connection check for all seven parties. Arrival times include the ride to the named gate.</caption>
+        <thead><tr><th scope="col">Party</th><th scope="col">Riders</th><th scope="col">Bay</th><th scope="col">Ready</th><th scope="col">Gate by</th><th scope="col">First come</th><th scope="col">Suggested</th><th scope="col">Time left</th></tr></thead>
+        <tbody id="manifest"></tbody>
+      </table>
+    </div>
+    <p class="legend">F and G take the ferry. Everyone else starts at the central pier. A zero-minute margin counts as on time in this example. Real transfers need a verified buffer.</p>
+  </section>
+  <footer class="row">
+    <span>Quayplan v0.1 &nbsp; / &nbsp; Offline exercise</span>
+    <span>All routes, times and parties are invented. No operational use.</span>
+  </footer>
+</main>
+<dialog id="method" aria-labelledby="how">
+  <div class="row"><h2 id="how">How Quayplan decides</h2><button class="subtle" id="close">Close</button></div>
+  <p>This is a small constraint search with no trained model, live transport feed or personal data. Everything runs in this tab. Save results exports a JSON snapshot to your device.</p>
+  <h3>What must hold</h3>
+  <p>One central pickup. Q1 leaves at 18:08, reaches West in 6 minutes and East in 12. Q2 leaves at 18:13 for West in 5. Q3 leaves at 18:19 for East in 6. Each party takes one shuttle or stays unassigned.</p>
+  <p>Every rider needs a place. Each bay request also uses one working bay within the posted capacity. Nobody can leave before ready or arrive after their gate cutoff. A hold can never invalidate a party already aboard.</p>
+  <h3>How plans are compared</h3>
+  <p>For each assignment the planner uses the earliest possible departure, then checks every party again. The default first serves as many parties needing a bay as possible, then as many riders as possible. The selector swaps those two priorities. Remaining ties favor less total hold, then fewer rider-minutes waiting at the pier. Exact ties use a fixed order.</p>
+  <p>First come processes parties in ready-time order, breaking ties by letter. It takes the earliest feasible departure, including any permitted hold, without moving earlier bookings. Both methods use identical constraints.</p>
+  <h3>Know the limits</h3>
+  <p>More riders can mean fewer accommodated bay requests. These preferences illustrate a trade-off. They have no operator or community approval. Fixed travel times, known readiness and no boarding duration are simplifying assumptions. No vehicle is dispatched.</p>
+</dialog>
+</body>
+</html>

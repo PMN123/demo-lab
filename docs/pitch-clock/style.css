@@ -1,0 +1,53 @@
+*{box-sizing:border-box}
+:root{--ink:#183145;--sub:#526979;--line:#dbe3e5;--green:#006c58;--mint:#9cecd2}
+body{margin:0;background:linear-gradient(145deg,#f5f6f1,#edf4f3);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{width:min(1060px,92%);margin:auto;padding-bottom:26px}
+h1,h2,p{margin:0}
+header,footer,.bar,.brand,.actions,label span{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{color:var(--sub);font-size:13px;font-weight:500}
+header{border-bottom:1px solid var(--line);padding:19px 0;margin-bottom:29px}
+.brand{font-weight:730;font-size:23px;letter-spacing:-.05em;color:var(--ink);gap:9px}
+.brand svg{width:34px}
+header span{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+h1{font-size:clamp(35px,5vw,56px);line-height:1.1;letter-spacing:-.052em}
+.intro{margin:10px 0 26px;color:var(--sub);font-size:17px}
+.grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:23px}
+section{border-radius:23px;box-shadow:0 8px 24px #0e314307}
+.watch{padding:28px 30px;display:flex;align-items:center;flex-direction:column;color:#fff;background:radial-gradient(ellipse at 85% 0,#20495a 0,transparent 64%),#12283b;text-align:center}
+#phase,.readout span{text-transform:uppercase;letter-spacing:.16em;font-size:11px;line-height:1.5;font-weight:680;color:var(--mint)}
+#phase{display:inline-flex;align-items:center;gap:7px}
+#phase:before{content:"";width:7px;height:7px;border-radius:100%;background:var(--mint)}
+.dial{display:grid;align-items:center;justify-items:center;width:min(288px,98%);margin:10px auto}
+.dial svg,.readout{grid-area:1/1}
+.dial svg{width:100%;display:block}
+.readout{display:grid;gap:5px}
+#timer{font-size:clamp(56px,7vw,80px);font-weight:600;line-height:1.1;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.readout span{color:#b7c9d3}
+.cue{display:grid;align-content:start;gap:6px;min-height:120px;width:100%;margin:4px auto 16px}
+.cue h2{font-size:30px;font-weight:600;letter-spacing:-.035em}
+#prompt{font-size:17px;line-height:1.48;color:#dce6ed;max-width:38ch;overflow-wrap:anywhere;justify-self:center}
+.actions{margin-top:auto;width:100%}
+button,textarea{font:inherit}
+button{font-size:15px;font-weight:650;border:1px solid #628093;background:transparent;color:inherit;cursor:pointer;border-radius:12px;min-height:50px}
+button:hover{background:#ffffff16}
+button:focus-visible,textarea:focus-visible{outline:3px solid #dc9144;outline-offset:3px}
+#toggle{color:#102934;flex:2;background:var(--mint);border-color:transparent}
+#toggle:hover{background:#b4f8e4}
+#reset{flex:1}
+.plan{padding:22px;background:white;border:1px solid var(--line)}
+.bar h2{font-size:21px;letter-spacing:-.035em}
+#restore{border:0;min-height:36px;font-size:13px;color:var(--green);padding:4px 6px}
+#restore:hover{background:#ecf6f0}
+#cues{display:grid;gap:8px;margin:13px 0}
+label{display:grid;gap:5px;padding:10px 13px;border:1px solid var(--line);border-radius:13px;transition:background .15s}
+label.live{background:#eaf8f2;border-color:#68b39e}
+label span{font-size:15px;gap:8px;font-weight:650}
+label b{font:600 12px/1.3 ui-monospace,monospace;color:var(--sub)}
+label.live b{color:var(--green)}
+label small{margin-left:auto;color:var(--sub);font-size:13px;font-variant-numeric:tabular-nums;font-weight:500}
+textarea{font-size:15px;line-height:1.4;border:none;color:#415965;padding:0;resize:vertical;background:transparent;width:100%;min-height:43px}
+.note{color:var(--sub);font-size:13px;line-height:1.5}
+footer{margin:23px 0 0;border-top:1px solid var(--line);padding-top:16px;font-size:12px;flex-wrap:wrap}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.watch{padding:23px}.dial{width:min(260px,85%)}.cue{min-height:105px}.plan{padding:17px}textarea{font-size:16px}.intro{font-size:16px}.bar h2{font-size:19px}}
+@media(max-width:440px){header span{font-size:11px}.brand{font-size:20px}header{margin-bottom:22px}.bar{align-items:flex-start;gap:6px;flex-wrap:wrap}.bar h2{line-height:36px}.plan{padding:13px}.cue h2{font-size:26px}#prompt{font-size:16px}label{padding:10px}label span{font-size:14px}label small{font-size:11px}.actions button{min-height:45px}textarea{min-height:68px}footer{gap:5px}}
+@media(prefers-reduced-motion:reduce){label{transition:none}}

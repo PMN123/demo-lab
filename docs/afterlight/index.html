@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Repair a lighthouse cue, inspect the Sentry SDK traces and see why a fast frame lookup fooled a tiny probabilistic agent.">
+  <title>Afterlight · Six missing frames</title>
+  <link rel="icon" href="static/mark.svg">
+  <link rel="stylesheet" href="static/style.css">
+  <link rel="preload" as="image" href="static/art/light-on.png">
+  <link rel="preload" as="image" href="static/art/light-off.png">
+  <link rel="preload" as="image" href="static/art/light-gap.png">
+  <script defer src="evidence/captures.js"></script>
+  <script defer src="static/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to experiment</a>
+  <header>
+    <nav class="wrap" aria-label="Project">
+      <div class="wordmark"><img src="static/mark.svg" width="36" height="36" alt="">Afterlight</div>
+      <span class="navtag">Restoration lab</span>
+      <div class="navlinks">
+        <span class="source"><i></i><span id="source">Local SDK replay</span></span>
+        <button class="textbutton" id="help">How it works</button>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <noscript>This offline viewer needs JavaScript. The captioned film and CSV still work without it.</noscript>
+    <div class="intro">
+      <div>
+        <h1>Six <em>missing</em> frames.</h1>
+        <p>A lighthouse lost its blink. Can the agent recover it from the frames that remain?</p>
+      </div>
+      <form id="runForm" aria-label="Experiment settings">
+        <label>Phase<select id="phase" aria-label="Start phase"></select></label>
+        <label>Read limit<select id="budget" aria-label="Read limit"></select></label>
+        <button id="run" class="primary" type="submit">
+          <svg viewBox="0 0 20 20" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M4 2L18 10L4 18Z"/></svg>
+          <span id="runLabel">Replay traces</span>
+        </button>
+      </form>
+    </div>
+    <p id="notice" role="status" class="sr-only"></p>
+    <p id="failure" role="alert" hidden></p>
+    <section class="bench" aria-label="Film restoration comparison">
+      <div class="viewer">
+        <div class="screen">
+          <img src="static/art/light-on.png" id="plate" width="960" height="540" alt="Lighthouse casting a golden beam over a sailboat at dusk.">
+          <span id="slate" class="slate">F096 · LIT</span>
+          <span id="clipLabel" class="clip">Phase 00 / 6 reads max</span>
+        </div>
+        <div class="transport">
+          <div class="strip" id="strip" role="group" aria-label="Frame scrubber. Use arrow keys to move."></div>
+          <div class="player">
+            <button class="play" id="play" aria-label="Play once in slow motion" title="Play once in slow motion">
+              <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path id="playIcon" fill="currentColor" d="M5 2L18 10L5 18Z"/></svg>
+            </button>
+            <span class="rate">24 fps · ¼ speed</span>
+            <div class="view-select" role="group" aria-label="Film layer">
+              <button data-layer="gap">Damaged</button>
+              <button data-layer="patch" aria-pressed="true">Patch</button>
+              <button data-layer="truth">Original</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="comparison">
+        <div id="modes" role="group" aria-label="Cache policy">
+          <button data-mode="before" aria-pressed="true">Before</button>
+          <button data-mode="guard">Guard only</button>
+          <button data-mode="fixed">Fixed</button>
+        </div>
+        <div class="report">
+          <div class="verdict">
+            <div><p id="policy" class="mono">Whole-second cache</p><h2 id="verdict">Wrong patch</h2></div>
+            <div class="confidence"><strong id="prob">—</strong><span id="probLabel">Patch probability</span></div>
+          </div>
+          <div class="signals" id="signals" aria-label="Missing frames compared with the held-out original"></div>
+          <button type="button" id="clue">
+            <span><strong id="clueTitle"></strong><span id="clueDetail"></span></span>
+            <span class="arrow" aria-hidden="true">↓</span>
+          </button>
+          <dl class="stats">
+            <div><dt>Agent time</dt><dd id="latency"></dd></div>
+            <div><dt>Tokens in / out</dt><dd id="tokens"></dd></div>
+            <div><dt>Reads</dt><dd id="reads"></dd></div>
+            <div><dt>API fees</dt><dd id="fees"></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section id="trace" tabindex="-1" aria-labelledby="traceTitle" class="lower">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" id="localLabel"></p>
+          <h2 id="traceTitle">Inside the trace</h2>
+        </div>
+        <div class="secondary">
+          <span id="traceMeta"></span>
+          <a id="raw" hidden download>Download envelope <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="trace-layout">
+        <div class="waterfall">
+          <div class="rootrow">
+            <span class="op">invoke_agent <b>Afterlight</b></span>
+            <span id="case"></span><b id="wall"></b>
+          </div>
+          <div id="rows" role="group" aria-label="Child spans"></div>
+          <div class="legend"><span><i class="model"></i>Model</span><span><i class="tool"></i>Tool</span><span><i class="mismatch"></i>Identity mismatch</span></div>
+        </div>
+        <aside class="inspect" aria-labelledby="inspectTitle">
+          <div class="inspect-head"><span class="mono" id="spanType"></span><span id="status"></span></div>
+          <h3 id="inspectTitle"></h3>
+          <p id="explanation"></p>
+          <div id="attrs"></div>
+          <span id="spanId" class="mono"></span>
+        </aside>
+      </div>
+      <p class="fineprint" id="traceFoot"></p>
+    </section>
+    <section class="lower study" id="study" aria-labelledby="studyTitle">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Saved study · 6 reads max · 24 start phases</p>
+          <h2 id="studyTitle">When a correct answer hides a bug</h2>
+        </div>
+        <a href="evidence/sweep.csv" download>All runs as CSV <span aria-hidden="true">↓</span></a>
+      </div>
+      <p id="takeaway"></p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Study results">
+        <table>
+          <caption class="sr-only">Every start phase, maximum six reads. Per-policy totals, except latency.</caption>
+          <thead><tr><th>Policy</th><th>Exact</th><th>Wrong</th><th>Held</th><th>Mismatch reads</th><th>Tool errors</th><th>Tokens in / out</th><th>Median</th><th>p95</th></tr></thead>
+          <tbody id="totals"></tbody>
+        </table>
+      </div>
+      <p class="fineprint">One clip, every cyclic shift. The lamp is on for twelve frames and off for twelve. Only the shift changes. Latencies are measured on this capture machine. The two-read control is excluded from the table.</p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Afterlight · Synthetic film and a finite-state agent</span>
+    <span><a href="evidence/summary.json">Study JSON</a></span>
+  </footer>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <form method="dialog"><button class="close" aria-label="Close guide">×</button></form>
+    <p class="eyebrow">The experiment</p>
+    <h2 id="guideTitle">Read the light.</h2>
+    <p>Frames 105–110 lack their lamp cue. The agent knows a 24-frame cycle, but it doesn’t know where the blink starts. It only sees the evidence it asks for.</p>
+    <ol>
+      <li><b>Play or scrub.</b> Select any of the six cells to compare the patch with the held-out original. Lit cells have a sun, dark cells a dash. A hatch means missing.</li>
+      <li><b>Look at read two.</b> Before, the cache rounds to seconds. Guard only rejects a mismatched frame. Fixed keys each read by its exact frame and keeps the guard.</li>
+      <li><b>Try two reads.</b> The model issues a patch only if its whole-sequence probability reaches 97%. Otherwise it can hold for review.</li>
+    </ol>
+    <p>The Bayesian sequence model chooses the next scan by information gain. Its discrete tokens represent tasks, positions, readings and actions. No LLM or metered model API is used.</p>
+    <p id="helpSource"></p>
+    <button class="primary" id="back">Back to the film</button>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lastlight · Rail and ferry connections</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f1eb;color:#142e3c;font:16px/1.46 system-ui,sans-serif}main{width:min(1160px,92%);margin:auto;padding:28px 0 46px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #c4ccca;padding-bottom:16px}header b{font-size:24px;letter-spacing:-1px}header b:before{content:'◒';color:#e5512e;margin-right:8px}header span,small,footer{font-size:13px;color:#52616a}
+h1{font:normal clamp(37px,5vw,60px)/1.04 Georgia,serif;letter-spacing:-.05em;margin:28px 0 12px}h2{font-size:19px;margin:0}p{margin:8px 0 18px}
+.grid{display:grid;grid-template-columns:minmax(310px,1fr) 2fr;gap:20px;align-items:start;margin:24px 0}
+form,.ticket,.table,details{border-radius:17px;background:#fff;padding:23px;box-shadow:0 2px 5px #112b3c08}
+button,input,select{font:inherit;color:inherit;accent-color:#0d665d}input:not([type=checkbox]),select,button{max-width:100%;width:100%;background:#f9faf8;border:1px solid #c9d1ce;padding:8px;border-radius:8px;min-height:42px;margin-top:5px}input[type=range]{padding:0;margin:0}button,select{cursor:pointer}button{width:auto;padding:5px 12px;font-size:14px;font-weight:600;background:#fff}button:hover{background:#edf3f1}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c96625}label{font-size:14px;font-weight:550;display:block;min-width:0;margin-top:13px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ticket{position:relative;color:#f8faf5;background:#103a47;overflow:hidden;padding:26px}.ticket h2{font:normal clamp(29px,3.5vw,43px) Georgia,serif;letter-spacing:-.035em}.ticket p{margin:5px 0 16px}.ticket small{color:#93dcd0;font-weight:bold;letter-spacing:.08em}.route{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px dashed #91afa9;gap:12px;padding:17px 0 4px}.route b{font-size:24px;display:block;color:#fcd293;font-variant-numeric:tabular-nums}.route span{font-size:13px}.table,details{margin-top:16px}table{width:100%;text-align:left;border-collapse:collapse;margin-top:12px;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:10px 0;border-top:1px solid #dde3df}th{font-size:12px;color:#53676e}summary{cursor:pointer;font-weight:650}li{margin:8px 0}#backup{color:#31575b;font-size:14px;margin:12px 0 0}output{float:right;color:#10665c}footer{border-top:1px solid #c4ccca;padding-top:15px}
+@media(max-width:820px){.grid{grid-template-columns:100%}form{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}form .row,form .pair{grid-column:1/-1}.pair{gap:16px}}
+@media(max-width:520px){main{padding-top:12px}form,.ticket,.table,details{padding:14px}.route{grid-template-columns:1fr 1fr}input:not([type=checkbox]),select{font-size:16px;width:100%;min-width:0}table{font-size:12px}.grid{margin:14px 0}header span{font-size:11px}h1{margin-top:16px}form label:last-child{grid-column:1/-1}th{font-size:11px}td,th{padding:8px 1px}}
+</style>
+<main>
+<header><b>Lastlight</b><span>ALDER   →   LUMEN ISLAND</span></header>
+<h1>Catch the last ferry.</h1>
+<p>The direct train is cancelled. Can two riders still reach the island tonight?</p>
+<div class="grid">
+<form>
+<div class="row"><h2>Trip limits</h2><button type="reset">Reset</button></div>
+<div class="pair"><label>Ready at<input id="ready" type="time" required value="21:10"></label><label>Arrive by<input id="deadline" type="time" required value="23:55"></label></div>
+<div class="pair"><label>Riders<input id="party" type="number" required min="1" max="6" value="2"></label><label>Budget ($)<input type="number" required id="budget" min="1" max="500" value="48"></label></div>
+<label>Train delay <output id="delayText"></output><input id="delay" type="range" min="0" max="30" value="0"></label>
+<label>Gate margin <output id="bufferText"></output><input type="range" id="buffer" min="0" max="30" value="6"></label>
+<label>Cancelled ferry<select id="cancel"><option value="">None</option></select></label>
+<label><input type="checkbox" checked id="stepFree"> Step-free travel only</label>
+</form>
+<div>
+<div class="ticket" aria-live="polite" id="ticket"></div>
+<div class="table"><div class="row"><h2>Feasible trips</h2><small id="counts"></small></div>
+<table><thead><tr><th>Services</th><th>Leave</th><th>Arrive</th><th>Margin</th><th>Group</th></tr></thead><tbody></tbody></table>
+<p id="backup"></p></div>
+<details><summary>Why were other trips rejected?</summary><ul></ul></details>
+</div>
+</div>
+<footer>Browser edition · Fictional timetables and fares. The original connection solver runs here using two saved schedules. No booking, live providers or cross-site requests.</footer>
+</main>
+<script type="module">
+import {rail,ferry} from './boards.mjs'
+import {assess,time} from './policy.mjs'
+import {backup,comparison,changeLabel} from './model.mjs'
+const $=s=>document.querySelector(s), val=id=>$('#'+id).valueAsNumber
+for (const f of ferry) $('#cancel').add(new Option(f.id+' · '+time(f.depart),f.id))
+function render(){
+ for(const key of ['delay','buffer']) $('#'+key+'Text').value=val(key)+' min'
+ const q={ready:val('ready')/60000,deadline:val('deadline')/60000,party:val('party'),budget:val('budget'),buffer:val('buffer'),stepFree:$('#stepFree').checked}
+ const valid=$('form').checkValidity()&&q.ready<q.deadline
+ const plan=valid?assess(q,rail.map(r=>({...r,arrive:r.arrive+val('delay')})),ferry.filter(f=>f.id!==$('#cancel').value)):null
+ const p=plan?.choice
+ const events=p?[[p.r.depart,p.r.id+' from Alder'],[p.r.arrive+p.r.walk,'Reach '+p.r.pier+' Pier'],[p.gate,p.f.id+' gate closes'],[p.f.arrive,'Lumen Island']]:[]
+ $('#ticket').innerHTML=p?'<small>BEST CONNECTION · '+p.id+'</small><h2>'+comparison(plan)+'</h2><p>$'+p.total+' for the group · '+p.slack+' minutes before gate closure</p><div class="route">'+events.map(([t,l])=>'<span><b>'+time(t)+'</b>'+l+'</span>').join('')+'</div>':(valid?'<h2>No connection fits.</h2><p>'+(plan.changes[0]?changeLabel(plan.changes[0]):'Try reducing the delay or changing multiple limits.')+'</p>':'<h2>Check your limits.</h2><p>Choose valid inputs and a deadline after your departure time.</p>')
+ $('#counts').textContent=valid?plan.routes.length+' of '+plan.pairs.length+' pairs':''
+ $('tbody').innerHTML=(plan?.routes||[]).map(t=>'<tr><td>'+t.id+'</td><td>'+time(t.r.depart)+'</td><td>'+time(t.f.arrive)+'</td><td>'+t.slack+' min</td><td>$'+t.total+'</td></tr>').join('')
+ $('#backup').textContent=p?backup(plan):''
+ $('ul').innerHTML=(plan?.pairs||[]).filter(t=>t.reasons.length).map(t=>'<li><b>'+t.id+'</b> · '+t.reasons.join(', ')+'</li>').join('')
+ $('details').hidden=!$('ul').children.length
+}
+$('form').oninput=render
+$('form').onreset=()=>requestAnimationFrame(render)
+$('form').onsubmit=e=>e.preventDefault()
+render()
+</script>
+</html>

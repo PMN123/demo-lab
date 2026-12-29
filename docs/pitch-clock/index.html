@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Pitch Clock · One minute, four cues</title>
+<link rel="stylesheet" href="style.css">
+<script src="clock.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#183145"/><path d="M8 20v-4m5 11V9m5 15V12m5 15V9m5 11v-4" stroke="#9cecd2" stroke-width="2.4" stroke-linecap="round"/></svg>Pitch Clock</div>
+  <span>60 seconds &nbsp; / &nbsp; 4 cues</span>
+</header>
+<h1>Make your minute count.</h1>
+<p class="intro">Customize the prompts, then try your pitch out loud. The clock pauses when you switch tabs.</p>
+<div class="grid">
+  <section class="watch" aria-label="Pitch timer">
+    <div id="phase">Ready</div>
+    <div class="dial">
+      <svg viewBox="0 0 260 260" aria-hidden="true">
+        <circle cx="130" cy="130" r="116" stroke="#385566" stroke-width="7" fill="none"/>
+        <circle id="ring" cx="130" cy="130" r="116" stroke="#9cecd2" stroke-width="7" stroke-linecap="round" pathLength="60" stroke-dasharray="60" fill="none" transform="rotate(-90 130 130)"/>
+        <circle cx="130" cy="130" r="101" stroke="#6e8d9c" stroke-width="4" pathLength="60" stroke-dasharray=".12 .88" fill="none"/>
+      </svg>
+      <div class="readout"><strong id="timer" role="timer">1:00</strong><span>remaining</span></div>
+    </div>
+    <div aria-live="polite" aria-atomic="true" class="cue"><h2 id="title"></h2><p id="prompt"></p></div>
+    <div class="actions"><button id="toggle" type="button">Start pitch</button><button type="button" id="reset">Reset</button></div>
+  </section>
+  <section class="plan" aria-labelledby="planTitle">
+    <div class="bar"><h2 id="planTitle">Your speaking plan</h2><button id="restore" type="button">Use examples</button></div>
+    <div id="cues"></div>
+    <p class="note">Edit any prompt before or during a run. Reset keeps your edits. Use examples restores all four original prompts.</p>
+  </section>
+</div>
+<footer><span>Offline · No recording, uploads or saved prompts</span><span>Built with assistance from OpenAI Codex</span></footer>
+</main>
+</body>
+</html>

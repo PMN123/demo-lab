@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Relay</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,92%);margin:auto;padding-bottom:30px}
+header,.row,footer{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header{padding:20px 0;margin-bottom:32px;border-bottom:1px solid var(--edge)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:735;font-size:21px;letter-spacing:-.04em}
+.brand svg{width:36px;height:36px;border-radius:10px;color:var(--button);background:var(--accent)}
+.kicker,footer,.muted,small,.help{color:var(--muted)}
+.kicker{font-size:11px;letter-spacing:.13em;font-weight:700;text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.05em;line-height:1.08;font-weight:710}
+h2{font-size:21px;letter-spacing:-.03em;line-height:1.25;font-weight:670}
+h3{font-size:16px;letter-spacing:-.01em}
+.lede{font-size:17px;color:var(--muted);max-width:750px;margin:11px 0 28px}
+.card{background:var(--card);border-radius:17px;border:1px solid var(--edge);padding:23px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(260px, .78fr) minmax(0,1.75fr);gap:20px;align-items:start}
+.stack{display:grid;gap:18px;min-width:0}
+.help,small{display:block;font-size:13px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--edge);background:var(--card);border-radius:9px;min-height:42px;padding:8px 12px}
+input,select,textarea{width:100%;min-width:0;background:var(--field);font-size:16px}
+input[type=range]{padding:0;min-height:20px;accent-color:var(--accent)}
+textarea{resize:vertical;line-height:1.55;min-height:86px}
+:is(button,input,select,textarea):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button,select,input[type=range]{cursor:pointer}
+button{font-size:14px;font-weight:620}
+button:hover,.choice:hover{border-color:var(--accent)}
+strong{font-weight:670}
+button.action,button[aria-pressed=true]{background:var(--accent);color:var(--button);border-color:var(--accent)}
+button:disabled{opacity:.55;cursor:default}
+label{display:grid;gap:7px;font-size:14px;font-weight:600}
+label input,label textarea,label select{font-weight:420}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.sep{padding-top:16px;border-top:1px solid var(--edge)}
+.stat{font-size:38px;line-height:1.1;font-weight:700;letter-spacing:-.05em}
+.status{padding:13px 16px;border-radius:11px;background:var(--tint);line-height:1.5}
+[hidden]{display:none!important}
+footer{margin-top:28px;border-top:1px solid var(--edge);padding-top:17px;font-size:12px}
+.notice{font-size:14px;color:var(--warn);font-weight:600}
+@media(max-width:820px){
+ .grid{grid-template-columns:1fr}
+ .card{padding:18px}
+ header{margin-bottom:24px;padding:14px 0}
+ .lede{font-size:16px;margin-bottom:21px}
+}
+@media(max-width:460px){.card{padding:14px}.stack{gap:14px}.brand{font-size:19px}header>.kicker{display:none}.stat{font-size:30px}}
+:root{--ink:#eef4ff;--bg:#0c1424;--accent:#80e0d7;--button:#092c34;--edge:#31425d;--card:#152239;--field:#101b2d;--muted:#adbed6;--warn:#ffbc88;--tint:#20354d}
+body{color-scheme:dark;background:radial-gradient(ellipse at 80% 8%,#152c42 0,transparent 46%),var(--bg)}
+.grid{grid-template-columns:minmax(300px, .88fr) minmax(0,1.5fr)}
+h1{font-weight:670}
+.stepper{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.stepper span{flex:1;font-weight:560}
+.stepper b{min-width:22px;text-align:center;font:600 17px monospace}
+.stepper button{background:var(--field);font:500 20px/1 sans-serif;width:40px;min-height:38px;padding:0}
+.set{display:grid;gap:8px}
+#notice{font-size:15px}
+#notice.warn{background:#3d302d;color:#ffd3bb}
+#notice.ok{background:#163d3e;color:#acf4e0}
+#notice b{display:block;margin-bottom:3px}
+#totals{line-height:1.2}
+#totals em{font-style:normal;color:var(--accent)}
+.track{height:9px;background:var(--field);border-radius:6px;overflow:hidden}
+#progress{display:block;background:var(--accent);height:100%;width:0}
+.line{display:grid;grid-template-columns:80px repeat(5,minmax(0,1fr));align-items:center;gap:6px}
+.line>div, .line>small{text-align:center}
+.line>div{font:600 13px/1 ui-monospace,monospace;border-radius:8px;padding:14px 2px;color:#e1e9f3;background:#223553;border:1px solid #304667}
+.line>.flex{color:var(--accent);border-color:#337a80;background:#153d47}
+.line>.gap{background:#412e28;border-color:#92593a;color:var(--warn)}
+.line b{font-size:13px;font-weight:500}
+.round{display:grid;gap:7px}
+.role{font-size:12px;text-transform:uppercase;font-weight:600;letter-spacing:.06em}
+.counts{display:flex;gap:8px;flex-wrap:wrap}
+.counts span{flex:1;display:grid;text-align:center;min-width:52px;background:var(--field);border-radius:9px;padding:10px 6px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.04em}
+.counts b{font-size:19px;color:var(--ink);letter-spacing:-.02em}
+.counts .low b{color:var(--warn)}
+@media(max-width:870px){.grid{grid-template-columns:1fr}.set{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}}
+@media(max-width:590px){.set{grid-template-columns:1fr}.line{grid-template-columns:52px repeat(5,minmax(0,1fr));gap:4px}.line>div{font-size:12px}.line b,.line .role{font-size:10px}.counts{gap:4px}.counts span{min-width:0;padding:7px 2px;font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><g stroke="currentColor" fill="none" stroke-width="2"><path d="M10 9L26 27M10 27L26 9"/><circle cx="9" cy="8" r="3"/><circle cx="9" cy="28" r="3"/><circle cx="27" cy="8" r="3"/><circle cx="27" cy="28" r="3"/></g></svg>Relay</div><span class="kicker">Role coverage</span><button id="reset">↺ &nbsp;Reset</button></header>
+<h1>Who can fill the last slot?</h1>
+<p class="lede">Two teams need five roles each round. A player can fill only one slot across the entire schedule, even if they qualify for several roles.</p>
+<div class="grid">
+<section class="card stack">
+<div class="row"><h2>Roster</h2><label>Rounds<select id="rounds"><option>1</option><option selected>2</option><option>3</option></select></label></div>
+<div class="stack"><h3>Specialists</h3><div class="set" id="specialists"></div></div>
+<div class="stack sep"><h3>Shared substitutes</h3><div class="set" id="shared"></div>
+<p class="help">Each substitute can play either listed role. A single player can appear in several role counts but only once on the board.</p></div>
+<div class="actions"><button class="action" id="addFlex">Add MID / SUP player</button><button id="even">All specialists</button></div>
+</section>
+<section class="stack">
+<div class="card stack">
+<div class="row"><div><small>Slots covered</small><div class="stat" id="totals"></div></div><div><small>Distinct players</small><div class="stat" id="players"></div></div></div>
+<div class="track"><span id="progress"></span></div>
+<div id="notice" class="status" role="status"></div>
+<div class="row"><h3>Candidates per role</h3><small id="demand"></small></div>
+<div id="counts" class="counts"></div></div>
+<div class="card stack"><div class="row"><h2>Assignment board</h2><small><strong style="color:var(--accent)">Teal</strong> marks substitutes</small></div>
+<div class="stack" id="board"></div>
+<p class="help">Player IDs start with a role initial or X for a substitute. The solver can reassign players to free a slot. The board shows one maximum matching, which may have equally valid alternatives.</p>
+</div>
+</section></div>
+<footer><span>Runs in your browser · No network or saved inputs</span><span>Built with assistance from OpenAI Codex</span></footer>
+</main>
+<script>
+'use strict';
+// Exact role coverage for a draft and its remaining games. No future bans assumed.
+(function () {
+  'use strict';
+  const roles = ['TOP', 'JGL', 'MID', 'BOT', 'SUP'];
+  const sides = ['first', 'second'];
+
+  // An explicitly empty list means the team cannot field this alias.
+  function rolesFor(card, teamIndex) {
+    return card.teams?.[teamIndex] ?? card.roles;
+  }
+
+  // Find an augmenting path. A successful reroute keeps every previously
+  // matched vertex paired, even when a flex pick moves to a different role.
+  function place(vertex, seen = new Set()) {
+    if (seen.has(vertex)) return false;
+    seen.add(vertex);
+    for (const other of vertex.edges) {
+      if (!other.match || place(other.match, seen)) {
+        vertex.match = other;
+        other.match = vertex;
+        return true;
+      }
+    }
+    return false;
+  }
+
+  const describe = ({ offset, side, role }) => ({ offset, side, role });
+
+  // Hall witnesses. From each hole follow all eligible cards, then each
+  // card's matched slot. A free card would be an augmenting path, so every
+  // neighbor is already consumed by one of these slots. Locked cards have
+  // edges only to their own side this game, including all legal flex moves.
+  function bottlenecks(slots) {
+    const roots = slots.filter(slot => !slot.match);
+    const reached = new Set(roots);
+    for (const slot of reached) {
+      for (const card of slot.edges) {
+        reached.add(card.match);
+        (card.reachedFrom ??= []).push(slot);
+      }
+    }
+
+    // Merge overlapping paths into disjoint components so shared flex
+    // cards and shortages are counted only once. Traverse reached edges
+    // in both directions, excluding slots outside the alternating search.
+    const groups = [];
+    for (const root of roots) {
+      if (!reached.has(root)) continue;
+      const group = new Set([root]);
+      const ids = new Set();
+      for (const slot of group) {
+        reached.delete(slot);
+        for (const card of slot.edges) {
+          if (ids.has(card.id)) continue;
+          ids.add(card.id);
+          for (const next of card.reachedFrom) group.add(next);
+        }
+      }
+      groups.push({
+        slots: slots.filter(slot => group.has(slot)).map(describe),
+        aliases: [...ids].sort(),
+        deficit: group.size - ids.size,
+      });
+    }
+    return groups;
+  }
+
+  // Caller supplies known, disjoint IDs and at most five locks per side.
+  // Future sides retain this game's team identities as placeholders.
+  function solve(pool, { first, second, bans, used, remaining, firstTeam = 0 }) {
+    const team = { first: firstTeam, second: 1 - firstTeam };
+    const byId = new Map(pool.map(card => [card.id, card]));
+    const unavailable = new Set([...used, ...first, ...second]);
+    const banned = new Set(bans);
+    const conflicts = [];
+    const slots = [];
+    for (let offset = 0; offset <= remaining; offset++) {
+      for (const side of sides) {
+        for (const role of roles) slots.push({ offset, side, role, edges: [] });
+      }
+    }
+
+    // First match mandatory cards to slots on their own side this game.
+    // A contradictory lock still consumes roster space. Reserve a blank
+    // there, so a sixth replacement cannot turn a conflict into success.
+    for (const [side, ids] of Object.entries({ first, second })) {
+      const home = slots.filter(slot => slot.offset === 0 && slot.side === side);
+      for (const id of ids) {
+        const allowed = rolesFor(byId.get(id), team[side]);
+        let card = { id, edges: home.filter(slot => allowed.includes(slot.role)) };
+        if (!place(card)) {
+          conflicts.push(id);
+          card = { id: null, edges: home };
+          place(card);
+        }
+        for (const slot of card.edges) slot.edges.push(card);
+      }
+    }
+
+    // Now augment in the other direction, earliest game first. Each unpicked
+    // card is a single vertex across every side, role and game it can fill.
+    for (const entry of pool) {
+      const { id } = entry;
+      if (unavailable.has(id)) continue;
+      const card = { id };
+      const allowed = { first: rolesFor(entry, team.first), second: rolesFor(entry, team.second) };
+      const blockedNow = banned.has(id);
+      for (const slot of slots) {
+        if (slot.offset === 0 && blockedNow) continue;
+        if (allowed[slot.side].includes(slot.role)) slot.edges.push(card);
+      }
+    }
+
+    const assignments = Array.from({ length: remaining + 1 }, () => ({ first: {}, second: {} }));
+    const gaps = [];
+    for (const slot of slots) {
+      if (!slot.match) place(slot);
+    }
+    // Only emit after all reroutes have settled.
+    for (const { offset, side, role, match } of slots) {
+      const id = match?.id ?? null;
+      assignments[offset][side][role] = id;
+      if (id === null) gaps.push({ offset, side, role });
+    }
+    // An impossible mandatory set can fail even with an abundant pool.
+    // Never present a placeholder for a rejected lock as a Hall witness.
+    return {
+      ok: gaps.length === 0, missing: gaps.length, assignments, gaps, conflicts,
+      bottlenecks: gaps.length && !conflicts.length ? bottlenecks(slots) : [],
+    };
+  }
+
+  const api = { solve, rolesFor };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (typeof window !== 'undefined') window.Coverage = api;
+})();
+
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const node = (tag, text, cls) => {
+  const el = document.createElement(tag);
+  if (text != null) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+};
+const roles=['TOP','JGL','MID','BOT','SUP'];
+const labels=['Top','Jungle','Mid','Bottom','Support','MID / SUP','TOP / JGL','BOT / SUP'];
+const eligible=[...roles.map(r=>[r]),['MID','SUP'],['TOP','JGL'],['BOT','SUP']];
+const defaults=[4,4,3,4,3,1,0,0];
+let counts=defaults.slice();
+function update(){
+  const rounds=Number($('rounds').value);
+  const roster=[];
+  let flex=0;
+  counts.forEach((n,i)=>{
+    $('n'+i).textContent=n;
+    $('sub'+i).disabled=n===0;
+    $('add'+i).disabled=n===8;
+    for(let j=1;j<=n;j++){
+      const id=i<5 ? roles[i][0]+j : 'X'+(++flex);
+      roster.push({id, roles:eligible[i]});
+    }
+  });
+  $('addFlex').disabled=counts[5]===8;
+  const result=Coverage.solve(roster,{remaining:rounds-1,first:[],second:[],bans:[],used:[]});
+  const capacity=rounds*10;
+  $('totals').replaceChildren(node('em',capacity-result.missing),' / '+capacity);
+  $('players').textContent=roster.length;
+  $('progress').style.width=(capacity-result.missing)*100/capacity+'%';
+  $('demand').textContent='Need '+(rounds*2)+' per role';
+  $('counts').replaceChildren();
+  for(const role of roles){
+    const n=roster.filter(p=>p.roles.includes(role)).length;
+    const tag=node('span',role,n<rounds*2?'low':'');
+    tag.append(node('b',n));
+    $('counts').append(tag);
+  }
+  const notice=$('notice');
+  notice.className='status '+(result.ok?'ok':'warn');
+  if(result.ok) {
+    notice.replaceChildren(node('b','Full coverage'),'Both teams can fill every role without using a player twice.');
+  } else {
+    notice.replaceChildren(node('b',result.missing+' open slot'+(result.missing===1?'':'s')));
+    for(const group of result.bottlenecks){
+      const list=[...new Set(group.slots.map(s=>s.role))].join(' + ');
+      const n=group.aliases.length;
+      notice.append(node('p',list+' needs '+group.slots.length+' slots, but only '+n+' distinct player'+(n===1?' is':'s are')+' eligible.'));
+    }
+  }
+  $('board').replaceChildren();
+  result.assignments.forEach((game, i)=>{
+    const round=node('div',null,'round');
+    const top=node('div',null,'line');
+    top.append(node('b','R'+(i+1)),...roles.map(role=>node('small',role,'role')));
+    round.append(top);
+    for(const [side,team] of Object.entries(game)){
+      const line=node('div',null,'line');
+      line.append(node('b',side==='first'?'Team A':'Team B'));
+      for(const role of roles){
+        const id=team[role];
+        const el=node('div',id||'–',!id?'gap':id.startsWith('X')?'flex':'');
+        el.title=role+' · '+(id?id+' can play '+roster.find(e=>e.id===id).roles.join(' or '):'Open');
+        line.append(el);
+      }
+      round.append(line);
+    }
+    $('board').append(round);
+  });
+}
+labels.forEach((name,i)=>{
+  const control=node('div',null,'stepper');
+  const label=node('span',name);
+  const less=node('button','−'), more=node('button','+'), value=node('b');
+  value.id='n'+i; less.id='sub'+i; more.id='add'+i;
+  less.setAttribute('aria-label','Remove '+name); more.setAttribute('aria-label','Add '+name);
+  less.onclick=()=>{counts[i]--;update()};
+  more.onclick=()=>{counts[i]++;update()};
+  control.append(label,less,value,more);
+  $(i<5?'specialists':'shared').append(control);
+});
+$('rounds').onchange=update;
+$('addFlex').onclick=()=>{counts[5]++;update()};
+$('even').onclick=()=>{counts=[...Array(5).fill(2*Number($('rounds').value)),0,0,0];update()};
+$('reset').onclick=()=>{counts=defaults.slice();$('rounds').value='2';update()};
+update();
+</script>
+</body>
+</html>

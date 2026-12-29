@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1f2b65"/><stop offset=".38" stop-color="#8260ae"/><stop offset=".77" stop-color="#fa927f"/><stop offset="1" stop-color="#ffcf94"/></linearGradient>
+    <linearGradient id="bay" x2="0" y2="1"><stop stop-color="#816eae"/><stop offset=".5" stop-color="#3e4c87"/><stop offset="1" stop-color="#141c45"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#ffdaa4" stop-opacity=".6"/><stop offset="1" stop-color="#ffc8a9" stop-opacity="0"/></radialGradient>
+    <linearGradient id="beam"><stop stop-color="#fff4c6" stop-opacity=".68"/><stop offset="1" stop-color="#fff4c6" stop-opacity="0"/></linearGradient>
+    <pattern id="ripples" width="188" height="29" patternUnits="userSpaceOnUse"><path d="M8 4h30m12 2h18m16 8h62m-36 6h13m14-17h24M56 24h38" stroke="#baa9ef" stroke-width="2" opacity=".32"/></pattern>
+    <g id="pine"><path d="M0 0v-78M0-73l-15 39 9-2-16 22 15-3L-24 0H24L7-17l15 3L6-36l9 2Z" stroke="#141931" stroke-width="4" fill="#141931"/></g>
+    <path id="bird" d="M0 2Q9-1 17 8Q19-2 30-5" fill="none" stroke="#323059" stroke-width="3" stroke-linecap="round"/>
+    <path id="spark" d="M0-5 1-1 5 0 1 1 0 5-1 1-5 0-1-1Z" fill="#fff3d8"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h960v340H0z"/>
+  <circle cx="613" cy="230" r="195" fill="url(#halo)"/><circle cx="613" cy="230" r="68" fill="#ffeabe"/>
+  <g fill="#ffddde" opacity=".32"><path d="M402 209h180l-53-6-10-7-59 8zM546 224h88l-30-5zM690 197h215l-56-7-35-12-45 6-9 4zM345 250h145l-86-9z"/><path d="M0 171h255l-70-9-36-12-38 6-40-16-71 4z"/></g>
+  <use href="#spark" x="811" y="80"/><use href="#spark" x="566" y="112"/><use href="#spark" x="109" y="118"/><use href="#spark" x="414" y="52"/>
+  <g fill="#e9e4fb"><circle cx="300" cy="60" r="1.5"/><circle cx="102" cy="94" r="2"/><circle cx="485" cy="98" r="1.6"/><circle cx="666" cy="54" r="1.5"/><circle cx="749" cy="140" r="1.4"/><circle cx="901" cy="105" r="1.7"/><circle cx="695" cy="117" r="1.3"/></g>
+  <path d="M0 263 90 206 218 242 316 218 433 279 516 261 590 290 635 273 696 281 799 223 824 229 896 201 960 246V345H0Z" fill="#94577c"/>
+  <path d="M0 265 65 255 228 310 333 259 374 264 509 316 691 303 831 258 884 261 960 213V344H0Z" fill="#57407b"/>
+  <path d="M0 331 159 273 286 327 432 318 517 335 688 328 768 298 800 301 950 261 960 269V347H0Z" fill="#31325e"/>
+  <path fill="url(#bay)" d="M0 339h960v201H0z"/><path fill="url(#ripples)" d="M0 339h960v201H0z"/>
+  <path d="M548 342h123l-54 7 63 4-12 3-45 3 27 6-92 3 12-6 37-2-23-5-50-4 86-4ZM590 379l40-6 42 4-27 3-25-1ZM560 399l43-5 43 4-24 1-38 3zM602 413h62l-15 4h-72z" fill="#ffb893"/>
+  <g fill="#1c2247"><path d="M0 240 89 266 144 310 251 309 303 324 317 344 367 353 417 387 0 394Z"/><path d="M960 297 906 324 849 339 783 354 960 360Z"/></g>
+  <path d="M218 164l332-78v146z" fill="url(#beam)"/>
+  <path d="M205 166h28l12 150h-55z" fill="#ffdebd"/><path d="M218 166h15l12 150h-17z" fill="#bc8194"/>
+  <path d="M200 214h38l3 27h-44zM194 273h48l3 27h-54z" fill="#ad495d"/>
+  <path d="M195 173h48v8h-48zm6-19 18-21 18 21zm15-30h5v16h-5zm-4 67h8v12h-8zm0 62h8v13h-8z" fill="#242447"/>
+  <path d="M205 154h28v20h-28z" fill="#ffe490" stroke="#292240" stroke-width="3"/>
+  <path d="M140 292v28h50v-28z" fill="#edbfae"/><path d="M131 294l31-23 37 23z" fill="#823c5a"/>
+  <use href="#pine" transform="translate(123 332) scale(.91)"/><use href="#pine" transform="translate(83 324) scale(1.24)"/><use href="#pine" transform="translate(28 330) scale(1.62)"/>
+  <use href="#bird" x="387" y="165"/><use href="#bird" transform="translate(429 150) scale(.72)"/><use href="#bird" transform="translate(400 188) scale(.48)"/>
+  <g fill="#161833"><path d="M684 369h102l-15 14h-74zM699 350h62v20h-62zM712 341h31v10h-31z"/><path d="M732 341v-22h3v22z"/><path d="M0 330 88 338 161 349 206 374 273 383 349 424 415 445 451 540H0ZM960 443 850 456 764 492 696 512 653 540h307Z"/></g>
+  <path stroke="#ffdf95" stroke-width="6" stroke-dasharray="6 4" d="M705 357h50"/>
+</svg>

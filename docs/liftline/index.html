@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; form-action 'none'">
+  <title>Liftline · Verification desk</title>
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="desk.css"><link rel="stylesheet" href="two.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+    <rect width="34" height="34" rx="9" fill="#c5f77d"/>
+    <path d="M10 24V8m-5 5 5-5 5 5m9-3v16m-5-5 5 5 5-5" fill="none" stroke="#17281f" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>Liftline</div>
+  <nav aria-label="Liftline views"><a aria-current="page" href="index.html">Review desk</a><button type="button" id="openPair" aria-haspopup="dialog">Two calls</button><a href="#results">Trial results</a><a href="lab.html">Scenario lab</a></nav>
+  <div class="controls"><span class="sim">Offline exercise</span><button id="files">Shift files ↗</button></div>
+</div></header>
+<main class="wrap">
+  <noscript>Enable JavaScript in a browser to open the offline desk.</noscript>
+  <div class="intro">
+    <div><div class="eyebrow" id="site">Synthetic operator exercise</div>
+      <h1>Which lift gets the next call?</h1>
+      <p>Reports set the call order. Only a staff check can put a lift on a route.</p>
+    </div>
+    <div class="selectwrap"><label for="shift">Practice shift</label><select id="shift"></select></div>
+  </div>
+  <div id="notice" role="status"></div>
+  <div class="deskgrid">
+    <article class="card queue">
+      <div class="row"><h2>Verification queue</h2><button id="reset" class="plain">Reset checks ↻</button></div>
+      <div id="source" class="footnote"></div>
+      <div id="list"></div>
+      <div class="row qfooter"><p class="footnote" id="queueHint">Gains can overlap.</p><button class="plain" id="edit">Edit reports →</button></div>
+    </article>
+    <article class="card decision panel">
+      <div id="focus" tabindex="-1" aria-live="polite"></div>
+      <div id="actions">
+        <p id="question"></p>
+        <div class="actions">
+          <button id="open">Verified open</button><button class="secondary" id="closed">Verified closed</button>
+        </div>
+        <div class="subactions">
+          <button id="unresolved">No answer or conflict</button>
+          <button id="reveal">Use the drill’s staff answer →</button>
+        </div>
+      </div>
+      <div id="done" hidden>
+        <button id="next">Review next report →</button><button id="saveTop">Export handoff ↓</button>
+        <button id="withdraw">Withdraw confirmation</button>
+        <button id="retry">Enter a fresh reply</button>
+      </div>
+    </article>
+  </div>
+  <section class="card joint" id="joint" hidden aria-labelledby="jointTitle">
+    <div class="row"><h2 id="jointTitle">Trips needing linked checks</h2><span class="hint">Conditional only</span></div>
+    <p class="footnote">Every listed lift must be verified open. The same riders may have several options. Counts overlap.</p>
+    <div id="jointSets"></div>
+  </section>
+  <article class="card impact">
+    <div class="row"><div><h2>Trip impact</h2><p id="impactnote" class="footnote"></p></div><strong id="covered"></strong></div>
+    <div class="scroll" id="journeys"></div>
+    <div class="row timeline"><span id="elapsed"></span><button class="plain" id="advance">Simulate 31 minutes passing →</button></div>
+    <div class="row after"><p class="footnote" id="record"></p><button id="brief" class="plain">Save shift note ↓</button><button id="save">Export JSON ↓</button></div>
+  </article>
+  <section class="card comparison" id="comparison" hidden aria-labelledby="providerTitle">
+    <div class="row"><h2 id="providerTitle">Imported Token Factory comparison</h2><button id="forget" class="plain">Remove comparison ×</button></div>
+    <p class="footnote">Local file · origin unverified · no network connection. Check completion IDs and usage against the provider before reporting results.</p>
+    <p id="comparisonSummary"></p>
+    <div class="scroll" id="comparisonRows"></div>
+  </section>
+  <section id="results" class="card story">
+    <div class="eyebrow">12 synthetic drills · One verification per shift</div>
+    <div class="row"><h2>Where the reader helped</h2><a href="evaluation/dispatch-plan.md">Protocol ↗</a></div>
+    <div id="bench"></div>
+    <p id="limits"></p>
+    <fieldset class="challenge">
+      <legend>Can two surprise replies reverse the result?</legend>
+      <p class="footnote">Keep each reader’s original call. Change the simulated staff reply after the call. This stress test leaves the trial records above intact.</p>
+      <label><input type="checkbox" id="flipMill"> S05 · Mill reopens before the call</label>
+      <label><input type="checkbox" id="flipUnion"> S01 · Union stops after the report</label>
+      <output id="pivot" for="flipMill flipUnion" aria-live="polite"></output>
+    </fieldset>
+    <details><summary>Inspect every decision and both losses</summary><div id="trials" class="scroll"></div>
+    <p class="footnote">A working lift was available in every trial by design. Both local classification errors marked uncertain cases as unavailable. A second ruleset built on separate examples is included as a follow-up comparison.</p></details>
+  </section>
+  <section id="twoResults" class="card story" aria-labelledby="studyHeading">
+    <div class="eyebrow">Six synthetic networks · Two verifications per shift</div>
+    <div class="row"><h2 id="studyHeading">What changes with a second call?</h2><button id="examplePair" class="plain">Try Pier Nine →</button></div>
+    <p>How many more riders could meet their deadline if the dispatcher knew every lift’s status in advance? Each row shows the largest gap across all 32 patterns of working lifts. Lower is better.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Maximum gaps for each strategy" id="studyRows"></div>
+    <p id="studyText"></p>
+    <div class="counter"><h3>Does the reader still help?</h3><p id="twoLocal"></p></div>
+    <p class="footnote">Each network name starts a new exercise and clears prior checks. These results assume staff answer both calls. <a href="evaluation/TWO.md">Method and losses ↗</a></p>
+  </section>
+  <footer><a href="demo.html">Watch the walkthrough</a> · <a href="evidence.html">Replay public notices</a> · Fictional trips · No live service information · Never use for travel</footer>
+</main>
+<dialog id="planner" aria-labelledby="pairHeading">
+  <div class="pairHead">
+    <div><div class="eyebrow" id="pairContext"></div>
+    <h2 id="pairHeading" tabindex="-1">Two calls left</h2></div>
+    <button id="pairClose" class="plain">Return to desk ×</button>
+  </div>
+  <div class="pairTools">
+    <label for="pairMode">Plan for</label>
+    <select id="pairMode">
+      <option value="any">Any staff replies</option>
+      <option value="one">At most one wrong report</option>
+    </select>
+    <button id="usePier" class="plain">Try Pier Nine →</button>
+  </div>
+  <p id="assumptions"></p>
+  <p id="pairWarning" role="alert" hidden></p>
+  <div class="pairGrid">
+    <section class="pairLive">
+      <div class="pairSignal"><span id="pairStage"></span><span id="pairMinute"></span></div>
+      <h3 id="pairCall" tabindex="-1"></h3>
+      <p id="pairId"></p>
+      <blockquote id="pairQuote"></blockquote>
+      <p id="pairEvidence"></p>
+      <div id="pairCoverage"><strong id="pairCount"></strong><span id="pairTotal"></span></div>
+      <p id="pairChanged" role="status"></p>
+      <div id="pairAnswers">
+        <div class="actions">
+          <button id="pairOpen">Verified open</button>
+          <button id="pairClosed" class="secondary">Verified closed</button>
+        </div>
+        <div class="subactions">
+          <button id="pairHold">No reply or conflict</button>
+          <button id="pairSimulate">Use drill’s reply →</button>
+        </div>
+      </div>
+      <button class="pairPrimary" id="pairContinue" hidden>Review the second call →</button>
+      <button class="pairPrimary" id="pairFinish" hidden>Save shift note ↓</button>
+    </section>
+    <section class="pairTree">
+      <div class="eyebrow" id="treeLabel">Plan before the first reply</div>
+      <h3 id="pairStart"></h3>
+      <div id="pairBranches"></div>
+      <p id="pairHistory"></p>
+    </section>
+  </div>
+  <section id="gapBox">
+    <h3>Most riders missed with two calls</h3>
+    <p>Each strategy gets two checks. Compare it with someone who knows which lifts work before choosing. Lower is better.</p>
+    <div id="gapChart"></div>
+    <p id="gapScope"></p>
+    <details id="pairData">
+      <summary id="patternTitle">Inspect the staff replies</summary>
+      <p>Each row is hypothetical. Counts are people within their limits, including anyone already covered. A held lift stays out. No reply uses a separate fallback.</p>
+      <div id="pairTable" tabindex="0" class="scroll" role="region" aria-label="Hypothetical coverage by reply pattern"></div>
+      <button class="plain" id="pairExport">Download analysis JSON ↓</button>
+    </details>
+  </section>
+  <div class="pairFooter">
+    <button id="pairRestart" class="plain">Reset all checks ↻</button>
+    <button id="pairSave" class="outline">Export handoff ↓</button>
+  </div>
+  <p class="footnote">Fictional planning exercise. Only recorded, fresh staff checks can qualify a path. No live service information.</p>
+</dialog>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <div class="row"><h2 id="editorTitle">Edit radio reports</h2><button class="plain" id="cancel">Cancel ×</button></div>
+  <p>Use fictional text only. Starting a new exercise clears prior checks and the saved reader result. Edit age in minutes to test stale reports.</p>
+  <div id="inputs"></div>
+  <p id="invalid" role="alert"></p>
+  <button class="outline" id="apply">Start new exercise</button>
+</dialog>
+<dialog id="importer" aria-labelledby="ioTitle">
+  <div class="row"><h2 id="ioTitle">Shift files</h2><button class="plain" id="dismiss">Close ×</button></div>
+  <p>Use an anonymous exercise with five lifts. The browser reads files locally. A new shift starts without staff confirmations.</p>
+  <div class="inside"><h3>1. Prepare your shift</h3>
+    <p>Download the current JSON. Edit the station names, reports, links and aggregate time limits. Keep the codes intact.</p>
+    <button class="outline" id="template">Download shift ↓</button>
+    <label>Open shift JSON <input id="upload" type="file" accept=".json"></label>
+  </div>
+  <div class="inside"><h3>2. Add a reader result</h3>
+    <p>Rules work immediately. Open a matching local or Token Factory receipt from the CLI to rank reports. Importing it clears simulated checks. A receipt never confirms a lift.</p>
+    <button id="inspectRequest" class="plain">Inspect the direct request offline →</button>
+    <label>Open receipt JSON <input id="proof" type="file" accept=".json"></label>
+  </div>
+  <div class="inside"><h3>3. Compare all 12 drills</h3>
+    <p>Optional. Load a comparison file created by the CLI pack command. Liftline recalculates each decision from the 12 receipts.</p>
+    <label>Open comparison JSON <input id="batch" type="file" accept=".json"></label>
+  </div>
+  <p id="error" role="alert"></p>
+</dialog>
+<dialog id="contract" aria-labelledby="requestTitle">
+  <div class="row"><h2 id="requestTitle">Nebius Token Factory</h2><button id="back" class="plain">Back ×</button></div>
+  <p class="safety">Offline preview · No request sent</p>
+  <p>The reader receives five report IDs, lift codes and messages. Trip groups, clock, network and staff replies stay on this device. Keep all text fictional.</p>
+  <dl>
+    <dt>Direct POST</dt><dd>https://api.tokenfactory.nebius.com/v1/chat/completions</dd>
+    <dt>Model</dt><dd id="requestModel"></dd>
+    <dt>Request body · SHA-256</dt><dd id="requestHash"></dd>
+  </dl>
+  <details><summary>Inspect the exact JSON body</summary><pre id="requestBody"></pre></details>
+  <p>Only the separately authorized command-line tool can make this call. It requires an approved batch fingerprint and spending cap. The body hash above identifies one payload.</p>
+  <a href="SPONSOR.md">Read the verification guide ↗</a>
+</dialog>
+<script src="scenarios.js"></script><script src="engine.js"></script><script src="reader.js"></script>
+<script src="triage.js"></script><script src="connections.js"></script><script src="desk.js"></script><script src="batch.js"></script><script src="kit.js"></script><script src="two.js"></script><script src="round.js"></script><script src="two-desk.js"></script><script src="review.js"></script>
+</body></html>

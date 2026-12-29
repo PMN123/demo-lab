@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'">
+  <title>Liftline · One-call transit lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+    <rect width="34" height="34" rx="9" fill="#c5f77d"/>
+    <path d="M10 24V8m-5 5 5-5 5 5m9-3v16m-5-5 5 5 5-5" fill="none" stroke="#17281f" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>Liftline</div>
+  <nav aria-label="Liftline views"><a href="index.html">Review desk</a><a aria-current="page" href="lab.html">Simulation</a><a href="evidence.html">Outage replay</a><a href="stress.html">Stress test</a></nav>
+  <div class="controls"><span class="sim">Synthetic data</span>
+  <label for="scenario" class="sr">Choose a shift</label><select id="scenario"></select></div>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <div class="eyebrow" id="shift"></div>
+      <h1>Which lift should we check?</h1>
+      <p>One call to station staff. Find the transfer that could put the most riders within their trip limits.</p>
+    </div>
+    <div class="metric" aria-live="polite" id="metric"></div>
+  </section>
+  <section class="layout">
+    <article class="card network">
+      <div class="row">
+        <h2>Transfer map</h2>
+        <div class="legend"><span><b class="open">✓</b> Open</span><span><b class="closed">×</b> Closed</span><span><b class="unknown">?</b> Unclear</span></div>
+      </div>
+      <div id="map"></div>
+      <div id="dispatch"></div>
+      <button id="jump">Try a different report ↓</button>
+      <div class="age"><label class="switch"><input type="checkbox" id="age"> Age reports by 30 min</label><span>Trip limits stay fixed</span></div>
+    </article>
+    <article class="card decision" id="decision"></article>
+    <article class="card trips">
+      <div class="row">
+        <h2 id="impact">Trip impact</h2>
+        <label class="switch"><input type="checkbox" id="all"> All groups</label>
+      </div>
+      <div id="triptable"></div>
+    </article>
+    <article class="card compare">
+      <h2>Compare calls</h2>
+      <div id="compare"></div>
+    </article>
+  </section>
+  <details class="card audit" id="try">
+    <summary>Try a new field report</summary>
+    <p>Write a fictional update for the selected lift. This preview runs locally and leaves your dispatch decision unchanged.</p>
+    <div class="editor">
+      <label>Report text<input id="text" type="text" maxlength="220" value="Back in service pending inspection." autocomplete="off" spellcheck="false"></label>
+      <label>Sensor<select id="signal"><option value="open">Open</option><option value="closed">Closed</option><option value="">Missing</option></select></label>
+      <button id="example">Try a confirmed report</button>
+    </div>
+    <output aria-live="polite" id="preview"></output>
+  </details>
+  <details class="card audit">
+    <summary>Inspect reports and model decisions</summary>
+    <p>The local classifier reads each dispatch note. A fresh, unambiguous report must agree with a separate sensor. Simultaneous or expired reports need review. The table shows the evidence before the simulated call.</p>
+    <div class="scroll" id="audit"></div>
+  </details>
+  <footer>Fictional network · Offline simulation · No live transit or Nebius connection</footer>
+</main>
+<script src="scenarios.js"></script>
+<script src="dispatch.js"></script>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

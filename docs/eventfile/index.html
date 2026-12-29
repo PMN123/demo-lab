@@ -1,0 +1,1707 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Eventfile · Fictional event desk</title>
+<link rel="icon" href="data:,">
+<style>
+* { box-sizing: border-box }
+:root {
+  --paper: #fffefa;
+  --base: #f6f5ef;
+  --ink: #17332d;
+  --muted: #536962;
+  --green: #135845;
+  --green2: #0a4536;
+  --leaf: #e7f2e9;
+  --line: #d9ded5;
+  --amber: #77500e;
+  --honey: #fff1cd;
+  --red: #96382a;
+  --rose: #fce9e3;
+  --gray: #edf0ea;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--base);
+  font-size: 16px;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+body { margin: 0; line-height: 1.5 }
+button, input, select, textarea { font: inherit; color: inherit }
+button { cursor: pointer; border: none; background: none; padding: 0; text-align: inherit; line-height: 1.3; font-weight: 620 }
+button:disabled { opacity: .5; cursor: default }
+:focus-visible { outline: 3px solid #3978aa; outline-offset: 4px; border-radius: 5px }
+[tabindex="-1"]:focus { outline: none }
+button svg, svg.ico { width: 18px; height: 18px; flex: 0 0 auto; vertical-align: middle }
+[data-icon] { display: inline-flex; align-items: center; flex-shrink: 0 }
+[hidden] { display: none !important }
+h1,h2,h3,p { margin: 0 }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.035em }
+h1 { font: 500 clamp(36px,4vw,46px)/1.08 var(--serif); letter-spacing: -.044em }
+h2 { font-size: 20px; font-weight: 680 }
+h3 { font-size: 17px }
+small, .small { font-size: 13px; color: var(--muted) }
+strong { font-weight: 680 }
+.sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); border: 0; white-space: nowrap }
+.skip:focus { position: fixed; top: 10px; left: 10px; z-index: 9; background: white; padding: 10px }
+.wrap { max-width: 1190px; width: calc(100% - 88px); margin-inline: auto }
+.mast { border-bottom: 1px solid var(--line); background: var(--paper) }
+.mast-inner, .mast-tools, nav, .brand, .local, .row, .heading, .heading-actions, .btns, .ledger-title, .fact, .eyebrow, .line { display: flex; align-items: center }
+.mast-inner, .row, .heading { justify-content: space-between; gap: 16px }
+.mast-inner { min-height: 72px; gap: 34px }
+.brand { letter-spacing: -.053em; font-size: 26px; font-weight: 740; gap: 9px }
+.brand svg { width: 38px; height: 36px }
+nav { align-self: stretch; gap: 7px }
+nav button { color: var(--muted); padding: 10px 16px; font-size: 15px; border-radius: 9px }
+nav button:hover, .icon-btn:hover { background: var(--base) }
+nav button[aria-current] { color: var(--green2); background: var(--leaf) }
+.mast-tools { gap: 23px; margin-left: auto }
+.local { font-size: 13px; font-weight: 550; gap: 8px; color: var(--muted); white-space: nowrap }
+.divider { color: #8b9990 }
+.dot { height: 8px; width: 8px; border-radius: 50%; background: #247c5d }
+.bare, .primary, .secondary, .icon-btn, .text-btn {
+  display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+  font-size: 14px; min-height: 36px; border-radius: 9px; transition: background-color .15s;
+}
+.bare { color: var(--green); padding: 6px 9px }
+.bare:enabled:hover, .secondary:enabled:hover { background: var(--leaf) }
+.primary, .secondary { padding: 11px 17px; min-height: 44px; border: 1px solid #bfcac0; background: var(--paper); font-size: 15px }
+.primary { color: white; background: var(--green); border-color: var(--green) }
+.primary:enabled:hover { background: var(--green2) }
+.text-btn { color: var(--green); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; padding: 3px }
+.icon-btn { width: 40px; height: 40px; background: var(--gray) }
+.heading { margin: 29px 0 22px }
+.overline, .label, .table-head, .eyebrow, .call-index {
+  color: var(--muted); font: 650 11.5px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .09em
+}
+.overline { margin-bottom: 6px; color: var(--green) }
+.heading-actions { gap: 12px }
+.desk { display: grid; grid-template-columns: 304px minmax(0,1fr); gap: 20px; align-items: stretch }
+.paper { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 2px 4px rgba(26,47,34,.025) }
+.inbox { overflow: hidden; display: flex; flex-direction: column }
+.inbox-top { padding: 21px 21px 14px }
+#progressText { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums }
+progress { display: block; border-radius: 3px; overflow: hidden; width: 100%; height: 5px; background: var(--gray); border: 0; margin-top: 13px; accent-color: var(--green) }
+progress::-webkit-progress-bar { background: var(--gray) }
+progress::-webkit-progress-value { background: var(--green); border-radius: 3px }
+progress::-moz-progress-bar { background: var(--green) }
+#messages { display: grid; gap: 4px; padding: 0 10px; overflow-y: auto; max-height: 419px; scrollbar-width: thin; overscroll-behavior: contain }
+.notice { font-size: 14px; display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; width: 100%; text-align: left; padding: 13px 11px; border-radius: 11px; border: 1px solid transparent; align-items: center; min-height: 72px }
+.notice:hover { background: var(--base) }
+.notice[aria-current] { background: var(--leaf); border-color: #bad4c5 }
+.notice .n, .call-index { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: var(--mono); font-weight: 650; font-size: 12px; color: var(--muted); border: 1px solid #cad4cd }
+.notice[aria-current] .n { background: var(--green); color: white; border-color: var(--green) }
+.notice.done:not([aria-current]) .n { background: var(--leaf); color: var(--green); border-color: transparent }
+.notice .n svg { width: 16px; height: 16px }
+.notice .subject, .subline { display: block; min-width: 0; white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
+.notice .subject { font-size: 15px; letter-spacing: -.02em; font-weight: 670 }
+.notice .subline { display: block; font-size: 13.5px; font-weight: 440; color: var(--muted); margin-top: 5px }
+.inbox-end { margin-top: auto; padding: 10px 14px; border-top: 1px solid var(--line) }
+.inbox-end .bare { min-height: 33px }
+#detail { padding: 24px 28px 22px; display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; position: relative }
+.eyebrow { font-size: 11.5px; gap: 8px; min-height: 23px }
+.eyebrow svg { width: 16px; height: 16px }
+.ref { margin-left: auto; font-weight: 510; letter-spacing: .035em; text-transform: none }
+.detail-heading { font-size: clamp(21px,2vw,27px); font-weight: 675; margin: 10px 0 13px; letter-spacing: -.035em }
+.source { font-size: 16px; line-height: 1.65; color: #253b35; white-space: pre-line; max-width: 74ch; margin-bottom: 18px; overflow-wrap: anywhere }
+.source p + p { margin-top: 6px }
+mark { background: transparent; color: inherit; padding: 1px 0; border-radius: 2px }
+mark.admission { background: linear-gradient(transparent 66%,#c6e8d7 66%) }
+mark.funding { background: linear-gradient(transparent 66%,#ffdda0 66%) }
+.meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 13px }
+.fact { font-size: 13px; gap: 7px; color: var(--muted); font-weight: 520 }
+.fact svg { width: 16px; height: 16px }
+.decisions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin: 0 0 13px }
+.tile { padding: 16px 18px; border-radius: 12px; background: var(--gray); color: var(--ink); min-height: 110px }
+.good { background: var(--leaf); color: var(--green2) }
+.wait { background: var(--honey); color: var(--amber) }
+.bad { background: var(--rose); color: var(--red) }
+.tile .label { display: flex; align-items: center; gap: 7px; color: inherit; font: 600 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; letter-spacing: -.005em; text-transform: none }
+.tile .value { font: 650 clamp(22px,2vw,27px)/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; margin: 6px 0 4px; letter-spacing: -.04em }
+.tile .why { font-size: 13px; line-height: 1.4 }
+.details-label { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 0 8px; padding-top: 10px; border-top: 1px solid var(--line) }
+.details-label .bare { min-height: 30px; padding: 4px 7px; font-size: 13px }
+.details-label .bare svg { width: 15px; height: 15px }
+.outcome, .warning { display: flex; align-items: flex-start; gap: 9px; font-weight: 540; font-size: 14px; line-height: 1.45 }
+.outcome svg, .warning svg { margin-top: 2px }
+.outcome { margin-bottom: 10px }
+.outcome.alert { color: var(--red) }
+.warning { margin: 5px 0 10px; background: #fff5d9; color: #754c08; padding: 10px 13px; border-radius: 9px }
+.notice-report { padding: 9px 12px; margin: 0 0 10px; display: flex; gap: 8px; align-items: center; font-size: 14px; border-radius: 9px; font-weight: 560 }
+.notice-report.neutral { background: var(--gray) }
+.summary { color: var(--muted); font-size: 13.5px; margin: 0 0 10px; line-height: 1.55 }
+.detail-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 11px }
+.detail-foot .bare { padding-left: 1px }
+.btns { flex-wrap: wrap; gap: 10px }
+#ledger, #history { margin-top: 20px; overflow: hidden }
+.ledger-head, .ledger-body { padding: 18px 23px }
+.ledger-title { gap: 10px }
+.count { height: 24px; display: inline-flex; align-items: center; justify-content: center; min-width: 24px; padding: 0 7px; color: var(--green); background: var(--leaf); font-size: 13px; font-weight: 660; border-radius: 8px }
+.empty { display: flex; align-items: center; gap: 10px; padding: 0 23px 22px; color: var(--muted); font-size: 14px }
+.ledger-grid { display: grid; grid-template-columns: minmax(0,1.75fr) minmax(0,.85fr) minmax(0,1fr) minmax(0,1.45fr) 20px; align-items: center; gap: 14px; padding: 14px 23px }
+.table-head { padding-block: 9px; background: #f0f2eb; border-block: 1px solid var(--line); letter-spacing: .05em; font-size: 11px }
+details + details { border-top: 1px solid var(--line) }
+summary { cursor: pointer; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary:hover { background: #f8f9f3 }
+summary:focus-visible { outline-offset: -4px }
+.record-name strong,.record-name small { display: block; overflow-wrap: anywhere }
+.record-name strong { font-size: 15.5px; letter-spacing: -.02em }
+.record-name small { margin-top: 3px }
+.status { display: inline-flex; justify-self: start; font-size: 13px; border-radius: 7px; padding: 4px 9px; font-weight: 620 }
+.status.gray { background: var(--gray); color: var(--muted) }
+.next { font-size: 14px; color: var(--muted); overflow-wrap: anywhere }
+.next.alert { color: var(--red); font-weight: 570 }
+details[open] summary .chev { transform: rotate(180deg) }
+.expanded { padding: 15px 24px 21px; border-top: 1px dashed var(--line); background: #fbfbf6; font-size: 14px; overflow-wrap: anywhere }
+.expanded ol { margin: 13px 0 0; padding-left: 20px }
+.expanded li { margin-top: 10px; padding-left: 3px }
+.expanded li::marker { font-weight: 650; color: var(--green) }
+.expanded li p { margin: 3px 0 }
+footer.wrap { display: flex; justify-content: space-between; gap: 10px; padding: 25px 0 34px; color: var(--muted); font-size: 12.5px }
+.guide-grid, .trial-grid, .field-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px }
+.guide-card, .privacy { padding: 26px }
+.guide-card .call-index { margin-bottom: 17px; width: 36px; height: 36px; color: var(--green); background: var(--leaf); border: 0 }
+.guide-card p,.privacy p,.copy { color: #425a52; margin: 10px 0; max-width: 77ch; font-size: 15.5px; line-height: 1.65 }
+.privacy { margin-top: 18px }
+.privacy p { max-width: 99ch }
+.guide-card .secondary { margin-top: 10px }
+dialog { max-width: 550px; width: calc(100% - 36px); max-height: 89vh; color: var(--ink); background: var(--paper); border: 1px solid var(--line); padding: 22px 25px 25px; border-radius: 17px; box-shadow: 0 12px 80px #102a2240 }
+dialog::backdrop { background: rgba(18,42,33,.46); backdrop-filter: blur(3px) }
+.modal-head { margin-bottom: 13px }
+.modal-head h2 { font-size: 23px }
+.modal-bottom { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 20px }
+label { display: block; font-weight: 610; font-size: 14px; min-width: 0 }
+input,textarea,select { display: block; font-size: 16px; margin-top: 6px; background: #fff; font-weight: 430; border: 1px solid #aebdb3; border-radius: 8px; width: 100%; max-width: 100%; padding: 10px 11px; min-width: 0; line-height: 1.35; overflow: hidden }
+select { min-height: 44px; text-overflow: ellipsis; padding-right: 20px }
+textarea { resize: vertical; overflow: auto; min-height: 122px }
+#modalBody > label, #modalBody > .field-grid { margin-top: 14px }
+#modalBody > .copy { font-size: 14.5px; line-height: 1.5 }
+#modalBody .field-grid { gap: 12px }
+#modalBody .audit { padding: 12px 0 12px 16px; border-left: 3px solid #b6d6c6; margin: 14px 0; font-size: 15px; overflow-wrap: anywhere }
+.audit p { margin-top: 4px }
+.audit small { display: block; margin: 4px 0 }
+.error { color: var(--red); font-size: 14px; font-weight: 600; margin-top: 10px }
+.error:empty { display: none }
+[aria-invalid="true"] { border: 2px solid var(--red); background: #fff5f0 }
+.intro, .results { display: grid; grid-template-columns: 1.3fr 1fr; padding: 32px; gap: 34px; align-items: center }
+.big { font: 500 33px/1.15 var(--serif); letter-spacing: -.04em }
+.intro .copy { max-width: 56ch }
+.steps { list-style: none; padding: 0; margin: 18px 0 20px; display: grid; gap: 14px }
+.steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px }
+.steps span:first-child { color: var(--green); background: var(--leaf); border: 0; flex: 0 0 auto }
+.steps small { display: block; margin-top: 2px; font-size: 14px }
+.options { padding: 20px 23px; background: #f3f5ec; border-radius: 13px }
+.options label + label { margin-top: 15px }
+.options .primary { width: 100%; margin-top: 19px }
+.options small { display: block; margin-top: 10px }
+.round-header { align-items: center; margin-bottom: 16px }
+.round-header .copy { margin: 4px 0 0; font-size: 14px }
+.clock { background: var(--ink); color: var(--paper); font: 540 21px var(--mono); padding: 12px 16px; border-radius: 10px; white-space: nowrap; min-width: 126px; text-align: right }
+.trial-card { padding: 20px }
+.trial-card .mail { background: #f3f5ed; padding: 15px; margin-bottom: 14px; border-radius: 10px; min-height: 120px; font-size: 15px }
+.mail strong { display: block; margin-bottom: 6px }
+.trial-card .field-grid { grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: 12px 16px }
+.trial-cta { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 17px }
+.trial-cta .small { font-size: 14px }
+.round-box { padding: 30px; max-width: 770px; margin: 0 auto }
+.round-box .primary { margin-top: 10px }
+.scoreboard { background: var(--leaf); color: var(--green2); padding: 23px 24px; border-radius: 14px }
+.scoreboard small { font-size: 14px; color: var(--green2) }
+.scoreboard .delta { font-size: 35px; line-height: 1.15; letter-spacing: -.035em; margin: 10px 0 13px; font-weight: 680 }
+.scoreboard .row { font-size: 15px; padding: 9px 0; border-top: 1px solid #b9d6c3 }
+.results .btns { margin-top: 16px }
+.history-body { padding: 0 23px 20px }
+.history-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 10px; font-size: 14px; padding: 10px 0; border-top: 1px solid var(--line) }
+.history-row > span { overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+@media(min-width: 1350px) { .wrap { max-width: 1210px } .desk { grid-template-columns: 321px minmax(0,1fr) } .source { font-size: 17px } }
+@media(max-width: 1050px) {
+  .wrap { width: calc(100% - 46px) }
+  .mast-inner, .mast-tools { gap: 15px }
+  nav { gap: 3px } nav button { padding-inline: 11px }
+  .desk { grid-template-columns: 267px minmax(0,1fr); gap: 15px }
+  #detail { padding: 21px 22px 18px }
+  .notice { padding-inline: 7px }
+  .tile { padding: 13px 15px }
+  .trial-card .field-grid { grid-template-columns: 1fr 1fr }
+  .trial-card .field-grid label:first-child { grid-column: 1/-1 }
+  .trial-card .field-grid label:nth-child(2) { grid-column: 1/-1 }
+}
+@media(max-width: 865px) {
+  .mast-inner { flex-wrap: wrap; padding: 13px 0 11px; gap: 10px 15px }
+  nav { order: 3; flex: 1 0 100%; gap: 5px }
+  nav button { flex: 1; text-align: center; padding: 9px 5px }
+  .heading { margin: 19px 0 16px }
+  .desk, .intro, .results { grid-template-columns: 1fr }
+  .inbox { display: block }
+  .inbox-top { padding: 13px 16px 10px }
+  .inbox-top h2 { font-size: 17px }
+  progress { margin-top: 8px; height: 4px }
+  #messages { display: flex; overflow-x: auto; max-height: none; padding-bottom: 7px; scroll-padding-inline: 10px }
+  .notice { min-height: 59px; padding: 8px; width: 240px; flex: 0 0 auto }
+  .notice .subline { margin-top: 3px }
+  .inbox-end { padding: 0 11px 2px; border: 0 }
+  .inbox-end .bare { font-size: 13px; min-height: 32px }
+  .intro,.results { gap: 14px; padding: 22px }
+  .ledger-grid { grid-template-columns: minmax(0,1.55fr) 1fr 1fr 20px; gap: 10px }
+  .ledger-grid .next { grid-column: 1/-1 }
+  .ledger-grid .chev { grid-column: 4; grid-row: 1 }
+  .table-head span:nth-child(4) { display: none }
+  .trial-grid { grid-template-columns: 1fr }
+  .trial-card .field-grid label:first-child,.trial-card .field-grid label:nth-child(2) { grid-column: auto }
+  .trial-card .field-grid { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr) }
+  .trial-card .mail { min-height: auto }
+}
+@media(max-width: 610px) {
+  .wrap { width: calc(100% - 28px) }
+  .brand { font-size: 22px; gap: 5px }
+  .brand svg { width: 31px; height: 30px }
+  .local { font-size: 11.5px; gap: 5px }
+  .mast-tools { gap: 4px }
+  .mast-tools .bare { font-size: 12px; gap: 4px; padding-inline: 5px }
+  .mast-tools .bare svg { width: 14px; height: 14px }
+  .mast-inner { gap: 8px 4px }
+  nav button { font-size: 14px }
+  h1 { font-size: 33px }
+  .heading .overline { font-size: 10px; margin-bottom: 4px }
+  .heading { flex-wrap: wrap; gap: 10px }
+  .heading-actions .secondary { font-size: 13px; padding: 8px 10px; gap: 5px; min-height: 39px }
+  .paper { border-radius: 14px }
+  #detail { padding: 16px }
+  .eyebrow { gap: 6px; font-size: 10.5px; letter-spacing: .045em; flex-wrap: wrap }
+  .source { font-size: 15.5px }
+  .decisions { gap: 9px }
+  .tile { padding: 12px; min-height: 108px }
+  .tile .label { font-size: 13px; gap: 4px }
+  .tile .value { font-size: 21px }
+  .tile .why { font-size: 12.5px }
+  .tile .label svg { width: 15px; height: 15px }
+  .details-label .label { font-size: 10.5px; letter-spacing: .04em }
+  .detail-foot { flex-wrap: wrap; gap: 8px }
+  .detail-foot .primary { flex-grow: 1 }
+  .detail-foot .bare { font-size: 13px }
+  .ledger-head { padding: 14px 15px }
+  .ledger-title { gap: 6px }
+  .ledger-head h2 { font-size: 18px }
+  .ledger-head .bare { font-size: 13px; padding: 4px }
+  .empty { padding: 0 15px 17px; align-items: flex-start }
+  .ledger-grid { padding: 14px 15px; grid-template-columns: 1fr 1fr 20px; gap: 9px }
+  .table-head { display: none }
+  .ledger-grid .chev { grid-column: 3 }
+  .record-name { grid-column: 1/3 }
+  .status { font-size: 12.5px }
+  .status::before { content: attr(data-axis) " · "; font-weight: 450; margin-right: 3px }
+  .ledger-grid .status { display: block }
+  .expanded { padding: 14px 16px }
+  .guide-grid { grid-template-columns: 1fr }
+  .guide-card,.privacy,.round-box,.intro,.results { padding: 20px }
+  .big { font-size: 28px }
+  .copy { font-size: 15px }
+  .round-header { align-items: flex-start }
+  .clock { font-size: 16px; padding: 10px; min-width: 97px }
+  .trial-card { padding: 14px }
+  .trial-card .field-grid { grid-template-columns: 1fr 1fr; gap: 13px 10px }
+  .trial-card .field-grid label:first-child,.trial-card .field-grid label:nth-child(2) { grid-column: 1/-1 }
+  .trial-cta { flex-direction: column; align-items: stretch }
+  .history-body { padding: 0 15px 15px }
+  .history-row { font-size: 12px; gap: 6px }
+  dialog { padding: 17px }
+  #modalBody .field-grid { grid-template-columns: 1fr }
+  footer.wrap { font-size: 11px; flex-wrap: wrap }
+}
+@media(max-width: 395px) {
+  .mast-tools .local { font-size: 0; gap: 0 }
+  .mast-tools .local::after { content: "Fictional data"; font-size: 11.5px; margin-left: 5px }
+  .tile .label svg { display: none }
+  .tile { padding: 10px }
+  .tile .value { font-size: 19px }
+  .details-label { flex-wrap: wrap }
+  .ledger-head { gap: 6px; flex-wrap: wrap }
+  .ledger-title h2 { font-size: 16px }
+  .ledger-head .bare { font-size: 12px }
+}
+@media(prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important } }
+@media(forced-colors: active) { .tile,.status,.notice,.primary,.secondary { border: 1px solid CanvasText } }
+
+.trial-ref { margin-top: 5px; font: 500 13px/1.5 var(--mono); color: var(--muted) }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to workspace</a>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <button class="brand" type="button" data-page="review" aria-label="Eventfile home">
+      <svg width="39" height="37" viewBox="0 0 40 38" fill="none" aria-hidden="true">
+        <path d="M2 8a4 4 0 0 1 4-4h9l5 5h13a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#195848"/>
+        <path d="M10 11h20v17H10z" fill="#fffdf7" stroke="#fffdf7" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M12 14h15m-15 4h10" stroke="#195848" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M2 21h15l4-4h17l-2 13a4 4 0 0 1-4 3H6a4 4 0 0 1-4-4z" fill="#e9ad4f"/>
+        <path d="m19 25 3 3 6-6" stroke="#1a392f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Eventfile
+    </button>
+    <nav aria-label="Workspace">
+      <button data-page="review" aria-current="page" type="button">Review</button>
+      <button data-page="compare" type="button">Compare</button>
+      <button data-page="guide" type="button">Field guide</button>
+    </nav>
+    <div class="mast-tools">
+      <span class="local"><span class="dot"></span>Offline <span class="divider">/</span> Fictional data</span>
+      <button type="button" id="reset" class="bare"><span data-icon="reset"></span>Reset</button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="main" tabindex="-1">
+<noscript>JavaScript is required to run this offline demo. No information is transmitted.</noscript>
+<div id="review" class="page">
+  <div class="heading">
+    <div>
+      <p class="overline">WEEK OF JANUARY 4, 2027</p>
+      <h1>Event mail</h1>
+    </div>
+    <div class="heading-actions">
+      <button type="button" class="secondary" id="add"><span data-icon="plus"></span>Add fictional notice</button>
+    </div>
+  </div>
+  <div class="desk">
+    <aside class="inbox paper" aria-label="Fictional notices">
+      <div class="inbox-top">
+        <div class="row"><h2>Inbox</h2><span id="progressText"></span></div>
+        <progress id="progress" aria-label="Notices reviewed" max="5" value="0"></progress>
+      </div>
+      <div id="messages"></div>
+      <div class="inbox-end"><button class="bare" id="undo" type="button" disabled><span data-icon="undo"></span>Undo last review</button></div>
+    </aside>
+    <section id="detail" class="paper" aria-label="Review one notice" tabindex="-1"></section>
+  </div>
+  <section id="ledger" class="paper" aria-label="Filed events">
+    <div class="ledger-head row">
+      <div class="ledger-title"><h2>Event ledger</h2><span id="ledgerCount" class="count"></span></div>
+      <button id="export" type="button" class="bare" disabled><span data-icon="download"></span>Export JSON</button>
+    </div>
+    <div id="ledgerRows"></div>
+  </section>
+</div>
+<div id="compare" class="page" hidden>
+  <div class="heading">
+    <div><p class="overline">WORKFLOW COMPARISON</p><h1>Try it both ways</h1></div>
+    <button id="restartPair" class="bare" type="button" hidden><span data-icon="reset"></span>Restart pair</button>
+  </div>
+  <div id="experiment"></div>
+  <section class="paper" id="history" hidden></section>
+</div>
+<div id="guide" class="page" hidden>
+  <div class="heading">
+    <div><p class="overline">FIELD GUIDE</p><h1>One notice, two decisions</h1></div>
+    <button data-page="review" class="primary" type="button">Review the inbox <span data-icon="arrow"></span></button>
+  </div>
+  <div class="guide-grid">
+    <section class="paper guide-card">
+      <span class="call-index">01</span>
+      <h2>Check the source</h2>
+      <p>Work through a fictional week for one event applicant. The highlights show which words support each suggestion. A place at an event and help paying for a trip are separate decisions.</p>
+      <p>Unknown means the notice left it open. A receipt only confirms a request arrived. An approved cap still leaves eligibility, receipts and payment to verify.</p>
+    </section>
+    <section class="paper guide-card">
+      <span class="call-index">02</span>
+      <h2>Review, then file</h2>
+      <p>Choose <strong>Edit fields</strong> to correct a name, reference, status or amount. File each notice to update the ledger. A repeat adds no evidence. Contradictory decisions remain in the history for review.</p>
+      <p>Expand an event to trace the original wording. Undo walks back one review at a time. Export creates a local JSON summary without message bodies or trial times.</p>
+    </section>
+    <section class="paper guide-card">
+      <span class="call-index">03</span>
+      <h2>See where AI helps</h2>
+      <p>A small, fixed Naive Bayes classifier scores word patterns for admission, funding and other messages. It uses counts from 18 invented examples. Check the second notice for a transport request with an implied topic.</p>
+      <p>Only a receipt or pending state can be suggested by the classifier alone, with a topic clue and a clear lead. Rules require decision language for an award. Every result still needs your review.</p>
+    </section>
+    <section class="paper guide-card">
+      <span class="call-index">04</span>
+      <h2>Time a fair comparison</h2>
+      <p>In <strong>Compare</strong>, enter two notices by hand, then review the same fields with assistance. The clock includes checking and fixes. Try three pairs, reversing the order for the middle one.</p>
+      <p>The comparison covers four fields per notice. It excludes inbox search, import and follow-up. Familiarity can help the second round. A slower assisted result is valid.</p>
+      <button type="button" class="secondary" data-page="compare">Start a comparison <span data-icon="arrow"></span></button>
+    </section>
+  </div>
+  <div class="paper privacy">
+    <h2>Keep this edition fictional</h2>
+    <p>No mailbox, server, account or network connection is needed. The page holds data in memory. Reload to clear the session. Files you download stay on your device. Use invented examples only, without contact or personal details. The input checks cannot catch all private information.</p>
+    <p>Use one event and year per subject, one applicant per edition and short English sentences. This prototype can miss dates, nonstandard wording or a cancellation. Verify everything in the source. It never books travel, sends messages, or verifies a sender.</p>
+  </div>
+</div>
+</main>
+<footer class="wrap"><span>Eventfile · Synthetic edition</span><span>Session only. Reload to clear.</span></footer>
+<p id="announce" aria-live="polite" class="sr"></p>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="modal-head row">
+    <h2 id="dialogTitle"></h2><button class="icon-btn" id="close" type="button" aria-label="Close dialog"><span data-icon="close"></span></button>
+  </div>
+  <form id="modalForm" autocomplete="off">
+    <div id="modalBody"></div>
+    <p id="problem" class="error" role="alert"></p>
+    <div class="modal-bottom"><button class="secondary" type="button" id="cancel">Cancel</button><button class="primary" type="submit" id="confirm">Apply</button></div>
+  </form>
+</dialog>
+<script>
+// Fixed word counts from the original Eventfile classifier.
+// Six fictional examples per topic. No fitting, updates or network at runtime.
+(function(root) {
+  "use strict";
+  const counts = {
+  "admission": {
+    "a": 1,
+    "accepted": 1,
+    "admission": 1,
+    "and": 1,
+    "application": 6,
+    "as": 1,
+    "attend": 1,
+    "attendance": 1,
+    "attendee": 1,
+    "being": 1,
+    "conference": 1,
+    "decision": 1,
+    "for": 2,
+    "hackathon": 2,
+    "hacker": 2,
+    "is": 2,
+    "participate": 1,
+    "received": 1,
+    "registration": 1,
+    "reviewed": 1,
+    "selection": 1,
+    "status": 1,
+    "submitting": 1,
+    "thank": 1,
+    "this": 1,
+    "ticket": 1,
+    "to": 2,
+    "we": 1,
+    "you": 1,
+    "your": 4
+  },
+  "funding": {
+    "accommodation": 1,
+    "airfare": 1,
+    "and": 2,
+    "application": 3,
+    "assistance": 1,
+    "awarded": 1,
+    "been": 1,
+    "being": 1,
+    "expenses": 1,
+    "for": 2,
+    "fund": 1,
+    "funding": 1,
+    "grant": 1,
+    "has": 1,
+    "is": 1,
+    "lodging": 1,
+    "received": 1,
+    "reimbursement": 1,
+    "request": 3,
+    "reviewed": 1,
+    "scholarship": 1,
+    "stipend": 1,
+    "support": 1,
+    "transport": 1,
+    "travel": 5,
+    "was": 1,
+    "your": 4
+  },
+  "other": {
+    "and": 1,
+    "application": 1,
+    "applications": 1,
+    "apply": 1,
+    "bird": 1,
+    "code": 1,
+    "community": 1,
+    "early": 1,
+    "engineering": 1,
+    "event": 1,
+    "in": 1,
+    "intern": 1,
+    "interview": 1,
+    "job": 1,
+    "login": 1,
+    "news": 1,
+    "newsletter": 1,
+    "now": 1,
+    "open": 1,
+    "opens": 1,
+    "password": 1,
+    "please": 1,
+    "prices": 1,
+    "registration": 1,
+    "reset": 1,
+    "schedule": 1,
+    "sign": 1,
+    "software": 1,
+    "soon": 1,
+    "the": 1,
+    "ticket": 1,
+    "to": 2,
+    "weekly": 1,
+    "welcome": 1,
+    "your": 2
+  }
+};
+  if (typeof module !== "undefined" && module.exports) module.exports = counts;
+  else root.EventWeights = counts;
+})(globalThis);
+
+// Eventfile's offline extraction and ledger. No DOM, I/O or fixture lookups.
+(function (root) {
+  "use strict";
+  const weights = typeof module !== "undefined" && module.exports
+    ? require("./weights.js") : root.EventWeights;
+  const topics = Object.keys(weights);
+  const vocab = new Set(Object.values(weights).flatMap(Object.keys));
+  const denominators = Object.fromEntries(topics.map(topic => [
+    topic, vocab.size + Object.values(weights[topic]).reduce((a, b) => a + b, 0)
+  ]));
+  const statuses = {
+    admission: ["unknown", "received", "under review", "waitlisted", "accepted", "registered", "rejected", "withdrawn"],
+    funding: ["unknown", "received", "under review", "approved", "denied", "withdrawn"]
+  };
+  const fields = ["event", "reference", "admission", "funding"];
+  const space = value => String(value ?? "").trim().replace(/\s+/g, " ");
+  const keyOf = name => space(name).normalize("NFKC").toLowerCase();
+  const groupKey = (event, reference) => JSON.stringify([keyOf(event), space(reference).toUpperCase()]);
+  const unique = values => Array.from(new Set(values.filter(Boolean)));
+  const shape = /^.{2,68} 20\d{2}$/u;
+  const contact = /@|https?:|www\.|mailto:|(?!(?:20\d{2}-\d{2}-\d{2}\s+\d{1,2}:))\b(?:\+?\d[\s().-]*){10,}|\b(?:from|to|bcc|cc|phone|address|tel)\s*:/i;
+  const entry = /\b(?:hacker|speaker|admission|admitted|registration|attendee|participation|attendance|spot|ticket|place|seat|reserve list|participant|wait(?:ing)?[ -]?list(?:ed)?)\b/i;
+  const travel = /\b(?:travel|funding|reimbursement|stipend|airfare|travel-related|(?:transportation|transport|rail|train|flight|lodging|hotel|bus) (?:grant|support|bursary|assistance|scholarship)|(?:train|rail|bus|return) fare)\b/i;
+  const maybe = /\b(?:if|when|unless|once|may|might|could|eligible|would|whether|should|before|previously|originally|example|sample|suppose|ignore|pretend|mark|say|imagine|can|will|must|hope|hoping|expect|expects|anticipate|assuming|provided|potentially|possibly|conditionally|conditional|provisional|provisionally|subject to|only if|in case|people|anyone|somebody|someone|verify that|confirm whether)\b/i;
+  const topicCues = {
+    funding: new Set(["transport", "accommodation", "expenses", "lodging", "assistance", "grant", "scholarship", "support"]),
+    admission: new Set(["attend", "participate", "hackathon", "selection", "attendee", "attendance", "admission"]),
+    other: new Set(["login", "newsletter", "code", "password", "job", "interview", "reset"])
+  };
+
+  // Equal priors, add-one smoothing and an abstention margin of log(2).
+  // A model-only route needs a topic word and can suggest only a non-final state.
+  function classify(text) {
+    const tokens = (String(text).toLowerCase().match(/[a-z]+/g) || []).filter(t => vocab.has(t));
+    const scores = topics.map(topic => {
+      const score = tokens.reduce((sum, word) =>
+        sum + Math.log(((weights[topic][word] || 0) + 1) / denominators[topic]), 0);
+      return {topic, score};
+    }).sort((a, b) => b.score - a.score);
+    const margin = scores[0].score - scores[1].score;
+    const winner = scores[0].topic;
+    const cues = unique(tokens.filter(t => topicCues[winner].has(t)));
+    return {
+      label: margin >= Math.log(2) ? winner : "uncertain", cues,
+      margin: Math.round(margin * 100) / 100
+    };
+  }
+
+  function validateNotice({subject, body}) {
+    if (typeof subject !== "string" || typeof body !== "string" || !subject.trim() || !body.trim())
+      throw new Error("Add a fictional subject and message.");
+    if (subject.length > 140 || body.length > 1200)
+      throw new Error("Use at most 140 characters for the subject and 1,200 for the message.");
+    if (contact.test(subject + "\n" + body))
+      throw new Error("Use fictional text only. Remove contact details, links and address headers.");
+    if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(subject + body))
+      throw new Error("Remove hidden control characters.");
+    if (/\b(?:password|login code|verification code|one.time code|job interview|internship)\b/i.test(subject + " " + body))
+      throw new Error("Use a fictional event notice, with no account or job details.");
+  }
+
+  function getEvent(subject) {
+    const clean = space(subject).replace(/^(?:(?:re|fw|fwd):\s*)+/i, "");
+    const name = clean.split(/\s*(?:[|:–—]|\s-\s)\s*/)[0];
+    if (!shape.test(name) || (clean.match(/\b20\d\d\b/g) || []).length > 1)
+      throw new Error("Start the subject with one event and year, e.g. Paperfern Forum 2027 | Update.");
+    return name;
+  }
+
+  function currentBody(body) {
+    return body.replace(/\r/g, "").split(/^(?:\s*-{2,}\s*(?:original|forwarded) message|\s*on .{1,180} wrote:|\s*begin forwarded message:)/im)[0]
+      .split("\n").filter(line => !/^\s*>/.test(line)).join("\n").trim();
+  }
+
+  // Keep the original zone and spelling. Never infer the year, local zone or day.
+  const datePattern = /\b(?:20\d{2}-\d{2}-\d{2}|(?:\d{1,2}(?:st|nd|rd|th)?\s+)?(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(?:\d{1,2}(?:st|nd|rd|th)?,?\s+)?20\d{2})\b(?:(?:\s+at|,)?\s+\d{1,2}(?::\d{2})?(?:\s?[ap]m)?(?:\s+(?:[ECMP][SD]?T|UTC|GMT|CET|CEST|AEDT|AEST|BST|IST|JST|SGT))?\b)?/i;
+  function validDay(raw) {
+    const dayText = raw.replace(/(\d)(st|nd|rd|th)\b/gi, "$1");
+    const monthNames = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
+    let year, month, day, rest;
+    const iso = dayText.match(/^(\d{4})-(\d{2})-(\d{2})(.*)$/);
+    if (iso) {
+      [,year,month,day,rest] = iso;
+    } else {
+      const parts = dayText.match(/^(?:(\d{1,2})\s+)?([a-z]+)\s+(?:(\d{1,2}),?\s+)?(\d{4})(.*)$/i);
+      if (!parts || !!parts[1] === !!parts[3]) return false;
+      year = parts[4];
+      month = monthNames.indexOf(parts[2].slice(0, 3).toLowerCase()) + 1;
+      day = parts[1] || parts[3];
+      rest = parts[5];
+    }
+    const test = new Date(Date.UTC(+year, month - 1, +day));
+    if (test.getUTCFullYear() !== +year || test.getUTCMonth() + 1 !== +month || test.getUTCDate() !== +day)
+      return false;
+    const time = rest.match(/(\d{1,2})(?::(\d{2}))?\s*([ap]m)?/i);
+    return !time || ((time[3] ? +time[1] >= 1 && +time[1] <= 12 : +time[1] < 24) && +(time[2] || 0) < 60);
+  }
+  function actions(text, flags) {
+    const found = [];
+    for (const sentence of text.split(/[.!?\n]+/)) {
+      const verbs = [...sentence.matchAll(/\b(rsvp|respond|reply|register|submit(?: receipts)?|confirm (?:your )?(?:spot|attendance)|deadline)\b/gi)];
+      verbs.forEach((verb, i) => {
+        const part = sentence.slice(verb.index + verb[0].length, verbs[i+1]?.index);
+        const match = part.match(datePattern);
+        if (!match || !validDay(match[0])) {
+          if (/\b(?:by|before|due|on|20\d\d)\b/i.test(part)) flags.push("Verify the incomplete or invalid date in the source.");
+          return;
+        }
+        const kind = verb[0].toLowerCase() === "rsvp" ? "RSVP" : verb[0][0].toUpperCase() + verb[0].slice(1);
+        found.push(kind + " · " + match[0]);
+      });
+    }
+    return unique(found);
+  }
+
+  // Extract only an award value directly tied to a decision, never a trip cost.
+  function amountIn(clause, flags) {
+    const amounts = clause.match(/(?:[$€£]|\b(?:USD|GBP|EUR)\s+)\s*\d[\d,]*(?:\.\d+)?/gi) || [];
+    if (!amounts.length) return "";
+    const linked = clause.match(/\b(?:approved|awarded|granted|capped)(?:\s+(?:for|at|of|a travel grant of|a grant of))?\s+((?:up to\s+)?(?:[$€£]|(?:USD|GBP|EUR)\s+)\s*\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?|(?:up to\s+)?(?:[$€£]|(?:USD|GBP|EUR)\s+)\s*\d+(?:\.\d{1,2})?)(?![\d,.a-z]|[-–—/]|[ ]*[-–—/]| +(?:to|or|through|per|each|daily|weekly|monthly|annually|million|thousand)\b)/i);
+    if (amounts.length !== 1 || !linked || /\b(?:requested|requesting|costs?|estimate|invoice|budget|price|per (?:person|day|night))\b/i.test(clause)) {
+      flags.push("Amount unclear. Verify the award terms.");
+      return "";
+    }
+    return space(linked[1]);
+  }
+
+  function decision(clause, subject, route, flags, useModel, previousAxis) {
+    const s = space(clause).replace(/’/g, "'").toLowerCase();
+    if (!s || /[?]/.test(s) || /^(?:is|was|were|are|did|has|have|do|does|why|how|whether)\b/.test(s)) return null;
+    const attendee = /^as an? accepted (?:participant|attendee|speaker|hacker)\b/.test(s);
+    const definiteOffer = /\bwe(?:(?:'re| are) (?:pleased|delighted|happy)|'d like) to offer you (?:a|the) (?:spot|place|seat)\b/.test(s);
+    const paying = /^we(?:'ll| will| have agreed to|'ve agreed to) (?:cover|pay for|reimburse) your\b/.test(s);
+    const refusal = /\bwe (?:will not|won't|cannot|can't|couldn't) (?:cover|offer|fund|provide|approve|pay for|reimburse|contribute)\b/.test(s);
+    const confirmation = /\bwe (?:can )?confirm (?:your (?:event )?registration|that you are registered)\b/.test(s);
+    if (maybe.test(s) && !attendee && !paying && !refusal && !confirmation) return null;
+    if (/\b(?:in the past|earlier (?:message|email|notice)|previous (?:message|notice|email)|example|incorrectly said|falsely stated|rumou?r|mistakenly said)\b/.test(s)) {
+      flags.push("Check a reference to earlier or disputed wording.");
+      return null;
+    }
+    if (/\b(?:meal|research|equipment|tuition|catering|childcare|software|project|visa|speaker fee|poster|course fee|competition|venue|merchandise)\b/.test(s) &&
+        !/\b(?:airfare|train fare|rail fare|travel (?:funding|grant|reimbursement|stipend))\b/.test(s)) return null;
+    const application = /\byour (?:event )?application\b/.test(s);
+    const attending = /\bapplication to (?:attend|participate)\b/.test(s);
+    const t = travel.test(s), a = entry.test(s);
+    const grantContext = previousAxis === "funding" && /\b(?:grant|award|bursary|scholarship)\b/.test(s);
+    let axis = t ? "funding" : a ? "admission" : grantContext ? "funding" : "";
+    const linked = /\b(?:it|the same (?:application|request|grant)|that (?:application|request|grant)) (?:was |is |has been )?(?:accepted|approved|rejected|denied|withdrawn)\b|\b(?:denied|rejected|accepted|approved) the same (?:application|request|grant)\b/.test(s);
+    if (!axis && linked) axis = previousAxis;
+    if (!axis && refusal && /\b(?:journey|trip|fare|transport)\b/.test(s)) axis = "funding";
+    if (!axis && /\bapplication to (?:participate|attend)\b/.test(s) && /\b(?:approved|rejected|accepted|conflict\w*)\b/.test(s)) axis = "admission";
+    if (!axis && /\b(?:selection|admission|attendee)\b/.test(s) && /\byour application\b/.test(s)) axis = "admission";
+    if (t && a) {
+      flags.push("Mixed topics. Check both decisions.");
+      return null;
+    }
+    if (!axis && travel.test(subject) !== entry.test(subject))
+      axis = travel.test(subject) ? "funding" : "admission";
+    const opposing = /\b(?:approved|accepted)\b.{0,70}\b(?:and|but|while)\b.{0,50}\b(?:rejected|denied)\b|\b(?:denied|rejected)\b.{0,70}\b(?:and|but|while)\b.{0,50}\b(?:accepted|approved)\b/.test(s);
+    if (axis && opposing && /\b(?:register|letter|record|conflicting|portal|notice|email|dashboard|one saying)\b/.test(s) && !/\b(?:not|no|never)\b/.test(s))
+      return {axis, status:"conflict", quote:space(clause), byModel:false};
+    const wait = /\b(?:not yet|(?:not|hasn't|wasn't|isn't) (?:been )?(?:accepted|approved|granted) yet|yet to be|pending(?: approval)?|no decision|awaiting (?:approval|a decision)|undecided|not made (?:a|the) decision|(?:cannot|can't|unable to) (?:approve|provide|confirm)\b.{0,65}\byet|hasn't yet|under review|in review|being reviewed|(?:reviewing|reading|evaluating|assessing) your (?:application|request)|review in progress|in the queue|(?:accepted|approved) (?:only )?for (?:review|consideration|processing)|not (?:a )?final)\b/.test(s);
+    const receipt = /\b(?:received your|(?:application|request) (?:has been |was )?(?:received|submitted)|thank(?:s| you) for (?:applying|submitting|sending in)|submission received|(?:application|request) is in our system|we have your (?:application|request))\b/.test(s);
+    if (!t && !a && (
+        (attending && !receipt) ||
+        (!travel.test(subject) && application &&
+          (/\bapplication\b/i.test(subject) || (previousAxis === "admission" && !receipt)))
+    )) axis = "admission";
+    if (!t && ((application && /\bas (?:accepted|rejected|declined)\b/.test(s)) ||
+        (previousAxis === "admission" && /\b(?:shows|lists|marks) it as (?:rejected|accepted|declined)\b/.test(s)))) axis = "admission";
+    const withdrawal = /\b(?:withdrawn|revoked|rescinded|cancelled|canceled|retracted|out of consideration|processed your request to withdraw|approval (?:is|was) (?:invalid|void|incorrect)|approved (?:by mistake|in error)|no longer (?:approved|valid|available))\b/.test(s);
+    const denied = refusal || /\bno (?:travel )?(?:assistance|support|funding|grant) (?:is|will be) available\b/.test(s) || /\b(?:(?:not|wasn't|isn't|hasn't|weren't|aren't|haven't) (?:been )?(?:accepted|approved|selected|awarded|granted)|denied|rejected|declined|(?:unable to|won't be able to|cannot|can't|couldn't) (?:offer|approve|fund|accept|provide)|unsuccessful)\b/.test(s);
+    const negative = /\b(?:not|never|no|isn't|wasn't|hasn't|haven't|weren't|aren't|cannot|can't|without|didn't|don't)\b/.test(s);
+    const strongTravel = /\b(?:(?:request|application|funding|grant|assistance|stipend|fund|support|reimbursement|award|scholarship|travel|airfare|bursary) (?:has been |is |was |as )?(?:approved|awarded|granted)|(?:we(?:'ve| have)? (?:also )?(?:approved|awarded|agreed to (?:cover|pay for|reimburse))|(?:committee|panel|organizers|office|team|fund) (?:has |have )?approved your|we've set aside (?:[$€£]|usd )[\d,.]+ from the travel fund for your|(?:pleased to |hereby )?award you|you(?:'ve| have) been (?:awarded|granted)))\b/.test(s);
+    const accepted = /\b(?:you(?:'re| are| have been|'ve been) (?:accepted|admitted)|(?:application|proposal|submission)(?: to (?:attend|participate)(?: [\w'-]+){0,6})? (?:has been |is |was |as )?accepted|(?:panels?|committee|organizers|team) (?:has |have )?accepted your application|you made the final cut|admission (?:is |has been |was )?(?:approved|confirmed)|we(?:'ve| have)? accepted your (?:speaker |hacker )?application)\b/.test(s) || /^you(?:'re| are) in$/.test(s);
+    const registered = confirmation || /\b(?:(?:we've|we have) completed your registration|registration is (?:now )?complete|registration(?: for(?: [\w'-]+){1,6})? (?:is |has been |was )?(?:still )?confirmed|you(?:'re| are) (?:registered|(?:all )?checked in (?:for|at) (?:the |this )?(?:congress|conference|event|summit|expo|workshop)))\b/.test(s);
+    const mixed = denied && /\b(?:approved|accepted|confirmed|granted)\b/.test(s) &&
+      !/\b(?:not|wasn't|isn't|hasn't|weren't|aren't|haven't) (?:been )?(?:approved|accepted|granted)\b/.test(s);
+    if (mixed) {
+      flags.push("Conflicting language in one sentence. Verify the source.");
+      return null;
+    }
+    let status = "", byModel = false;
+    if (!axis && withdrawal && /\b(?:approval|decision|offer|it|that|this|award)\b/.test(s)) axis = previousAxis;
+    if (wait) status = "under review";
+    else if (/\b(?:not|never|wasn't|isn't|hasn't been|haven't been|no longer) (?:been )?(?:denied|declined|rejected|withdrawn|revoked|rescinded|cancell?ed|waitlisted|unsuccessful)\b/.test(s)) return null;
+    else if (withdrawal) status = "withdrawn";
+    else if (denied) status = axis === "funding" ? "denied" : "rejected";
+    else if (negative) return null;
+    else if (/\b(?:wait(?:ing)?[ -]?list(?:ed)?|reserve list)\b/.test(s)) status = "waitlisted";
+    else if (receipt) status = "received";
+    else if (axis === "funding" && (strongTravel || paying)) status = "approved";
+    else if (axis !== "funding" && (accepted || registered || attendee || definiteOffer)) {
+      axis = "admission";
+      status = registered ? "registered" : "accepted";
+    }
+    if (!status) return null;
+    if (!axis && (wait || receipt) && useModel && route.cues.length &&
+        ["admission", "funding"].includes(route.label)) {
+      axis = route.label;
+      byModel = true;
+      flags.push("Classifier suggested the topic. Check the wording before filing.");
+    }
+    if (!axis || !statuses[axis].includes(status)) {
+      flags.push("Topic unclear. Decide which field this updates.");
+      return null;
+    }
+    return {axis, status, quote: space(clause), byModel};
+  }
+
+  function combine(axis, values) {
+    const all = new Set(values);
+    if (all.has("conflict")) return "conflict";
+    const positive = axis === "admission" ? ["registered", "accepted"] : ["approved"];
+    const negative = axis === "admission" ? ["rejected", "withdrawn"] : ["denied", "withdrawn"];
+    if (positive.some(s => all.has(s)) && negative.some(s => all.has(s))) return "conflict";
+    return [...positive, ...negative, "waitlisted", "under review", "received"]
+      .find(s => all.has(s)) || "unknown";
+  }
+
+  function analyze(notice, {useModel = true} = {}) {
+    validateNotice(notice);
+    const subject = space(notice.subject);
+    const event = getEvent(subject);
+    // Example text quoted across several sentences must never become an award.
+    const body = currentBody(notice.body)
+      .replace(/“[^”]*(?:”|$)|"[^"]*(?:"|$)|«[^»]*(?:»|$)/g," ");
+    const detail = subject.slice(subject.indexOf(event) + event.length).replace(/^[\s|:—–-]+/, "");
+    const text = detail + "\n" + body;
+    const flags = [];
+    const refs = unique([...text.matchAll(/\b(?:reference|ref|application id|request id)\s*(?:no\.?|number)?\s*[:#-]?\s*([a-z0-9-]*\d[a-z0-9-]*)\b/gi)]
+      .map(m => m[1].toUpperCase()));
+    if (refs.length > 1) flags.push("Multiple references in this notice. Verify them.");
+    let route = useModel ? classify(text) : {label: "off", cues: [], margin: 0};
+    const clauses = text
+      .replace(/(\d)\.(?=\d)/g, "$1\u0001")
+      .replace(/\?/g, "?\n")
+      .split(/[.!\n;]+/)
+      .filter(line => !/\?/.test(line) && !/\b(?:if|when|unless|whether|once|might|could|assuming|hope|expect|subject to|example|imagine|pretend|suppose|would|can you|is it true)\b/i.test(line))
+      .flatMap(line => line.split(/,?\s+(?:but|while|however|and(?=\s+(?:your|you|travel|we|funding|registration|the other|another|will)\b))\s+/i))
+      .map(s => s.replace(/\u0001/g, ".").trim()).filter(Boolean);
+    const evidence = [];
+    const awards = [];
+    for (const clause of clauses) {
+      // Score the statement in isolation so a neighboring grant sentence
+      // cannot move an application receipt into the travel column.
+      const local = useModel ? classify(clause) : route;
+      // An unspecific receipt heading is context. Its body supplies the topic.
+      if (body && clause === detail && /^(?:request|submission) received$/i.test(detail)) continue;
+      const e = decision(clause, detail, local, flags, useModel, evidence.at(-1)?.axis);
+      if (e?.byModel) route = local;
+      if (!e) continue;
+      evidence.push(e);
+      if (e.status === "approved") awards.push(amountIn(clause, flags));
+    }
+    const admission = combine("admission", evidence.filter(e=>e.axis === "admission").map(e=>e.status));
+    const funding = combine("funding", evidence.filter(e=>e.axis === "funding").map(e=>e.status));
+    const deadlines = actions(text, flags);
+    const amounts = unique(awards);
+    if (amounts.length > 1) flags.push("Inconsistent award values. Check the notices.");
+    if (!evidence.length) flags.push("No supported decision. Leave uncertain fields unknown.");
+    if (/do not book|don['’]t book|hold off on booking/i.test(body)) flags.push("The organizer advises against booking now.");
+    return {
+      event, key: groupKey(event, refs.join(", ")), subject, body: notice.body.trim(),
+      identity: JSON.stringify([subject, notice.body.trim().split(/\r?\n/).map(space).join("\n")]),
+      reference: refs.join(", "), admission, funding, deadlines, evidence, route,
+      amount: funding === "approved" && amounts.length === 1 ? amounts[0] : "",
+      flags: unique(flags), edits: []
+    };
+  }
+
+  function revise(original, changes) {
+    const edits = [];
+    const next = {...original};
+    for (const field of [...fields, "amount"]) {
+      if (!Object.hasOwn(changes, field)) continue;
+      const value = space(changes[field]);
+      if (contact.test(value)) throw new Error("Remove contact details or links.");
+      if (field === "event" && !shape.test(value)) throw new Error("Include the event name and a four-digit year.");
+      if (field === "reference" && value && !/^[a-z0-9, -]{1,60}$/i.test(value)) throw new Error("Use a short fictional reference.");
+      if (statuses[field] && ![...statuses[field], "conflict"].includes(value)) throw new Error("Choose one of the listed states.");
+      if (field === "amount" && value && !/^(?:up to )?(?:[$€£]|(?:USD|GBP|EUR) )\s*(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/i.test(value))
+        throw new Error("Use a value like up to $450, or leave it empty.");
+      next[field] = value;
+    }
+    if (next.funding !== "approved") next.amount = "";
+    for (const field of [...fields, "amount"]) if (next[field] !== original[field]) edits.push(field);
+    return {...next, key: groupKey(next.event, next.reference), edits};
+  }
+
+  function summarize(items) {
+    const groups = new Map(), seen = new Set();
+    for (const item of items) {
+      if (seen.has(item.identity)) continue;
+      seen.add(item.identity);
+      if (!groups.has(item.key)) groups.set(item.key, []);
+      groups.get(item.key).push(item);
+    }
+    const counts = new Map();
+    for (const [first] of groups.values()) {
+      const name = keyOf(first.event);
+      counts.set(name, (counts.get(name) || 0) + 1);
+    }
+    return Array.from(groups, ([key, sources]) => {
+      const admission = combine("admission", sources.map(m => m.admission));
+      const funding = combine("funding", sources.map(m => m.funding));
+      const amounts = unique(sources.map(m => m.amount));
+      const references = unique(sources.flatMap(m => m.reference.split(/,\s*/)));
+      const deadlines = unique(sources.flatMap(m => m.deadlines));
+      const caution = [];
+      const conflict = [admission, funding].includes("conflict");
+      if (conflict) caution.push("Resolve conflicting decisions with the organizer.");
+      if (amounts.length > 1) caution.push("Check the differing award values.");
+      if (references.length > 1) caution.push("Check whether these references belong together.");
+      if (counts.get(keyOf(sources[0].event)) > 1)
+        caution.push("Same event, different or missing reference. Kept separate.");
+      if (deadlines.length > 1) caution.push("Verify all dates against the notices.");
+      const amount = funding === "approved" && amounts.length === 1 && references.length <= 1 ? amounts[0] : "";
+      let action = "Check the original notice for missing decisions.";
+      if (conflict) action = "Pause booking. Ask the organizer which decision stands.";
+      else if (caution.length) action = caution[0];
+      else if (sources.some(m => m.flags.some(f => f.includes("advises against")))) action = "Hold off on booking as requested.";
+      else if (["withdrawn","denied","rejected"].some(s=>[funding,admission].includes(s))) action = "Check the decision before making travel plans.";
+      else if (funding === "approved") action = ["registered","accepted"].includes(admission)
+        ? "Verify eligible expenses and payment terms before booking."
+        : "Confirm a place separately before planning travel.";
+      else if (["accepted","registered"].includes(admission)) action = "Check the travel decision before booking.";
+      else if (["received","under review"].includes(funding)) action = "Wait for a funding decision. Admission is separate.";
+      else if (admission !== "unknown") action = "Watch for an admission decision.";
+      return {key, event: sources[0].event, references, sources, admission, funding, amount, deadlines, conflict, caution, action};
+    });
+  }
+
+  function preview(items, next) {
+    const prior = items.find(m => m.identity === next.identity);
+    const key = prior ? prior.key : next.key;
+    const before = summarize(items).find(m => m.key === key);
+    const after = summarize([...items, next]).find(m => m.key === key);
+    return {duplicate: !!prior, prior, before, after};
+  }
+
+  const api = {statuses, fields, classify, analyze, revise, summarize, preview, combine};
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.EventCore = api;
+})(globalThis);
+
+// All names, references, dates, amounts and messages are invented.
+(function (root) {
+  "use strict";
+  const first = {
+    subject: "Kitebridge Summit 2027 | Speaker application",
+    body: "Your speaker application has been accepted. Your travel grant is under review.\n\nPlease RSVP by January 12, 2027 at 17:00 ET.\nReference: KB-271",
+    day: "Mon 4"
+  };
+  const grant = {
+    subject: "Kitebridge Summit 2027 | Travel grant decision",
+    body: "Your travel grant has been approved for up to $450.\n\nKeep itemized receipts. Check the list of eligible expenses before you book.\nReference: KB-271",
+    day: "Wed 6"
+  };
+  const inbox = [
+    first,
+    {
+      subject: "Lumenford Expo 2027 | Request received",
+      body: "We received your request for transport and accommodation.\n\nWe will send a decision separately.\nReference: LF-482",
+      day: "Tue 5"
+    },
+    grant,
+    { ...grant, day: "Thu 7" },
+    {
+      subject: "Kitebridge Summit 2027 | Travel follow-up",
+      body: "Your travel grant was denied.\n\nPlease check with the organizers if this conflicts with a previous notice.\nReference: KB-271",
+      day: "Fri 8"
+    }
+  ];
+  const samples = [
+    {
+      subject: "Fableglass Forum 2027 | Registration",
+      body: "Your registration is confirmed. We received your travel grant request.\nReference: FG-903"
+    },
+    {
+      subject: "Kitebridge Summit 2027 | Grant correction",
+      body: "Your travel grant approval has been withdrawn. Please hold off on booking.\nReference: KB-271"
+    },
+    {
+      subject: "Fableglass Forum 2027 | Award question",
+      body: "Is your travel grant approved for up to $700? If it is approved, keep the receipts.\nReference: FG-903"
+    }
+  ];
+  // Labels below are used only to check the two rounds. The extractor receives
+  // the subject and body, never the answer fields.
+  const pairs = [
+    [
+      {
+        subject: "Amberwake Forum 2027 | Speaker decision",
+        body: "Your speaker application was accepted. Your travel funding is under review. Reference: AW-014",
+        expected: ["Amberwake Forum 2027", "AW-014", "accepted", "under review"]
+      },
+      {
+        subject: "Pineglass Expo 2027 | Request update",
+        body: "We received your request for transport and accommodation. Reference: PG-208",
+        expected: ["Pineglass Expo 2027", "PG-208", "unknown", "received"]
+      }
+    ],
+    [
+      {
+        subject: "Cobalt Finch Summit 2027 | Registration",
+        body: "Your registration has been confirmed. Your travel grant was denied. Reference: CF-611",
+        expected: ["Cobalt Finch Summit 2027", "CF-611", "registered", "denied"]
+      },
+      {
+        subject: "Paperfern Forum 2027 | Application status",
+        body: "Your speaker application is under review. Reference: PF-039",
+        expected: ["Paperfern Forum 2027", "PF-039", "under review", "unknown"]
+      }
+    ],
+    [
+      {
+        subject: "Juniper Arc Expo 2027 | Update",
+        body: "We received your application to attend. Reference: JA-827",
+        expected: ["Juniper Arc Expo 2027", "JA-827", "received", "unknown"]
+      },
+      {
+        subject: "Glassrook Summit 2027 | Travel decision",
+        body: "Your travel grant was approved for up to USD 360. Reference: GS-322",
+        expected: ["Glassrook Summit 2027", "GS-322", "unknown", "approved"]
+      }
+    ]
+  ];
+  const data = { inbox, pairs, samples };
+  if (typeof module !== "undefined" && module.exports) module.exports = data;
+  else root.EventScenarios = data;
+})(globalThis);
+
+// This scoring code reads the answer keys. The extraction engine cannot.
+(function (root) {
+  "use strict";
+  const core = typeof module !== "undefined" && module.exports ? require("./core.js") : root.EventCore;
+  function draft(pair, useModel = true) {
+    return pair.map(({subject,body}) => {
+      const row = core.analyze({subject,body}, {useModel});
+      return core.fields.map(f=>row[f]);
+    });
+  }
+  function score(pair, proposed) {
+    let matches = 0, characters = 0, decisions = 0;
+    const misses = [];
+    pair.forEach(({expected},i)=>{
+      expected.forEach((value,j)=>{
+        if (proposed[i][j].trim() === value) { matches++; return; }
+        misses.push([i,j]);
+        if (j < 2) characters += value.length;
+        else decisions++;
+      });
+    });
+    return {matches, characters, decisions, misses};
+  }
+  function blank(pair) {return pair.map(()=>core.fields.map(()=>""));}
+  function median(values) {
+    if (!values.length) return null;
+    const sorted = [...values].sort((a,b)=>a-b);
+    const p = Math.floor(sorted.length/2);
+    return sorted.length%2 ? sorted[p] : (sorted[p-1]+sorted[p])/2;
+  }
+  const api = {draft, blank, score, median};
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.EventComparison = api;
+})(globalThis);
+
+(function () {
+  "use strict";
+  const core = window.EventCore, data = window.EventScenarios;
+  const $ = id => document.getElementById(id);
+  const cap = text => text[0].toUpperCase() + text.slice(1);
+  const labels = {event:"Event name & year", reference:"Reference", admission:"Admission", funding:"Travel funding", amount:"Award value"};
+  const paths = {
+    arrow:"M5 12h14m-6-6 6 6-6 6",
+    reset:"M3 12a9 9 0 1 0 3-6.7L3 8m0-6v6h6",
+    undo:"M9 5 3 11l6 6M3 11h12a5 5 0 0 1 5 5v3",
+    plus:"M12 5v14M5 12h14",
+    close:"m6 6 12 12M6 18 18 6",
+    check:"m5 13 4 4L19 7",
+    mail:"M3 5h18v14H3zM3 6l9 7 9-7",
+    download:"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
+    entry:"M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v3m0 3v2m0 3v3",
+    travel:"M3 8h18v12H3zM8 8V4h8v4M7 8v12M17 8v12",
+    edit:"M4 20h4L21 7l-4-4L4 16zM14 6l4 4",
+    book:"M3 5q4-2 9 0 5-2 9 0v15q-4-2-9 0-5-2-9 0zM12 5v15",
+    clock:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2",
+    alert:"M12 3 2 20h20L12 3zM12 9v5m0 3v.1",
+    info:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5m0-9v.4",
+    stack:"m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5",
+    chevron:"m6 9 6 6 6-6",
+    file:"M3 6h7l2 2h9v12H3zM3 11h18",
+    copy:"M8 8h12v12H8zM4 16V4h12",
+    ai:"M5 6h14v12H5zM9 3v3m6-3v3M9 18v3m6-3v3M2 10h3m-3 4h3m14-4h3m-3 4h3M10 10h4v4h-4z"
+  };
+  const node = (tag, className, ...kids) => {
+    const n = document.createElement(tag);
+    if (className) n.className = className;
+    n.append(...kids);
+    return n;
+  };
+  function ico(name) {
+    const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns,"svg");
+    const path = document.createElementNS(ns, "path");
+    for (const [attr, value] of Object.entries({viewBox:"0 0 24 24", fill:"none", stroke:"currentColor", "stroke-width":1.8,
+      "stroke-linecap":"round", "stroke-linejoin":"round", "aria-hidden":"true", class:"ico"})) svg.setAttribute(attr,value);
+    path.setAttribute("d", paths[name]);
+    svg.append(path);
+    return svg;
+  }
+  document.querySelectorAll("[data-icon]").forEach(el=>el.append(ico(el.dataset.icon)));
+  const button = (text, style, action, icon, after = false) => {
+    const b = node("button", style, text);
+    b.type = "button";
+    if (icon) b[after ? "append" : "prepend"](ico(icon));
+    b.addEventListener("click", action);
+    return b;
+  };
+  function input(id, label, value = "", choices = null, size = 80) {
+    const f = document.createElement(choices ? "select" : "input");
+    if (choices) {
+      for (const x of choices) {
+        const [v, title] = Array.isArray(x) ? x : [x, x ? cap(x) : "Choose…"];
+        f.add(new Option(title, v));
+      }
+    } else {
+      f.type = "text";
+      f.maxLength = size;
+      f.spellcheck = false;
+      f.autocomplete = "off";
+    }
+    f.id = id;
+    f.value = value;
+    const l = node("label", "", label, f);
+    l.htmlFor = id;
+    return l;
+  }
+  function download(name, object) {
+    const blob = new Blob([JSON.stringify(object, null, 2) + "\n"], {type:"application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = node("a");
+    a.href = url;
+    a.download = name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+  function announce(text) { $("announce").textContent = text; }
+
+  let confirmAction;
+  function modal(title, content, submitLabel = "", onSubmit = null, focusId = "") {
+    $("dialogTitle").textContent = title;
+    $("modalBody").replaceChildren(...content);
+    $("problem").textContent = "";
+    $("confirm").hidden = !submitLabel;
+    $("confirm").textContent = submitLabel;
+    $("cancel").textContent = submitLabel ? "Cancel" : "Close";
+    confirmAction = onSubmit;
+    $("dialog").showModal();
+    $(focusId || "close").focus({preventScroll:true});
+  }
+  $("cancel").onclick = $("close").onclick = () => $("dialog").close();
+  $("modalForm").onsubmit = e => {
+    e.preventDefault();
+    try {
+      const after = confirmAction?.();
+      $("dialog").close();
+      if (typeof after === "function") after();
+    } catch (error) { $("problem").textContent = error.message; }
+  };
+
+  let activePage = "review";
+  function showPage(name) {
+    if (name !== activePage && window.EventTrial?.running()) {
+      modal("End this timed round?", [node("p","copy","Switching pages will discard the current pair. Your completed pairs stay in this session.")],
+        "End round", () => () => {window.EventTrial.stop(); showPage(name);});
+      return;
+    }
+    document.querySelectorAll(".page").forEach(p=>{ p.hidden = p.id !== name; });
+    document.querySelectorAll("nav [data-page]").forEach(b => {
+      if (b.dataset.page === name) b.setAttribute("aria-current","page");
+      else b.removeAttribute("aria-current");
+    });
+    activePage = name;
+    $("main").focus({preventScroll:true});
+    window.scrollTo(0,0);
+    document.title = "Eventfile · " + ({review:"Review", compare:"Compare", guide:"Field guide"})[name];
+  }
+  document.querySelectorAll("[data-page]").forEach(b=>b.onclick = () => showPage(b.dataset.page));
+
+  const tone = value => ({
+    accepted:"good", approved:"good", registered:"good",
+    received:"wait", "under review":"wait", waitlisted:"wait",
+    denied:"bad", rejected:"bad", withdrawn:"bad", conflict:"bad"
+  })[value] || "gray";
+  const status = (axis, value) => {
+    const badge = node("span","status " + tone(value),cap(value));
+    badge.dataset.axis = axis === "funding" ? "Travel" : "Entry";
+    badge.setAttribute("aria-label",labels[axis] + " " + value);
+    return badge;
+  };
+  const prepare = notice => {
+    const original = core.analyze(notice);
+    return {original, item: original, day: notice.day || "New"};
+  };
+  let messages = data.inbox.map(prepare), history = [], selected = 0;
+  const filed = () => history.filter(h=>!h.duplicate).map(h=>h.item);
+  const fileFor = i => history.find(h=>h.index === i);
+  const nextOpen = () => messages.findIndex((_, i)=>!fileFor(i));
+  const countText = (num, noun) => num + " " + noun + (num === 1 ? "" : "s");
+  function renderQueue() {
+    const done = history.length;
+    $("progress").max = messages.length;
+    $("progress").value = done;
+    $("progressText").textContent = done + " / " + messages.length + " reviewed";
+    $("undo").disabled = done === 0;
+    const list = $("messages");
+    list.replaceChildren();
+    messages.forEach(({item,day},i) => {
+      const known = fileFor(i);
+      const b = button("","notice" + (known ? " done" : ""),()=>select(i, true));
+      const subtitle = item.subject.split(/\s*(?:\||:|[—–]|\s-\s)\s*/).at(-1);
+      const short = item.event.replace(/ 20\d{2}$/, "");
+      b.dataset.index = i;
+      if (selected === i) b.setAttribute("aria-current","true");
+      b.setAttribute("aria-label", "Notice " + (i+1) + ", " + item.event + ", " + subtitle + ", " + day +
+        (known ? known.duplicate ? ", duplicate skipped" : ", filed" : ", unreviewed"));
+      b.append(node("span", "n", known ? ico(known.duplicate ? "copy" : "check") : String(i+1).padStart(2,"0")),
+        node("span", "subject", node("span","subject",short), node("span","subline",subtitle)));
+      list.append(b);
+    });
+    const current = list.children[selected];
+    if (current) {
+      if (list.scrollWidth > list.clientWidth) list.scrollLeft = current.offsetLeft - list.firstElementChild.offsetLeft;
+      else if (list.scrollHeight > list.clientHeight) {
+        const y = current.offsetTop - list.firstElementChild.offsetTop;
+        if (y < list.scrollTop) list.scrollTop = y;
+        if (y + current.offsetHeight > list.clientHeight + list.scrollTop) list.scrollTop = y + current.offsetHeight - list.clientHeight;
+      }
+    }
+  }
+
+  function noticeText(item) {
+    const source = node("div", "source");
+    for (const paragraph of item.body.split(/\n\s*\n/)) {
+      const p = node("p");
+      const ranges = item.evidence.map(e=>({at: paragraph.indexOf(e.quote), quote:e.quote, axis:e.axis}))
+        .filter(m=>m.at >= 0).sort((a,b)=>a.at-b.at);
+      let last = 0;
+      for (const m of ranges) {
+        if (m.at < last) continue;
+        const mark = node("mark",m.axis,m.quote);
+        mark.title = labels[m.axis] + " evidence";
+        p.append(paragraph.slice(last,m.at),mark);
+        last = m.at + m.quote.length;
+      }
+      p.append(paragraph.slice(last));
+      source.append(p);
+    }
+    return source;
+  }
+  function tile(axis, item, state) {
+    const final = state.after[axis];
+    const prior = state.before?.[axis] || "unknown";
+    let why = "Explicit in this notice";
+    if (final === "conflict") {
+      const opposing = [...new Set(state.after.sources.map(s=>s[axis]).filter(s=>["accepted","approved","registered","denied","rejected","withdrawn"].includes(s)))];
+      why = opposing.length >= 2 ? cap(opposing.slice(0,2).join(" + ")) + " · verify" : "Conflicting decisions · verify";
+    }
+    else if (state.duplicate) why = "Unchanged · same source";
+    else if (item.edits.includes(axis)) why = "Manually reviewed";
+    else if (final === "unknown") why = "No decision stated";
+    else if (item[axis] === "unknown" || item[axis] !== final) why = "Kept from the ledger";
+    else if (item.evidence.some(e => e.axis === axis && e.byModel)) why = "Topic suggested by classifier";
+    else if (prior !== "unknown" && prior !== final) why = "Previously " + prior;
+    if (axis === "funding" && state.after.amount) why = cap(state.after.amount) + " · terms to verify";
+    return node("div","tile " + tone(final),
+      node("div","label", ico(axis === "admission" ? "entry" : "travel"), labels[axis]),
+      node("div","value", cap(final)), node("p","why",why));
+  }
+  function showEvidence(item, state) {
+    const content = [
+      node("p","copy","The tiles show the combined record. Here is what this notice alone contributed."),
+      node("div","audit",node("strong","",item.subject),node("p","",item.body))
+    ];
+    const used = item.evidence.some(e=>e.byModel);
+    for (const axis of ["admission", "funding"]) {
+      const quotes = item.evidence.filter(e=>e.axis===axis);
+      const block = node("div","audit",node("strong","",labels[axis] + " · " + cap(item[axis])));
+      if (!quotes.length) block.append(node("p","small","No supported phrase found."));
+      for (const e of quotes) block.append(node("p","","“" + e.quote + "”"),node("small","",(e.byModel ? "Classifier + receipt rule" : "Decision rule") + " · " + cap(e.status)));
+      if (item.edits.includes(axis)) block.append(node("p","small","This decision was adjusted manually."));
+      content.push(block);
+    }
+    if (state.after.conflict) {
+      content.push(node("h3","","Why the ledger flags a conflict"));
+      for (const s of state.after.sources) {
+        const opposing = s.evidence.filter(e=>state.after[e.axis] === "conflict" && ["approved","denied","withdrawn","accepted","rejected","registered"].includes(e.status));
+        for (const e of opposing) content.push(node("div","audit",node("strong","",cap(e.status) + " · " + s.reference),node("p","","“" + e.quote + "”")));
+      }
+      content.push(node("p","copy","Keep both notices and ask for clarification. The ledger withholds the disputed travel amount."));
+    }
+    content.push(node("h3","",used ? "How the topic was inferred" : "Classifier check"));
+    const topic = ({funding:"travel funding",admission:"admission",other:"other",uncertain:"uncertain"})[item.route.label];
+    content.push(node("p","copy","The local Naive Bayes model suggested “" + topic + "”" +
+      (item.route.cues.length ? " using words such as " + item.route.cues.map(x=>"“"+x+"”").join(", ") : "") + ". " +
+      (used ? "A receipt or review phrase supplied the state. This suggestion needs a human check." : "Explicit rules or a lack of sufficient evidence determined these fields.")));
+    if (used) {
+      const bare = core.analyze({subject:item.subject,body:item.body}, {useModel:false});
+      const field = item.evidence.find(e=>e.byModel).axis;
+      const model = item.evidence.find(e=>e.byModel).status;
+      content.push(node("div","notice-report good",ico("ai"),labels[field] + " · rules alone " + bare[field] + " / with topic model " + model));
+    }
+    if (item.edits.length) content.push(node("p","small","Reviewed fields · " + item.edits.map(f=>labels[f]).join(", ")));
+    if (state.duplicate) content.push(node("p","warning","This source has already been filed. It contributes no new evidence."));
+    for (const flag of item.flags) content.push(node("p","small",flag));
+    modal("Evidence for this notice",content);
+  }
+  function renderDetail() {
+    const panel = $("detail");
+    panel.replaceChildren();
+    const {day,item} = messages[selected];
+    const done = fileFor(selected);
+    const rows = filed();
+    const state = core.preview(done && !done.duplicate ? rows.filter(m=>m !== done.item) : rows,item);
+    const full = nextOpen() === -1;
+    let line = "NOTICE " + String(selected+1).padStart(2,"0") + "  /  " + (day === "New" ? "ADDED LOCALLY" : day + " JAN");
+    if (done) line += done.duplicate ? "  /  SKIPPED" : "  /  FILED";
+    panel.append(node("div","eyebrow",ico("mail"),line,node("span","ref",item.reference || "No reference")),
+      node("h2","detail-heading",item.event), noticeText(item));
+    const bar = node("div","details-label",node("span","label",done ? "Current ledger" : state.before ? "Proposed update" : "New record preview"));
+    if (!done && !state.duplicate) {
+      const edit = button("Edit fields","bare",editSelected,"edit");
+      edit.id = "edit";
+      bar.append(edit);
+    }
+    panel.append(bar);
+    if (state.duplicate) {
+      panel.append(node("div","notice-report neutral",ico("copy"),"Duplicate notice. The same wording is already on file."));
+    }
+    panel.append(node("div","decisions",tile("admission",item,state),tile("funding",item,state)));
+    const flags = [...state.after.caution.filter(f=>!f.startsWith("Resolve conflict")), ...item.flags.filter(f=>!f.startsWith("Classifier"))];
+    if (item.evidence.some(e=>e.byModel) && !state.duplicate && !done) {
+      panel.append(node("div","notice-report good",ico("ai"),"Suggested from “" + item.route.cues.join("” and “") + "”. Check the topic before filing."));
+    }
+    if (state.after.deadlines.length) {
+      panel.append(node("div","meta-line",...state.after.deadlines.map(d=>node("span","fact",ico("clock"),d))));
+    }
+    if (flags.length) panel.append(node("p","warning",ico("alert"),[...new Set(flags)].join(" ")));
+    panel.append(node("p","outcome" + (state.after.conflict ? " alert" : ""),ico(state.after.conflict ? "alert" : "info"),state.after.action));
+    if (item.edits.length) panel.append(node("p","summary","Edited · " + item.edits.map(f=>labels[f]).join(", ")));
+    const audit = button("View evidence","bare",()=>showEvidence(item,state),"book");
+    audit.id = "evidence";
+    const foot = node("div","detail-foot",audit);
+    if (!done) {
+      const label = state.duplicate ? "Skip duplicate" : state.after.conflict ? "File with conflict" : "File notice";
+      const submit = button(label,"primary",commit,"arrow",true);
+      submit.id = "file";
+      foot.append(submit);
+    } else {
+      const b = button(full ? "View ledger" : "Continue review","primary",()=> {
+        if (!full) {select(nextOpen(),true); return;}
+        const idx = core.summarize(filed()).findIndex(r=>r.key===state.after.key);
+        const details = document.querySelectorAll("#ledgerRows details")[Math.max(0,idx)];
+        if (details) {
+          details.open = true;
+          details.querySelector("summary").focus({preventScroll:true});
+          $("ledger").scrollIntoView({block:"start"});
+        }
+      },"arrow",true);
+      b.id = "continue";
+      foot.append(b);
+    }
+    panel.append(foot);
+  }
+
+  function recordDetails(record) {
+    const box = node("div","expanded");
+    box.append(node("p","",node("strong","","Next step · "),record.action));
+    if (record.amount) box.append(node("p","","Quoted award · " + record.amount + ". Covered expenses and payment still need verification."));
+    for (const d of record.deadlines) box.append(node("p","fact",ico("clock"),d));
+    for (const msg of record.caution) box.append(node("p","warning",msg));
+    const list = node("ol");
+    for (const source of record.sources) {
+      const li = node("li","",node("strong","",source.subject),node("p","",source.body),
+        node("p","small","Admission · " + source.admission + "   /   Travel · " + source.funding +
+          (source.amount ? "   /   " + source.amount : "")));
+      if (source.edits.length) li.append(node("small","","Human edits · " + source.edits.map(f=>labels[f]).join(", ")));
+      for (const note of source.flags) li.append(node("p","small",note));
+      list.append(li);
+    }
+    box.append(list);
+    return box;
+  }
+  function renderLedger() {
+    const rows = core.summarize(filed());
+    const list = $("ledgerRows");
+    list.replaceChildren();
+    $("ledgerCount").textContent = String(rows.length);
+    $("export").disabled = !rows.length;
+    if (!rows.length) {
+      list.append(node("p","empty",ico("file"),"File a notice to start an event history. Nothing is saved automatically."));
+      return;
+    }
+    const done = nextOpen() < 0, duplicates = history.filter(h=>h.duplicate).length;
+    if (done) {
+      const overview = node("div","row ledger-body",
+        node("p","small", [countText(rows.length,"record"), countText(filed().length,"source"),
+          countText(duplicates, "duplicate") + " skipped", countText(rows.filter(r=>r.conflict).length,"conflict")].join("  ·  ")),
+        button("Compare","bare",()=>showPage("compare"),"arrow",true));
+      overview.id = "recap";
+      list.append(overview);
+    }
+    const headings = ["Event / reference","Admission","Travel funding","Follow-up",""];
+    list.append(node("div","ledger-grid table-head", ...headings.map(s=>node("span","",s))));
+    for (const r of rows) {
+      const detail = node("details");
+      const sum = node("summary","ledger-grid",
+        node("span","record-name",node("strong","",r.event),
+          node("small","",(r.references.join(", ") || "No reference") + " · " + countText(r.sources.length, "source"))),
+        status("admission",r.admission),status("funding",r.funding),
+        node("span","next" + (r.conflict ? " alert" : ""),
+          r.conflict ? "Verify conflicting decisions" : r.caution[0] || r.amount || r.deadlines[0] || r.action),
+        node("span","chev",ico("chevron")));
+      detail.append(sum, recordDetails(r));
+      list.append(detail);
+    }
+    if (duplicates && !done) list.append(node("p","small ledger-body",countText(duplicates,"duplicate") + " skipped."));
+  }
+  function render() {renderQueue(); renderDetail(); renderLedger();}
+  function select(index, focus=false) {
+    selected = index;
+    render();
+    if (focus) {
+      $("detail").focus({preventScroll:true});
+      const box = $("detail").getBoundingClientRect();
+      if (box.top < 0 || box.top > window.innerHeight * .6) $("detail").scrollIntoView({block:"start"});
+    }
+    announce("Notice " + (index+1) + ". " + messages[index].item.event);
+  }
+  function commit() {
+    if (fileFor(selected)) return;
+    const item = messages[selected].item;
+    const {duplicate} = core.preview(filed(),item);
+    history.push({index:selected, item, duplicate});
+    const i = nextOpen();
+    select(i < 0 ? selected : i, true);
+    announce((duplicate ? "Duplicate skipped. " : "Filed " + item.event + ". ") +
+      (i < 0 ? "Inbox reviewed. View the ledger." : "Next notice. " + messages[i].item.event));
+  }
+  $("undo").onclick = () => {
+    const last = history.pop();
+    if (last) { select(last.index,true); announce("Review undone."); }
+  };
+
+  function editSelected() {
+    const {item,original} = messages[selected];
+    const statusOptions = axis => [...core.statuses[axis], "conflict"];
+    modal("Edit this notice",[
+      node("p","copy","Change only what this notice supports. Unknown leaves earlier decisions intact. Filing is a separate step."),
+      input("ev",labels.event,item.event,null,73),
+      input("ref",labels.reference,item.reference,null,60),
+      node("div","field-grid",input("adm",labels.admission,item.admission,statusOptions("admission")),
+        input("fund",labels.funding,item.funding,statusOptions("funding"))),
+      input("amt","Quoted award, if approved",item.amount,null,28),
+      node("p","small","For example, up to $450. Leave it blank if the amount is unclear.")
+    ],"Preview edits",()=>{
+      const updated = core.revise(original, {event:$("ev").value, reference:$("ref").value,
+        admission:$("adm").value, funding:$("fund").value, amount:$("amt").value});
+      return () => { messages[selected].item = updated; select(selected,true); };
+    },"ev");
+    const toggle = () => { $("amt").disabled = $("fund").value !== "approved"; };
+    $("fund").onchange = toggle;
+    toggle();
+  }
+  $("add").onclick = () => {
+    const note = node("textarea");
+    note.id = "body";
+    note.spellcheck = false;
+    note.maxLength = 1200;
+    note.rows = 5;
+    const choices = [["0","Registration and receipt"],["1","Withdrawn grant"],["2","Conditional question"],["3","Write a new example"]];
+    modal("Add a fictional notice",[
+      node("p","copy","Use invented text only. Leave out names, contact details and links. This demo has no inbox connection."),
+      input("template","Try a situation","0",choices),
+      input("subject","Subject · event name and year | topic","",null,140),
+      node("label","","Message",note),
+      node("p","small","Use a single event per notice. To update a record, match its name, year and reference.")
+    ],"Preview notice",()=>{
+      const result = prepare({subject:$("subject").value, body:$("body").value});
+      return () => {
+        messages.push(result);
+        select(messages.length-1,true);
+      };
+    },"template");
+    function load() {
+      const sample = data.samples[Number($("template").value)];
+      $("subject").value = sample?.subject || "";
+      $("body").value = sample?.body || "";
+      $("subject").placeholder = "Fableglass Forum 2027 | Update";
+      note.placeholder = "Write a short fictional event update.";
+      $("problem").textContent = "";
+    }
+    $("template").onchange = load;
+    load();
+  };
+  $("export").onclick = () => {
+    const rows = core.summarize(filed());
+    const records = rows.map(r=>({
+      event:r.event, references:r.references, admission:r.admission, funding:r.funding, quotedAward:r.amount || null,
+      actions:r.deadlines, sources:r.sources.length, conflict:r.conflict, caution:r.caution,
+      manuallyEdited:r.sources.some(s=>s.edits.length), nextStep:r.action
+    }));
+    download("eventfile-fictional-ledger.json",{edition:"Fictional examples only", records,
+      duplicatesSkipped:history.filter(h=>h.duplicate).length});
+  };
+  $("reset").onclick = () => modal("Reset the demo?", [
+    node("p","copy","This restores the five fictional notices and clears your reviews, edits and time trials. Files you downloaded stay on your device.")
+  ],"Reset demo",()=>()=> {
+    messages = data.inbox.map(prepare);
+    history = [];
+    selected = 0;
+    window.EventTrial.reset();
+    showPage("review");
+    render();
+    announce("The fictional inbox and time trials have been reset.");
+  },"cancel");
+  window.EventUI = {$, node, input, button, ico, cap, labels, announce, download, showPage, modal};
+  render();
+})();
+
+(function () {
+  "use strict";
+  const {$,node,input,button,ico,labels,announce,download,showPage,modal} = window.EventUI;
+  const {fields,statuses} = window.EventCore;
+  const {pairs} = window.EventScenarios;
+  const meter = window.EventComparison;
+  const host = $("experiment");
+  const titles = {manual:"Manual entry", assisted:"Assisted review"};
+  const seconds = ms => (ms / 1000).toFixed(2) + " s";
+  const deltaText = ms => {
+    if (Math.round(Math.abs(ms) / 10) === 0) return "Even within 0.01 s";
+    return seconds(Math.abs(ms)) + (ms < 0 ? " slower" : " faster");
+  };
+  let interval = null, record = null, completed = [], isActive = false;
+  let pairId = 0, first = "manual";
+  function focus() {
+    const title = host.querySelector("h2");
+    if (title) {
+      title.tabIndex = -1;
+      title.focus({preventScroll:true});
+    }
+    window.scrollTo(0,0);
+  }
+  function stats() {
+    const el = $("history");
+    el.hidden = !completed.length || isActive;
+    if (el.hidden) {el.replaceChildren(); return;}
+    const median = meter.median(completed.map(r=>r.differenceMs));
+    const heading = node("div","row ledger-head",node("h2","","Session results"),
+      button("Export times","bare",()=>{
+        download("eventfile-trials.json", {
+          task:"Two fictional notices per pair, four exact fields each",
+          scope:"On-screen source through correct check. No inbox search or file import.",
+          note:"Same examples within each pair. Times may reflect familiarity and round order.",
+          trials:completed, medianManualMinusAssistedMs:median
+        });
+      },"download"));
+    heading.querySelector("button").id = "exportTimes";
+    const rows = node("div","history-body");
+    const add = list=>rows.append(node("div","history-row",...list.map(s=>node("span","",s))));
+    add(["Pair / first", "Manual", "Assisted", "Assisted vs manual"]);
+    for (const r of completed) add([r.pair + " · " + r.first, seconds(r.manual.ms), seconds(r.assisted.ms), deltaText(r.differenceMs)]);
+    rows.append(node("p","small","Median paired result for assisted review · " + deltaText(median) +
+      ". Each row includes checks and corrections. Export before reloading."));
+    el.replaceChildren(heading,rows);
+  }
+  function welcome() {
+    record = null;
+    isActive = false;
+    $("restartPair").hidden = true;
+    const steps = [
+      ["Enter four fields per notice", "Copy the event and reference. Choose an admission state and a travel state."],
+      ["Check the same pair with assistance", "The extractor reads each notice. Inspect all eight fields and correct errors."],
+      ["Compare the two times", "Both clocks stop only on a correct check. The assisted result can be slower."]
+    ];
+    const plan = node("div","",
+      node("h2","big","Two notices. Eight fields."),
+      node("p","copy","Time your own review of the same fictional messages. The default order starts with a manual baseline."),
+      node("ol","steps",...steps.map(([name,desc],i)=>node("li","",node("span","call-index","0"+(i+1)),node("div","",node("strong","",name),node("small","",desc))))),
+      node("p","small","No inbox search or file selection. Familiarity can help the second round. Try all three pairs and alternate which method goes first."));
+    const options = node("div","options",
+      input("pair","Message pair",String(pairId),pairs.map((_,i)=>[String(i),"Pair " + (i+1) + " of " + pairs.length])),
+      input("order","Round order",first,[["manual","Manual first"],["assisted","Assisted first"]]),
+      button("","primary",()=>begin(first)),node("small","","Start reveals both notices and starts the clock."));
+    host.replaceChildren(node("section","paper intro",plan,options));
+    const b = options.querySelector("button");
+    b.id = "start";
+    const label = () => {b.replaceChildren(first === "manual" ? "Start manual entry" : "Start assisted review",ico("arrow"));};
+    $("pair").onchange = () => { pairId = +$("pair").value; };
+    $("order").onchange = () => {first=$("order").value; label();};
+    label();
+    stats();
+  }
+  function begin(mode) {
+    if (interval !== null) return;
+    const pair = pairs[pairId];
+    record ||= {pair:pairId+1,first};
+    let failedChecks = 0;
+    isActive = true;
+    $("restartPair").hidden = false;
+    stats();
+    const round = mode === first ? 1 : 2;
+    const start = performance.now();
+    const elapsed = () => performance.now() - start;
+    const proposed = mode === "manual" ? meter.blank(pair) : meter.draft(pair);
+    const original = meter.score(pair, proposed);
+    const intro = node("div","",node("p","overline","Pair " + (pairId+1) + "  /  Round " + round + " of 2"),node("h2","",titles[mode]),
+      node("p","copy",(mode === "manual" ? "Enter all eight fields." : "Check every suggestion and fix any errors.") +
+        " Include the year. Choose Unknown for missing decisions."));
+    const clock = node("output","clock","0.00 s");
+    clock.id = "clock";
+    clock.setAttribute("role","timer");
+    clock.setAttribute("aria-live","off");
+    const header = node("div","row round-header",intro,clock);
+    const form = node("form");
+    form.id = "round";
+    form.autocomplete = "off";
+    const cards = node("div","trial-grid");
+    const ids = [];
+    pair.forEach((notice,i)=>{
+      const id = "notice" + i;
+      const title = node("strong","",notice.subject);
+      title.id = id;
+      const [message, ref] = notice.body.split(" Reference: ");
+      const card = node("article","paper trial-card",node("div","mail",title,message,node("div","trial-ref","Reference: " + ref)));
+      card.setAttribute("aria-labelledby",id);
+      const grid = node("div","field-grid");
+      ids.push([]);
+      for (const [j,key] of fields.entries()) {
+        const name = key + i;
+        const choices = statuses[key] ? ["", ...statuses[key], "conflict"] : null;
+        const control = input(name,labels[key],proposed[i][j],choices);
+        ids[i].push(name);
+        control.lastChild.addEventListener("input", e=>e.target.removeAttribute("aria-invalid"));
+        grid.append(control);
+      }
+      card.append(grid);
+      cards.append(card);
+    });
+    const error = node("p","error");
+    error.id = "mistakes";
+    error.setAttribute("role","alert");
+    const submit = node("button","primary","Check 8 fields",ico("check"));
+    submit.id = "check";
+    submit.type = "submit";
+    form.append(cards,error,node("div","trial-cta",node("p","small","Match the source exactly, including capital letters. Time runs through corrections."),submit));
+    form.onsubmit = e=>{
+      e.preventDefault();
+      const at = elapsed();
+      const values = ids.map(row=>row.map(id=>$(id).value));
+      const score = meter.score(pair, values);
+      ids.flat().forEach(id=>$(id).removeAttribute("aria-invalid"));
+      if (score.misses.length) {
+        failedChecks++;
+        for (const [i,j] of score.misses) $(ids[i][j]).setAttribute("aria-invalid","true");
+        const [i,j] = score.misses[0];
+        error.textContent = "Check " + score.misses.length + (score.misses.length === 1 ? " field." : " fields.") +
+          " First mismatch in notice " + (i+1) + ", " + labels[fields[j]].toLowerCase() + ". The timer is still running.";
+        $(ids[i][j]).focus();
+        return;
+      }
+      clearInterval(interval);
+      interval = null;
+      record[mode] = {ms:Math.round(at), failedChecks, correctAtStart:original.matches, correctAtFinish:score.matches};
+      if (round === 1) intermission(mode);
+      else finish();
+    };
+    host.replaceChildren(header,form);
+    interval = setInterval(()=>{clock.textContent=seconds(elapsed());},60);
+    window.scrollTo(0,0);
+    $("event0").focus({preventScroll:true});
+    announce(titles[mode] + " started. Timing includes corrections.");
+  }
+  function intermission(previous) {
+    const mode = previous === "manual" ? "assisted" : "manual";
+    const b = button("Start " + titles[mode].toLowerCase(),"primary",()=>begin(mode),"arrow",true);
+    b.id = "start";
+    host.replaceChildren(node("section","paper round-box",
+      node("p","overline","Round 1 verified · 8 of 8 fields"),
+      node("h2","big",titles[previous] + " took " + seconds(record[previous].ms)),
+      node("p","copy",mode === "manual"
+        ? "Use the same two notices. Type both names and references, then choose each decision yourself."
+        : "The same two notices will open with suggested fields. Read both sources, correct mistakes and check all eight fields. The clock includes extraction."),
+      node("p","small","This break is outside both times."),b));
+    focus();
+  }
+  function finish() {
+    isActive = false;
+    $("restartPair").hidden = true;
+    record.differenceMs = record.manual.ms - record.assisted.ms;
+    completed.push(record);
+    const r = record;
+    const next = (pairId + 1) % pairs.length;
+    const baseline = meter.score(pairs[pairId],meter.blank(pairs[pairId]));
+    const go = button("Choose next pair","primary",()=>{
+      pairId = next;
+      first = first === "manual" ? "assisted" : "manual";
+      welcome(); focus();
+    },"arrow",true);
+    go.id = "nextPair";
+    const text = node("div","",node("p","overline","Pair " + r.pair + "  /  Both rounds verified"),
+      node("h2","big","Eight fields checked each way"),
+      node("p","copy","The blank form called for " + baseline.characters + " characters and " + baseline.decisions +
+        " decisions. Eventfile prefilled " + r.assisted.correctAtStart + " of 8 fields correctly. You checked the result."),
+      node("p","small","These are times from one session on fictional notices. They include corrections and exclude inbox search and import. Reading the same pair twice can help the second round."),
+      node("div","btns",go,button("Back to inbox","secondary",()=>showPage("review"))));
+    const line = (a,b) => node("div","row",a,node("strong","",b));
+    const times = node("div","scoreboard",
+      node("small","","Assisted review vs manual entry"),node("div","delta",deltaText(r.differenceMs)),
+      line("Manual entry",seconds(r.manual.ms)), line("Assisted review",seconds(r.assisted.ms)),
+      line("Checks needing fixes",String(r.manual.failedChecks + r.assisted.failedChecks)));
+    times.id = "result";
+    host.replaceChildren(node("section","paper results",text,times));
+    stats();
+    focus();
+  }
+  function stop() {
+    clearInterval(interval);
+    interval = null;
+    welcome();
+  }
+  function reset() {
+    completed = [];
+    pairId = 0;
+    first = "manual";
+    stop();
+  }
+  $("restartPair").onclick = () => modal("Restart this pair?",[
+    node("p","copy","This discards both rounds of this unfinished pair. Completed pairs stay in the session.")
+  ],"Restart pair",()=>()=>{stop();focus();},"cancel");
+  window.EventTrial = {running:()=>isActive, stop, reset};
+  welcome();
+})();
+</script>
+</body>
+</html>

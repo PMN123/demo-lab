@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24233b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Trapdoor · Overtime rule lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="overtime.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="line">
+  <div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="m2 12 19-10 19 10-19 10ZM2 20l8-4 11 6 11-6 8 4-19 10ZM2 28l8-4 11 6 11-6 8 4-19 11Z" fill="currentColor"/></svg>Trapdoor</div>
+  <button id="about">Model assumptions <span>↗</span></button>
+</div></header>
+<main>
+<div class="intro line">
+  <div><div class="tag">Synthetic · Hypothetical rules</div><h1>Overtime rule lab</h1>
+  <p>Change a shift, find a conflict and replay a correction against ten fixed tests.</p></div>
+  <button id="reset" class="border">↺ Reset lab</button>
+</div>
+<div class="workspace">
+<section class="paper" aria-label="Schedule editor">
+  <div class="options">
+    <label>Hypothetical system<select id="system"><option value="hospital">Hospital · 8 / 80</option><option value="weekly">Weekly · 40</option></select></label>
+    <label>Candidate rule<select id="candidate"></select></label>
+  </div>
+  <div class="line title"><h2 id="name"></h2><span id="total"></span></div>
+  <div id="weeks"></div>
+  <p class="hint" id="hint">Edit any day using whole hours from 0 to 24. The dashed line marks 8 hours.</p>
+  <p id="error" role="alert" hidden></p>
+  <div id="comparison">
+    <div class="metrics" aria-live="polite">
+      <div><span>Reference</span><strong id="expected"></strong></div>
+      <div><span id="candidateLabel">Candidate</span><strong id="actual"></strong></div>
+      <div id="delta"><span>Difference</span><strong id="difference"></strong></div>
+    </div>
+    <div class="line units"><p>Units are premium-hour equivalents.</p><button id="export">Export JSON ↓</button></div>
+    <div id="math"></div>
+    <div class="buttons">
+      <button id="shrink" class="border">Reduce conflict</button>
+      <button id="correct" class="primary">Test correction</button>
+    </div>
+  </div>
+</section>
+<aside>
+  <div class="line"><h2>Fixed tests</h2><span id="score"></span></div>
+  <div id="ticks" aria-hidden="true"></div>
+  <div class="line filters"><span id="conflicts" role="status"></span><label><input type="checkbox" id="filter"> Conflicts only</label></div>
+  <p id="repairs" hidden></p>
+  <div class="table" aria-label="Fixed schedules">
+    <div class="columns"><span>Load schedule</span><span>Ref</span><span>Test</span><span></span></div>
+    <div id="rows"></div>
+  </div>
+  <p id="empty" hidden>No conflicts. Clear the filter to see all ten tests.</p>
+  <p class="note">Tests use their original hours and system. Edits affect only your working schedule.</p>
+</aside>
+</div>
+<footer>Hypothetical rules and synthetic data only. No legal or payroll advice. This demo does not determine eligibility or wages.</footer>
+</main>
+<dialog id="method" aria-labelledby="method-title"><form method="dialog"><button aria-label="Close">×</button></form>
+<div class="tag">Simulation scope</div><h2 id="method-title">Two hypothetical systems</h2>
+<p><b>Hospital · 8 / 80</b> assumes an eligible setting, prior agreement, a recurring 14-day period, aligned days, a constant rate and full credit for overlapping premiums. Add the hours above 8 per day to the hours above 80 in total, then subtract the smaller subtotal.</p>
+<p><b>Weekly · 40</b> counts the hours above 40 in each seven-day block separately. The same schedule can produce different results under the two systems.</p>
+<p>Each fault affects one system. A match on one example can hide a conflict elsewhere. The correction switches both systems to an equivalent reference formula. Reduction removes one hour at a time in day order until no single deletion preserves the mismatch. This need not give the shortest possible case.</p>
+<p>One unit models a half-rate premium for one hour. No money changes hands. The lab excludes fractional hours, other premiums, variable rates and other rules. This is a software exercise, with no legal or payroll advice.</p>
+<p class="note">This offline JavaScript edition adapts the synthetic overtime tests from Trapdoor. The original repository contains the full Jac application. OpenAI Codex assisted with this browser port.</p>
+</dialog>
+</body></html>

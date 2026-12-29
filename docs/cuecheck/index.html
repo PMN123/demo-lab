@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Cuecheck · WebVTT timing editor</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="captions.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<header><div class="brand"><svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true"><rect width="34" height="32" fill="currentColor" rx="9"/><path d="M7 12h12m4 0h4M7 20h5m4 0h11" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>Cuecheck</div>
+<div class="actions"><button id="help">How it works</button><button id="import">Open VTT</button><button id="download" class="blue">↓ &nbsp; Export VTT</button></div></header>
+<main>
+  <div class="intro"><div><span class="kicker" id="tag">SAMPLE TRACK</span><h1 id="title">Night crossing</h1></div><div class="actions"><button id="undo" disabled>↶ &nbsp; Undo</button><button id="reset">Reset sample</button></div></div>
+  <section class="workspace">
+    <div class="left">
+      <section class="monitor" aria-label="Caption preview">
+        <div id="image"><img src="harbor.svg" alt=""><span class="chip">Illustrated preview</span><div id="subtitles"></div></div>
+        <div class="transport"><button id="play" aria-label="Play preview">▶</button><output id="clock"></output><span class="end" id="end"></span><button id="cc" aria-pressed="true" aria-label="Show captions">CC</button></div>
+        <div class="track"><div id="bars"></div><div id="edge" hidden title="Media ends"></div><div id="playhead"></div><input id="seek" type="range" min="0" max="18000" step="1" value="0" aria-label="Scrub caption preview"></div>
+        <div class="ticks" id="ticks"></div>
+      </section>
+      <section class="panel controls">
+        <div class="row"><h2>Timing settings</h2><button id="metadata" class="text">Read ffprobe JSON</button></div>
+        <div class="form"><label>Media length (s)<input type="number" id="duration" min="0.001" max="86400" step="0.001" value="18"></label>
+          <label>Characters / sec<input type="number" id="rate" min="1" max="100" value="17"></label>
+          <label>Shift all (ms)<input type="number" id="offset" step="1" value="0"></label><button id="apply">Shift</button></div>
+        <p class="muted" id="basis">The sample runs for 18 seconds. Set the reading pace to match your audience.</p>
+      </section>
+    </div>
+    <section class="panel queue" aria-label="Captions">
+      <div class="row"><h2>Captions <span id="count"></span></h2>
+        <label class="switch"><input type="checkbox" id="filter"> Flagged only</label></div>
+      <div class="report"><strong id="summary"></strong><button id="fix">Fix timing</button></div>
+      <p class="hint">Select a cue to preview it. Edit to change its words or timing.</p>
+      <div id="list"></div>
+    </section>
+  </section>
+  <p id="notice" role="status" aria-live="polite">The sample includes an overlap, a fast cue and a cue past the end.</p>
+  <footer>Plain-text WebVTT · Runs on your device · No uploads</footer>
+</main>
+<input id="file" type="file" accept=".vtt,text/vtt" hidden>
+<input id="probe" type="file" accept=".json,application/json" hidden>
+<dialog id="editor" aria-labelledby="editTitle"><h2 id="editTitle"></h2>
+<form id="editForm"><div class="times"><label>Start<input id="start" required></label><label>End<input id="finish" required></label></div>
+<label>Caption<textarea id="copy" rows="4" maxlength="500" required></textarea></label><p id="fault" role="alert"></p>
+<div class="actions"><button type="button" class="close">Cancel</button><button class="blue">Save cue</button></div></form></dialog>
+<dialog id="guide" aria-labelledby="guideTitle"><h2 id="guideTitle">How Cuecheck works</h2>
+<p>Open a plain WebVTT file with up to 500 cues. Use timestamps like 00:03.200. Cue IDs, tags, entities, notes, styling and positioning are unsupported. Your file stays in this tab.</p>
+<p>The illustration is a timing reference. The timeline covers all cues, even if they run past the media end marked in red. It does not play your video. Set the actual media length manually or load an ffprobe JSON file. The reference uses the longest reported container, audio or video duration.</p>
+<p>Flags mark overlapping cues, captions above your character limit and endings beyond the reference. Overlaps may be intentional. <b>Fix timing</b> changes only end times. It fits captions into the available gap, leaving impossible cases flagged. Undo reverts the last change.</p>
+<p>Shift adds or subtracts milliseconds across all cues. Export saves a new file, including any unresolved flags. Check the result in the final player.</p>
+<button class="blue close">Got it</button></dialog>
+</body>
+</html>

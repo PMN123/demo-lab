@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Open a hands-on project in your browser. Games, route planners, data tools and interactive experiments by PMN123.">
+<title>Project demos · PMN123</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="gallery.css">
+<script defer src="gallery.js"></script>
+</head>
+<body>
+<a class="skip" href="#grid">Skip to projects</a>
+<header><a class="brand" href="./"><img src="mark.svg" width="34" height="34" alt=""> PMN123</a><a class="github" href="https://github.com/PMN123">GitHub <span aria-hidden="true">↗</span></a></header>
+<main>
+<div class="hero">
+ <div><h1>Try my projects<span>.</span></h1><p>Pick a demo to open it in your browser. No setup or sign-in.</p></div>
+ <button id="random" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h3c5 0 7 14 12 14h3m-3-3 3 3-3 3M3 19h3c2 0 3-2 4-4m4-6c1-2 2-4 4-4h3m-3 3 3-3-3-3"/></svg>Surprise me</button>
+</div>
+<div class="toolbar" hidden>
+ <div class="filters" role="group" aria-label="Category"></div>
+ <label><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg><input id="search" type="search" placeholder="Search projects" aria-label="Search projects" maxlength="120"></label>
+</div>
+<p id="status" aria-live="polite"></p>
+<div id="grid" tabindex="-1">
+<!-- cards -->
+<article data-category="Travel" id="flightflow">
+ <a class="launch" href="./flightflow/" aria-label="Open FlightFlow">
+  <div class="image"><img src="previews/flightflow.jpg" width="755" height="472" alt=""></div>
+  <div class="copy"><div class="title"><h2>FlightFlow</h2><span aria-hidden="true">↗</span></div><p>Watch the best flight change when you count the ride from the airport. Add a delay and check the cutoff.</p></div>
+ </a>
+ <div class="meta"><span>Travel · Simulation</span><a href="https://github.com/PMN123/flightflow" aria-label="FlightFlow source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Play" id="moonwake">
+ <a class="launch" href="./moonwake/" aria-label="Open Moonwake">
+  <div class="image"><img src="previews/moonwake.jpg" width="755" height="472" alt=""></div>
+  <div class="copy"><div class="title"><h2>Moonwake</h2><span aria-hidden="true">↗</span></div><p>Guide a koi across a moonlit pond. Draw a loop of light to lift the lanterns inside it.</p></div>
+ </a>
+ <div class="meta"><span>Play</span><a href="https://github.com/PMN123/moonwake" aria-label="Moonwake source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Tools" id="raised">
+ <a class="launch" href="./raised/" aria-label="Open Raised">
+  <div class="image"><img src="previews/raised.jpg" width="755" height="472" alt=""></div>
+  <div class="copy"><div class="title"><h2>Raised</h2><span aria-hidden="true">↗</span></div><p>Turn a table into a tactile bar chart. Inspect the shape and download a printable 3D model.</p></div>
+ </a>
+ <div class="meta"><span>Tools</span><a href="https://github.com/PMN123/raised" aria-label="Raised source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Planning" id="sightline">
+ <a class="launch" href="./sightline/" aria-label="Open Sightline">
+  <div class="image"><img src="previews/sightline.jpg" width="755" height="472" alt=""></div>
+  <div class="copy"><div class="title"><h2>Sightline</h2><span aria-hidden="true">↗</span></div><p>Move a camera around a virtual theater and see which seats lose the last word of a caption.</p></div>
+ </a>
+ <div class="meta"><span>Planning · Top view</span><a href="https://github.com/PMN123/sightline" aria-label="Sightline source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Tools" id="cuecheck">
+ <a class="launch" href="./cuecheck/" aria-label="Open Cuecheck">
+  <div class="image"><img src="previews/cuecheck.jpg" width="755" height="472" alt=""></div>
+  <div class="copy"><div class="title"><h2>Cuecheck</h2><span aria-hidden="true">↗</span></div><p>Find where subtitles collide, adjust the timing and export a repaired caption track.</p></div>
+ </a>
+ <div class="meta"><span>Tools</span><a href="https://github.com/PMN123/cuecheck" aria-label="Cuecheck source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Play" id="rookery">
+ <a class="launch" href="https://pmn123.github.io/rookery/" aria-label="Open Rookery">
+  <div class="image"><img src="previews/rookery.jpg" width="755" height="472" alt=""></div>
+  <div class="copy"><div class="title"><h2>Rookery</h2><span aria-hidden="true">↗</span></div><p>Plan a flight through a clockwork flock. Try to clear all ten puzzles.</p></div>
+ </a>
+ <div class="meta"><span>Play</span><a href="https://github.com/PMN123/rookery" aria-label="Rookery source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Tools" id="foldnote">
+ <a class="launch" href="./foldnote/" aria-label="Open Foldnote">
+  <div class="image"><img src="previews/foldnote.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Foldnote</h2><span aria-hidden="true">↗</span></div><p>Compare a secondhand jacket with one you own. See how a missing measurement changes the verdict.</p></div>
+ </a>
+ <div class="meta"><span>Tools · Measurements</span><a href="https://github.com/PMN123/foldnote" aria-label="Foldnote source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Travel" id="lastlight">
+ <a class="launch" href="./lastlight/" aria-label="Open Lastlight">
+  <div class="image"><img src="previews/lastlight.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Lastlight</h2><span aria-hidden="true">↗</span></div><p>Delay the train, cancel a sailing and find out which ferry two riders can still catch.</p></div>
+ </a>
+ <div class="meta"><span>Travel · Saved schedules</span><a href="https://github.com/PMN123/lastlight" aria-label="Lastlight source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Checks" id="trapdoor">
+ <a class="launch" href="./trapdoor/" aria-label="Open Trapdoor">
+  <div class="image"><img src="previews/trapdoor.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Trapdoor</h2><span aria-hidden="true">↗</span></div><p>Break a hypothetical overtime rule and shrink the failing schedule until the error is easy to see.</p></div>
+ </a>
+ <div class="meta"><span>Checks · Rule lab</span><a href="https://github.com/PMN123/trapdoor" aria-label="Trapdoor source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Planning" id="sparecut">
+ <a class="launch" href="./sparecut/" aria-label="Open Sparecut">
+  <div class="image"><img src="previews/sparecut.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Sparecut</h2><span aria-hidden="true">↗</span></div><p>Fit seven pieces around a missing corner. Find out whether rotating one tag saves a sheet.</p></div>
+ </a>
+ <div class="meta"><span>Planning</span><a href="https://github.com/PMN123/sparecut" aria-label="Sparecut source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Learn" id="unit-audit">
+ <a class="launch" href="./unit-audit/" aria-label="Open Unit Audit">
+  <div class="image"><img src="previews/unit-audit.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Unit Audit</h2><span aria-hidden="true">↗</span></div><p>Spot a unit error that survives a force balance. Test your intuition on four worked examples.</p></div>
+ </a>
+ <div class="meta"><span>Learn · Replay</span><a href="https://github.com/PMN123/unit-audit" aria-label="Unit Audit source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Play" id="blinkpress">
+ <a class="launch" href="./blinkpress/" aria-label="Open Blinkpress">
+  <div class="image"><img src="previews/blinkpress.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Blinkpress</h2><span aria-hidden="true">↗</span></div><p>Print a seaside postcard in four taps. Try different skies, shorelines and inks.</p></div>
+ </a>
+ <div class="meta"><span>Play · Tap mode</span><a href="https://github.com/PMN123/blinkpress" aria-label="Blinkpress source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Travel" id="quayplan">
+ <a class="launch" href="./quayplan/" aria-label="Open Quayplan">
+  <div class="image"><img src="previews/quayplan.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Quayplan</h2><span aria-hidden="true">↗</span></div><p>Hold a shuttle for a late ferry and weigh extra connections against boarding needs.</p></div>
+ </a>
+ <div class="meta"><span>Travel</span><a href="https://github.com/PMN123/quayplan" aria-label="Quayplan source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Planning" id="relay-role-coverage">
+ <a class="launch" href="./relay-role-coverage/" aria-label="Open Relay">
+  <div class="image"><img src="previews/relay-role-coverage.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Relay</h2><span aria-hidden="true">↗</span></div><p>Assign two teams across two rounds. Find the bottleneck when every role looks covered.</p></div>
+ </a>
+ <div class="meta"><span>Planning · Solver</span><a href="https://github.com/PMN123/relay-role-coverage" aria-label="Relay source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Checks" id="afterlight">
+ <a class="launch" href="./afterlight/" aria-label="Open Afterlight">
+  <div class="image"><img src="previews/afterlight.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Afterlight</h2><span aria-hidden="true">↗</span></div><p>Investigate six missing frames in a lighthouse animation and compare three repairs.</p></div>
+ </a>
+ <div class="meta"><span>Checks · Replay</span><a href="https://github.com/PMN123/afterlight" aria-label="Afterlight source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Tools" id="pitch-clock">
+ <a class="launch" href="./pitch-clock/" aria-label="Open Pitch Clock">
+  <div class="image"><img src="previews/pitch-clock.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Pitch Clock</h2><span aria-hidden="true">↗</span></div><p>Rehearse a one-minute presentation with editable prompts and a timer that pauses when you leave.</p></div>
+ </a>
+ <div class="meta"><span>Tools</span><a href="https://github.com/PMN123/pitch-clock" aria-label="Pitch Clock source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Checks" id="parallax">
+ <a class="launch" href="https://pmn123.github.io/parallax/Parallax.html" aria-label="Open Parallax">
+  <div class="image"><img src="previews/parallax.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Parallax</h2><span aria-hidden="true">↗</span></div><p>Recheck a performance claim when one workload disagrees with the headline result.</p></div>
+ </a>
+ <div class="meta"><span>Checks</span><a href="https://github.com/PMN123/parallax" aria-label="Parallax source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Tools" id="eventfile">
+ <a class="launch" href="./eventfile/" aria-label="Open Eventfile">
+  <div class="image"><img src="previews/eventfile.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Eventfile</h2><span aria-hidden="true">↗</span></div><p>Read fictional event notices and separate an admission decision from a travel grant.</p></div>
+ </a>
+ <div class="meta"><span>Tools</span><a href="https://github.com/PMN123/eventfile" aria-label="Eventfile source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Planning" id="encore-seating">
+ <a class="launch" href="./encore-seating/" aria-label="Open Encore">
+  <div class="image"><img src="previews/encore-seating.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Encore</h2><span aria-hidden="true">↗</span></div><p>Fit groups on a standby list into separated seats. Compare three ways to make the call.</p></div>
+ </a>
+ <div class="meta"><span>Planning · Solver</span><a href="https://github.com/PMN123/encore-seating" aria-label="Encore source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Travel" id="gapline">
+ <a class="launch" href="https://pmn123.github.io/gapline/" aria-label="Open Gapline">
+  <div class="image"><img src="previews/gapline.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Gapline</h2><span aria-hidden="true">↗</span></div><p>Walk a fictional campus between classes and find a schedule that leaves enough time.</p></div>
+ </a>
+ <div class="meta"><span>Travel</span><a href="https://github.com/PMN123/gapline" aria-label="Gapline source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Learn" id="interview-reader">
+ <a class="launch" href="./interview-reader/" aria-label="Open Interview Reader">
+  <div class="image"><img src="previews/interview-reader.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Interview Reader</h2><span aria-hidden="true">↗</span></div><p>Step through a coin-splitting problem with diagrams and practice cards.</p></div>
+ </a>
+ <div class="meta"><span>Learn · Sample guide</span><a href="https://github.com/PMN123/interview-reader" aria-label="Interview Reader source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Travel" id="pierline">
+ <a class="launch" href="./pierline/" aria-label="Open Pierline">
+  <div class="image"><img src="previews/pierline.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Pierline</h2><span aria-hidden="true">↗</span></div><p>Rehearse changing a shuttle reservation before the last ferry leaves. No real bookings.</p></div>
+ </a>
+ <div class="meta"><span>Travel · Simulation</span><a href="https://github.com/PMN123/pierline" aria-label="Pierline source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Planning" id="scrapshift">
+ <a class="launch" href="https://pmn123.github.io/scrapshift/" aria-label="Open Scrapshift">
+  <div class="image"><img src="previews/scrapshift.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Scrapshift</h2><span aria-hidden="true">↗</span></div><p>Find usable space in a photo of scratched vinyl and check the proposed cuts.</p></div>
+ </a>
+ <div class="meta"><span>Planning</span><a href="https://github.com/PMN123/scrapshift" aria-label="Scrapshift source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Learn" id="returns-desk">
+ <a class="launch" href="./returns-desk/" aria-label="Open The Returns Desk">
+  <div class="image"><img src="previews/returns-desk.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>The Returns Desk</h2><span aria-hidden="true">↗</span></div><p>Predict whether a library reminder goes out when a return arrives late or twice.</p></div>
+ </a>
+ <div class="meta"><span>Learn</span><a href="https://github.com/PMN123/returns-desk" aria-label="The Returns Desk source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Tools" id="slide-notes-check">
+ <a class="launch" href="./slide-notes-check/" aria-label="Open Slide Notes Check">
+  <div class="image"><img src="previews/slide-notes-check.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Slide Notes Check</h2><span aria-hidden="true">↗</span></div><p>Paste a speaking plan and notes to check order, cues and rehearsal timing.</p></div>
+ </a>
+ <div class="meta"><span>Tools · Text mode</span><a href="https://github.com/PMN123/slide-notes-check" aria-label="Slide Notes Check source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Travel" id="liftline">
+ <a class="launch" href="./liftline/" aria-label="Open Liftline">
+  <div class="image"><img src="previews/liftline.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Liftline</h2><span aria-hidden="true">↗</span></div><p>Choose which conflicting elevator report to verify when transfers depend on a single call.</p></div>
+ </a>
+ <div class="meta"><span>Travel</span><a href="https://github.com/PMN123/liftline" aria-label="Liftline source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Checks" id="margin">
+ <a class="launch" href="https://pmn123.github.io/margin/" aria-label="Open Margin">
+  <div class="image"><img src="previews/margin.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Margin</h2><span aria-hidden="true">↗</span></div><p>Follow a revised research table and decide whether an accuracy claim still holds.</p></div>
+ </a>
+ <div class="meta"><span>Checks</span><a href="https://github.com/PMN123/margin" aria-label="Margin source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Checks" id="proofsheet">
+ <a class="launch" href="https://pmn123.github.io/proofsheet/" aria-label="Open Proofsheet">
+  <div class="image"><img src="previews/proofsheet.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Proofsheet</h2><span aria-hidden="true">↗</span></div><p>Catch a swapped figure and trace the approvals that let it reach the print shop.</p></div>
+ </a>
+ <div class="meta"><span>Checks</span><a href="https://github.com/PMN123/proofsheet" aria-label="Proofsheet source on GitHub">Source ↗</a></div>
+</article>
+<article data-category="Play" id="postcards-2027">
+ <a class="launch" href="https://pmn123.github.io/postcards-2027/" aria-label="Open Postcards from 2027">
+  <div class="image"><img src="previews/postcards-2027.jpg" width="755" height="472" alt="" loading="lazy"></div>
+  <div class="copy"><div class="title"><h2>Postcards from 2027</h2><span aria-hidden="true">↗</span></div><p>Explore an interactive collection of illustrated postcards from an imagined future.</p></div>
+ </a>
+ <div class="meta"><span>Play</span><a href="https://github.com/PMN123/postcards-2027" aria-label="Postcards from 2027 source on GitHub">Source ↗</a></div>
+</article>
+<!-- end -->
+</div>
+<div id="empty" hidden><h2>No matches in this selection</h2><button id="clear">Show all projects</button></div>
+</main>
+<footer><span>PMN123 · Browser demos</span><a href="https://github.com/PMN123/demo-lab#browser-editions">About the browser editions ↗</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

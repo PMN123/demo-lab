@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'">
+  <title>Liftline · Outage replay</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+    <rect width="34" height="34" rx="9" fill="#c5f77d"/>
+    <path d="M10 24V8m-5 5 5-5 5 5m9-3v16m-5-5 5 5 5-5" fill="none" stroke="#17281f" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>Liftline</div>
+  <nav aria-label="Liftline views"><a href="index.html">Review desk</a><a href="lab.html">Simulation</a><a aria-current="page" href="evidence.html">Outage replay</a><a href="stress.html">Stress test</a></nav>
+  <div class="controls"><span class="sim">Historical notices</span></div>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <div class="eyebrow">Historical replay · Bay Area · 2026</div>
+      <h1>When an estimate expires</h1>
+      <p>Move through four public notices. Each decision uses only updates available by the selected date.</p>
+    </div>
+  </section>
+  <div class="tabs" id="stations" role="group" aria-label="Choose an incident"></div>
+  <section class="layout">
+    <article class="card story">
+      <div class="row"><h2 id="station"></h2><span class="pill" id="date"></span></div>
+      <p id="asset"></p>
+      <div class="scrub">
+        <button id="prev" aria-label="Previous day">−</button>
+        <input id="day" type="range" min="0" step="1" aria-label="Replay date">
+        <button id="next" aria-label="Next day">+</button>
+      </div>
+      <div class="row endpoints"><span id="start"></span><span id="end"></span></div>
+      <div class="row divider"><h3>Available updates</h3><span id="stamp">Local dates · Pacific</span></div>
+      <ol id="timeline"></ol>
+    </article>
+    <article class="card decision" aria-live="polite" id="view"></article>
+    <article class="card story">
+      <h2>Two completed repairs</h2>
+      <p>The shortcut assumes service resumes the day after an estimate expires. The stricter rule asks for confirmation.</p>
+      <div id="scores"></div>
+      <p class="footnote">Counts are dates when an opening would conflict with the reported outage. Start and restoration days are excluded. No passenger trips or live equipment readings were observed.</p>
+    </article>
+    <article class="card story">
+      <h2>Incident notes</h2>
+      <p id="context"></p>
+      <a id="source" target="_blank" rel="noopener noreferrer">Read original notice ↗</a>
+    </article>
+  </section>
+  <footer>Independent historical analysis · No live service information · Never use this replay for travel</footer>
+</main>
+<script src="fixtures/notices.js"></script><script src="history.js"></script><script src="evidence.js"></script>
+</body>
+</html>

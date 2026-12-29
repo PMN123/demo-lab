@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>Blinkpress · A postcard in four blinks</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11q0 7 8.5 11 8.5-4 8.5-11V5.5L12 2Z"/><path d="m8.5 12 2.5 2.5 4.6-5"/></symbol>
+    <symbol id="i-off" viewBox="0 0 24 24"><path d="M8 5h2l2-2h5l2 3h2v10M17 19H3V6h1M9 10a4 4 0 0 0 5 5M2 2l20 20"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12q11-13 22 0Q12 25 1 12Z"/><circle cx="12" cy="12" r="3.4"/><path d="M12 2v1M4 4l1 1m14 0 1-1"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h11a6 6 0 0 1 0 12h-3"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 3v7h7M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 48 40"><circle cx="24" cy="20" r="13" fill="currentColor" stroke="none"/><path d="M7 35h34"/></symbol>
+    <symbol id="i-crescent" viewBox="0 0 48 40"><path d="M23 4A16 16 0 1 0 40 23 15 15 0 0 1 23 4Z" fill="currentColor"/><path d="M34 5v9m-4-4.5h8"/></symbol>
+    <symbol id="i-rays" viewBox="0 0 48 40"><path d="M5 31h38M7 36h34M12 31a12 12 0 0 1 24 0Z" fill="currentColor"/><path d="M24 13V3m-8 11-4-8m19 8 5-8m1 14 7-5M10 20l-7-5M7 26l-4-1m37 1 4-1"/></symbol>
+    <symbol id="i-beacon" viewBox="0 0 48 40"><path d="M14 36 19 16h10l5 20M9 36h30M16 16h16M19 16V9h10v7M16 9l8-6 8 6ZM24 36v-5"/><path d="M17 22h14l1 5H16Z" fill="currentColor"/></symbol>
+    <symbol id="i-mill" viewBox="0 0 48 40"><path d="M14 36 19 17h10l5 19M8 36h32M24 36v-5M24 17 14 4l-4 4 14 9 13-10-4-4-9 14 10 13 4-4-14-9-13 10 4 4Z"/></symbol>
+    <symbol id="i-pines" viewBox="0 0 48 40"><path d="M20 3 11 17h4L6 30h28l-9-13h4ZM20 35v-5M34 11l-4 7m1 12h12l-6-10h3l-6-9M34 35v-5"/></symbol>
+    <symbol id="i-sail" viewBox="0 0 48 40"><path d="M5 29q20 2 38 0l-6 6H12ZM22 4 8 25h14ZM26 9l13 16H26Z"/><path d="M22 5V2h-8l8 3" fill="currentColor"/></symbol>
+    <symbol id="i-whale" viewBox="0 0 48 40"><path d="M20 29Q20 19 11 17T3 5q15 1 21 10Q29 6 45 4q-2 11-10 14T28 29Z" fill="currentColor"/><path d="M4 34q5-4 10 0t10 0 10 0 10 0"/></symbol>
+    <symbol id="i-boat" viewBox="0 0 48 40"><path d="M5 24q20 1 38-4l-6 12H12ZM18 23v-9h14v7M25 14V4l-17 8m12-8h11M5 36h38"/></symbol>
+    <symbol id="i-gulls" viewBox="0 0 48 40"><path d="M3 13q8-2 14 6 2-8 12-10M17 24q7-1 12 7 4-9 14-8M29 13q5 0 8 4 2-6 8-7"/></symbol>
+    <symbol id="i-kite" viewBox="0 0 48 40"><path d="m9 13 14-9 12 9-12 14ZM9 13h26M23 4v23q0 8 9 6t8 3"/><path d="M23 13H9l14 14Zm0 0V4l12 9Z" fill="currentColor"/></symbol>
+    <symbol id="i-balloon" viewBox="0 0 48 40"><path d="M20 29C6 14 12 3 24 3S42 14 28 29ZM24 3q-9 10-2 26m2-26q9 10 2 26M21 33h6v4h-6Z"/></symbol>
+  </svg>
+  <a class="skip" href="#stamp">Skip to press</a>
+  <header>
+    <div class="wrap mast">
+      <div class="brand"><img src="mark.svg" width="47" height="43" alt="">Blinkpress</div>
+      <nav aria-label="Studio help">
+        <button id="how" class="link">How it works</button>
+        <button id="privacy" class="link"><svg aria-hidden="true"><use href="#i-shield"/></svg>Privacy</button>
+      </nav>
+      <div class="status" role="status"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>Local only</span></div>
+    </div>
+  </header>
+  <noscript>This press needs JavaScript to draw your print.</noscript>
+  <main id="studio" class="wrap">
+    <section class="proof" aria-label="Postcard preview">
+      <figure>
+        <div class="picture">
+          <canvas width="1240" height="900" id="art" role="img" aria-label="A coastal landscape"></canvas>
+          <span id="impression" aria-hidden="true"></span>
+        </div>
+        <figcaption><span id="printTitle">Morning at Lantern Point</span><span class="folio">Coast series &nbsp; / &nbsp; Nº 01</span></figcaption>
+      </figure>
+      <div class="tools">
+        <fieldset class="palette">
+          <legend>Ink</legend>
+          <div id="colors"></div>
+        </fieldset>
+        <div class="edits">
+          <button id="undo" class="link" disabled><svg aria-hidden="true"><use href="#i-back"/></svg>Undo</button>
+          <button id="reset" class="link"><svg aria-hidden="true"><use href="#i-reset"/></svg>Reset</button>
+        </div>
+      </div>
+    </section>
+    <section class="desk" aria-labelledby="headline">
+      <p class="eyebrow" id="mode"><span class="dot"></span><span>Practice mode</span></p>
+      <h1 id="headline">A postcard in<br> <em>four blinks.</em></h1>
+      <p class="intro" id="intro">Choose a design, then stamp it with a simulated blink. Four layers make a print.</p>
+      <div id="working">
+        <div class="steps" id="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="row step-head">
+          <h2 id="plate">Sky</h2>
+          <span class="step-no" id="number">Layer 1 of 4</span>
+        </div>
+        <div class="options" id="options" role="group" aria-labelledby="plate"></div>
+        <div class="row scan">
+          <button role="switch" aria-checked="false" id="scan"><span class="track"></span>Auto-cycle</button>
+          <label for="pace">Every
+            <select id="pace" aria-label="Time per design">
+              <option value="2500">2.5 sec</option>
+              <option value="4000" selected>4 sec</option>
+              <option value="6500">6.5 sec</option>
+              <option value="10000">10 sec</option>
+            </select>
+          </label>
+        </div>
+        <button id="stamp" class="primary" aria-keyshortcuts="Space">
+          <svg aria-hidden="true"><use href="#i-eye"/></svg><span>Simulate blink</span><kbd aria-hidden="true">Space</kbd>
+        </button>
+        <p id="activity" class="activity" aria-live="polite" aria-atomic="true">Use the buttons or ← → to change the design.</p>
+      </div>
+      <div id="finished" hidden>
+        <ul id="list"></ul>
+        <button id="save" class="primary"><svg aria-hidden="true"><use href="#i-file"/></svg>Save postcard <span class="filetype">PNG</span></button>
+        <p class="activity" id="exportInfo" role="status">Save this design to your device.</p>
+        <button id="again" class="secondary">Make another print <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Blinkpress <span aria-hidden="true">/</span> Single-switch studio</span>
+    <button id="details" class="link">Inside the press <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  </footer>
+  <dialog id="info" aria-labelledby="infoTitle">
+    <div class="modal">
+      <div class="row"><p class="eyebrow">Blinkpress / Field notes</p><button class="close" aria-label="Close notes"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <h2 id="infoTitle">How it works</h2>
+      <section id="instructions" class="terms">
+        <h3>01 &nbsp; Choose your ink</h3><p>Pick Ember, Indigo or Plum below the postcard. The whole print changes. You can keep the default or switch ink later.</p>
+        <h3>02 &nbsp; Pick a design</h3><p>Each layer has three options. Select one directly or use the left and right arrow keys. With <b>Auto-cycle</b>, the options keep coming back. Adjust the pace at any time.</p>
+        <h3>03 &nbsp; Stamp four layers</h3><p>Press <b>Simulate blink</b> or Space on the press for each layer. Tab moves between controls. Space activates the focused control. For one-switch play, turn on Auto-cycle and focus the stamp button. Hold does not repeat.</p>
+        <h3>04 &nbsp; Make it yours</h3><p>Undo steps back a layer. Reset clears this print. Save a PNG only if you want a copy. There is no score and no deadline in practice.</p>
+      </section>
+      <section id="privacyNotes" class="terms" hidden>
+        <h3>Local only</h3><p>There is no camera or microphone input. A click or keypress simulates a blink. The design stays in this tab until you reset or reload. Only the PNG you choose to download persists.</p>
+      </section>
+      <section id="technical" class="terms" hidden>
+        <h3>Four plates, three inks</h3><p>Every plate has three options. Three palettes bring the total to 243 distinct prints. The press draws the scene using Canvas paths and a repeatable paper texture.</p>
+        <h3>Single-switch play</h3><p>Auto-cycle previews the next choice at the interval you select. Only a deliberate press stamps it. Opening these notes pauses the cycle.</p>
+      </section>
+      <button class="secondary close bottom">Back to the press</button>
+    </div>
+  </dialog>
+</body>
+</html>

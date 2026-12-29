@@ -1,0 +1,1311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pierline · Last ferry dispatch</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjEzIiBmaWxsPSIjZjc2NjM3Ii8+CjxnIGZpbGw9IiNmZmY5ZWMiPjxwYXRoIGQ9Ik0xMiAyMFYxMkgxOVY4SDI1VjEySDMyVjIwTDIyIDE2Wk0xNSAxNHYzaDN2LTN6bTExIDB2M2gzdi0zeiIgZmlsbC1ydWxlPSJldmVub2RkIi8+CjxwYXRoIGQ9Ik03IDI0TDIyIDE5TDM3IDI0TDMyIDMxUTI4IDMwIDI3IDI4UTIyIDMyIDE3IDI4UTE1IDMxIDEyIDMxWiIvPgo8cGF0aCBkPSJNOSAzNFExMyAzNiAxNyAzMlEyMiAzNiAyNyAzMlEzMSAzNiAzNSAzNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmOWVjIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjwvc3ZnPgo=">
+<style>:root{
+ --paper:#f4f4ee; --ink:#102f3d; --faint:#63767d; --line:#dde4e2; --white:#fff;
+ --teal:#147663; --mint:#e2f3eb; --orange:#f66437; --sand:#fbf1e4;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; color:var(--ink);
+ background:var(--paper); font-size:15px; -webkit-font-smoothing:antialiased
+}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;cursor:pointer;white-space:nowrap;border:0;border-radius:10px;padding:0;transition:background .14s,border-color .14s,transform .14s}
+button:hover{background:#edf2f0}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible{outline:3px solid #ee733e;outline-offset:3px}
+[hidden]{display:none!important}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.symbols{position:absolute;width:0;height:0}
+header{border-bottom:1px solid #d8dfda;background:#fcfcf9}
+nav,main,footer{width:min(1180px,93%);margin-inline:auto}
+nav,.brand,.local,.section-head,.desk-head,footer,.tabs,#label-row,.cutoff,.overline,.bubble-label,.quick,.meta{display:flex;align-items:center}
+nav{height:82px;gap:12px}
+.brand{font-size:27px;font-weight:740;letter-spacing:-1.3px;gap:11px}
+.tagline{margin-left:8px;border-left:1px solid #d7dedb;padding:4px 0 4px 19px;font-size:15px;letter-spacing:-.3px;font-weight:500;color:#61727a}
+.local{margin-left:auto;gap:8px;font-size:13px;font-weight:550;margin-right:9px;color:#506569}
+.local i{width:8px;height:8px;border-radius:100%;background:#1c946e;box-shadow:0 0 0 4px #e0f2ea}
+nav button,.section-head>button{font-size:14px;font-weight:560;height:39px;padding:0 15px;border:1px solid #d4dedb}
+#new{background:var(--ink);color:#fff;border:0}
+#new:hover,#again:hover,#send button:hover{background:#255164}
+#sound[aria-pressed=true]{color:var(--teal);background:var(--mint)}
+main{display:grid;grid-template-columns:1.13fr 1fr;gap:24px;margin-top:clamp(20px,3.6vh,42px)}
+.operations{display:grid;grid-template-rows:minmax(260px,1fr) auto;gap:20px;min-width:0}
+.panel,.scenery{border-radius:21px;overflow:hidden}
+.panel{background:var(--white);border:1px solid var(--line);box-shadow:0 3px 5px #102f3d04}
+.scenery{height:100%;min-height:268px;background:#123447 url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MDAgMzMyIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWF4WU1pZCBzbGljZSI+CjxkZWZzPgogIDxsaW5lYXJHcmFkaWVudCBpZD0iZHVzayIgeDI9IjAuMjYiIHkyPSIxIj4KICAgIDxzdG9wIHN0b3AtY29sb3I9IiMxMDJiM2YiLz48c3RvcCBvZmZzZXQ9Ii4zNiIgc3RvcC1jb2xvcj0iIzIyNTM2NyIvPgogICAgPHN0b3Agb2Zmc2V0PSIuNjAiIHN0b3AtY29sb3I9IiM1Njg2OGIiLz48c3RvcCBvZmZzZXQ9Ii43NSIgc3RvcC1jb2xvcj0iI2YwOTk3MCIvPgogICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZjYzc5Ii8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9InNlYSIgeDI9Ii4xNSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMyODViNjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwYTJkM2IiLz48L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0ic2hhZGUiPjxzdG9wIHN0b3AtY29sb3I9IiMwYzJlNDAiLz48c3RvcCBvZmZzZXQ9Ii42MyIgc3RvcC1jb2xvcj0iIzBkMzA0MyIgc3RvcC1vcGFjaXR5PSIwIi8+PC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9InN1biIgeDI9Ii4xIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZGI4ZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmODc1YiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJodWxsIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMyNTRkNTciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMDJkM2UiLz48L2xpbmVhckdyYWRpZW50PgogIDxwYXR0ZXJuIGlkPSJsaWdodHMiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxMyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICA8cGF0aCBmaWxsPSIjZmZiZjY3IiBkPSJNMCAxaDd2NkgweiIvPjxwYXRoIGZpbGw9IiNmZmUxYTMiIGQ9Ik0xMCAxaDZ2NmgtNnoiLz4KICA8L3BhdHRlcm4+CiAgPHBhdHRlcm4gaWQ9IndpbmRvd3MiIHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICA8cmVjdCBmaWxsPSIjZmZjNjc3IiB3aWR0aD0iMTEiIGhlaWdodD0iOSIgcng9IjIiIHk9IjMiLz4KICA8L3BhdHRlcm4+CiAgPGZpbHRlciBpZD0iZ3JhaW4iIHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIuNjQiIG51bU9jdGF2ZXM9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48L2ZpbHRlcj4KICA8cGF0aCBpZD0iZ3VsbCIgZD0iTS05IDBRLTMgLTEgMCAzUTIgLTIgMTAgLTNRNCAwIDEgNkgtMVEtNCAyIC05IDAiIC8+CiAgPHBhdGggaWQ9InN0YXIiIGQ9Ik0wIC0zTC42NSAtLjdMMyAwTC43IC42NUwwIDNMLS43IC42NUwtMyAwTC0uNjUgLS43WiIvPgo8L2RlZnM+CjxwYXRoIGZpbGw9InVybCgjZHVzaykiIGQ9Ik0wIDBoNzAwdjI0MEgweiIvPgo8Y2lyY2xlIGZpbGw9InVybCgjc3VuKSIgY3g9IjUzMSIgY3k9IjE0MiIgcj0iODUiLz4KPGcgZmlsbD0iI2ZmYzg4NiIgb3BhY2l0eT0iLjU1Ij4KICA8cGF0aCBkPSJNMzAwIDExN2wxMTAtMSAyMy0zIDg0IDEtMTggMy0xMDQgMnptMTc4IDIzbDE0NC01IDY5IDItODEgM3oiLz4KICA8cGF0aCBkPSJNNTc1IDEwMmw3OC02IDQ3IDF2NGwtMTE5IDN6TTM0MiAxNTVsMzgtNiA5OCAxLTE5IDRaIi8+CjwvZz4KPGcgZmlsbD0iI2ZmZTFhZCI+CiAgPHVzZSBocmVmPSIjc3RhciIgeD0iMjgzIiB5PSI0NSIvPjx1c2UgaHJlZj0iI3N0YXIiIHg9IjY1MSIgeT0iNDAiLz48dXNlIGhyZWY9IiNzdGFyIiB4PSI0NzEiIHk9IjI5Ii8+CiAgPHVzZSBocmVmPSIjc3RhciIgeD0iMzgwIiB5PSI4OSIvPjxjaXJjbGUgY3g9IjQwMCIgY3k9IjU1IiByPSIxLjUiLz48Y2lyY2xlIGN4PSI1NzQiIGN5PSIzMiIgcj0iMSIvPgogIDxjaXJjbGUgY3g9IjMzNCIgY3k9IjI5IiByPSIxIi8+PGNpcmNsZSBjeD0iNDg5IiBjeT0iNTYiIHI9IjEuMSIvPjxjaXJjbGUgY3g9IjQxNyIgY3k9IjIxIiByPSIxLjEiLz4KICA8Y2lyY2xlIGN4PSI1OTciIGN5PSI2NiIgcj0iMSIvPjxjaXJjbGUgY3g9IjY2NyIgY3k9IjczIiByPSIxIi8+PGNpcmNsZSBjeD0iMjYyIiBjeT0iOTQiIHI9IjEuMiIvPgo8L2c+CjxnIGZpbGw9IiMxMjNiNGIiPjx1c2UgaHJlZj0iI2d1bGwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUxMCA4OCkgcm90YXRlKDkpIHNjYWxlKDEuMSkiLz48dXNlIGhyZWY9IiNndWxsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MzYgMTA2KSByb3RhdGUoLTEyKSBzY2FsZSguODUpIi8+PHVzZSBocmVmPSIjZ3VsbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTY3IDg3KSBzY2FsZSguNikiLz48L2c+CjxwYXRoIGZpbGw9IiM2NTdiNzciIGQ9Ik0wIDEyOWwyNiAxMiA0NyAzIDc1IDEwIDQ1IDcgNzItOCA0MyA4IDM0IDEwIDM1IDEgNDkgMTMgMjgtNyAyOCA4IDU3LTE3IDE5IDEgMjItOSAzMi02IDQxIDIgMjUtMTAgMjYgNSAxNi01djg2SDB6Ii8+CjxwYXRoIGZpbGw9IiMzODYwNmEiIGQ9Ik0wIDE2MGw0NS02IDQ3IDE1IDY4IDIgNDYgMTMgMzItMTIgMzcgMTcgMjctNiAyMyA3IDI3LTIgMjYgMiA0MSAxMSA5OS01IDI1LTE1IDE4LTIgMjctMTAgMjAgMyAzMy0xMiAzNy0yIDIyLTEzdjEwMEgweiIvPgo8IS0tIERpc3RhbnQgY3JhbmVzIGFuZCB3YXJlaG91c2VzIC0tPgo8cGF0aCBkPSJNMjkwIDIxM3YtMjRoMjF2LThoMTN2MjdoMTh2LTE0aDEydi02aDR2LTZoOHYxMmgyN3YxNGg3MHYtN2gxMDB2LTE0aDI3djhoMjN2LTEwaDEwdjEyaDI3djQ0SDI5MHoiIGZpbGw9IiMxYjQ1NTIiLz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjM0YjU0IiBzdHJva2Utd2lkdGg9IjIiPgogIDxwYXRoIGQ9Ik0zMzQgMjAxdi00M2gzOWwtMjYtMTQtMjcgMTRoMTRsMTMtMTR2NDltLTEzLTMxIDEzIDI5bS0xMiAwIDEyLTI4bTE4LTR2MTUiLz4KICA8cGF0aCBkPSJNNjU0IDE5M1YxMjVoLTUxbDU3LTIxIDI3IDIxaC00Mm0tMTcgMHYyM20yNS0yMiAxNSAxMnY1Nm0tMTUtNDAgMTUgMjdtLTE1IDAgMTUtMjdtLTktNTB2MjEiLz4KPC9nPgo8cGF0aCBmaWxsPSJ1cmwoI2xpZ2h0cykiIG9wYWNpdHk9Ii42NSIgZD0iTTI5NyAxOThoMTl2NWgtMTl6bTUyLTJoMjJ2NWgtMjJ6bTIxMS01aDE2djVoLTE2em00NCAxMWg2MHYxMWgtNjB6Ii8+CjxwYXRoIGZpbGw9IiNmZmVhYTMiIG9wYWNpdHk9Ii40OCIgZD0iTTU5NCAxMjZMMzQ4IDE2MWw0OS0xOXoiLz4KPCEtLSBCZWFjb24gLS0+CjxwYXRoIGQ9Ik01NjUgMjE4bDI0LTMwIDUtMiAxOCAzIDIwIDIwIDE3IDl6IiBmaWxsPSIjMTAyZjQwIi8+CjxwYXRoIGZpbGw9IiNmZmVhZDIiIGQ9Ik01OTMgMTM1aDExbDcgNTdoLTI2eiIvPjxwYXRoIGZpbGw9IiNlYzY1NDYiIGQ9Ik01OTEgMTUwaDE1bDIgMTFoLTE5em0tNCAyN2gyMmwyIDEzaC0yNnoiLz4KPHBhdGggZD0iTTU5MiAxMjJoMTN2MTJoLTEzeiIgZmlsbD0iI2ZmZjNiZSIgc3Ryb2tlPSIjMTAzNjQ2IiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTU4NyAxMjJsMTEtOSAxMiA5em0wIDEwaDIzdjVoLTIzek01OTcgMTEydi04aDJ2OHoiIGZpbGw9IiMwZTM0NDciLz4KPHBhdGggZD0iTTU5OSAxMzhsNCA1MGg4bC03LTUweiIgZmlsbD0iIzI5NGI1NCIgb3BhY2l0eT0iLjM1Ii8+CjxwYXRoIGQ9Ik0wIDIxM2g3MDB2MTE5SDB6IiBmaWxsPSJ1cmwoI3NlYSkiLz4KPHBhdGggZmlsbD0iI2Y1YTE1ZSIgZD0iTTM5MiAyMTVoMjM4bC01NSAzaC00OWw4MCA0LTExNSA2aDg2bC01NyA0aC01NWwtMTYtMSA3NC02LTUzLTIgMTMtNHoiLz4KPHBhdGggZD0iTTAgMjE1aDcwME0zNDUgMjI4bDk5IDRtMTM5IDNoMzhtLTIyMCAyMmgyMDRtLTE1NiA1N2g2NG02MC0xOGg3N20tNDQ4LTIzaDYwbTQxIDM0aDU2bTI4IDZoMjdtLTQzLTI2aDY5bS0xNy05aDQ3bTE0MS0xM2gyOW0tMzIxLTloMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzcwYTNhMiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxnIGZpbGw9IiNmYWFhNjciIG9wYWNpdHk9Ii43OCI+CjxwYXRoIGQ9Ik00NjIgMjQ3aDEwMWwtMzggNyA3NS0xLTEzIDQtMTM0IDQgODMtOXpNNTQxIDI4MmwtODUgNSA0MiAzIDIyIDItMTYgNGgtNDlsLTM1LTQgNDAtNXpNNDgyIDMwNGw1OCAxLTQyIDNoLTY4ek01NTcgMzIwbC01NyAxLTIzLTQtOSAxIDE2IDZ6Ii8+CjwvZz4KPCEtLSBGZXJyeSAtLT4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAyKSI+CiAgPHBhdGggZD0iTTQzMCAyMDFsMTAtNDJoMjZsLTQgNDN6IiBmaWxsPSIjZjI2NDNmIi8+CiAgPHBhdGggZD0iTTQzOCAxNjdsMi04aDI2bC0xIDh6IiBmaWxsPSIjMTQyZTNiIi8+CiAgPHBhdGggZD0iTTQ3OCAyMDBsNy0zNmgyMmwtMyAzNnoiIGZpbGw9IiNlOTU5MzgiLz4KICA8cGF0aCBkPSJNNDg0IDE3MGwxLTZoMjJsLS41IDZ6IiBmaWxsPSIjMTUyZTNjIi8+CiAgPHBhdGggZD0iTTM5MiAxOTJsMi01NiAzIDU3bS0xNi0zOGgyOG0tMjQtOWgxNiIgc3Ryb2tlPSIjMTEyZjQwIiBzdHJva2Utd2lkdGg9IjIuNiIvPgogIDxwYXRoIGQ9Ik0zOTUgMTM2bDIzIDQtMjMgNXoiIGZpbGw9IiNmZjczNGYiLz4KICA8cGF0aCBkPSJNMzU2IDIxMGw0LTM1IDU1LTIgMTggMzF6IiBmaWxsPSIjZmZmM2NlIi8+CiAgPHBhdGggZD0iTTM0OSAxNzVsNjgtMyA2IDYtNjggMnoiIGZpbGw9IiMxMTJmNDAiLz4KICA8cGF0aCBkPSJNMzYxIDE4Mmw5LTEgMSAxMGgtMTF6bTE0LTFoMTF2MTBoLTExem0xNSAwaDExbDIgOWgtMTN6bTE1IDBoOWw3IDloLTEyeiIgZmlsbD0iIzMwNTc2NSIvPgogIDxwYXRoIGQ9Ik0zMzkgMjM2bDMtMzYgNjEtOCAxMjUgNCAyNCAxMSA1IDMzeiIgZmlsbD0iI2ZmZWZjOSIvPgogIDxwYXRoIGQ9Ik0zMzkgMjA1bDc4LTUgMTIyIDMgMyAxMC0yMDMgM3oiIGZpbGw9IiMxNzM2NDAiLz4KICA8cGF0aCBkPSJNMzM0IDE5N2w3OC03IDEyMSA0IDcgNS0xMjYtNS04MCA4eiIgZmlsbD0iIzE1MzY0MyIvPgogIDxwYXRoIGQ9Ik0zNzQgMjA1aDE1OHY4SDM3NHoiIGZpbGw9InVybCgjd2luZG93cykiLz4KICA8cGF0aCBkPSJNMzU5IDIyMmgxNzN2MTBIMzU5eiIgZmlsbD0idXJsKCN3aW5kb3dzKSIvPgogIDxwYXRoIGQ9Ik0zNTYgMjA1aDh2MTBoLTh6bS0xNSAyaDl2OWgtOXptLTIgMTZoMTJ2N2gtMTJ6IiBmaWxsPSIjZWE2ZTQ3Ii8+CiAgPHBhdGggZD0iTTMyNSAyMzNsMS0xNiAyMiA2djEybTE4NS01di0xM2wyOSA0djE2bS0xNy0xOHYxNG05LTEzdjEybS0yMTYtMTJ2MTEiIHN0cm9rZT0iIzBlMzU0NSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgPHBhdGggZD0iTTMwMSAyMjZsNjggOCAyMDYtMi0xOSAyNS0yMTIgMy0yMC03eiIgZmlsbD0idXJsKCNodWxsKSIvPgogIDxwYXRoIGQ9Ik0zMTAgMjM3bDU0IDcgMjA1LTMtNCA2LTIwMiAzLTQ1LTZ6IiBmaWxsPSIjZWQ2MzM2Ii8+CiAgPHBhdGggZD0iTTMwMiAyMjZsNjUgNiAyMDktMi0xIDQtMjA5IDMtNjEtN3oiIGZpbGw9IiNmOWQ5YTAiLz4KICA8cGF0aCBkPSJNMzM3IDIzNGwzOCA0LTEyIDIxaC0xOGwtMjItN3oiIGZpbGw9IiMxMDJhMzYiIG9wYWNpdHk9Ii4yNSIvPgogIDxjaXJjbGUgY3g9IjMyNiIgY3k9IjIzNiIgcj0iMiIgZmlsbD0iI2ZjZWJiNyIvPgogIDxwYXRoIGQ9Ik0yOTUgMjUzbDM2IDIgNi0zIDMxIDcgMTE2LTEgMzMgMyA0MS04IDQ2IDMgNDctNy0yNCA5LTY2IDMtMTAgNEgzNzdsLTMyLTRoLTM2bDIzLTN6IiBmaWxsPSIjOTJjNGJkIi8+CiAgPHBhdGggZD0iTTM0OSAyNjdsOTQtMi0xNyA1LTQyLTEtMTggNC01NS01em0xMzQgNGg4MGwtNTEgNGgtMzR6IiBmaWxsPSIjMTgzODQ2Ii8+CjwvZz4KPHBhdGggZmlsbD0idXJsKCNzaGFkZSkiIGQ9Ik0wIDBoNzAwdjMzMkgweiIvPgo8ZyBmaWxsPSIjMGEyNjM0Ij4KICA8cGF0aCBkPSJNMCAzMDFoMTkwbDE0IDh2N0gwek0wIDI4MmgyM3Y1MEgwem0xMzUgNWgyMXY0NWgtMjF6TTIwMyAzMzJoLTI4di0yNmgxNnoiLz4KICA8cGF0aCBkPSJNMTAgMjg0cTcyIDM3IDEzNiA0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwYTI2MzQiIHN0cm9rZS13aWR0aD0iNCIvPgogIDxwYXRoIGQ9Ik0wIDMxMmwyNzAgMjBIMHpNNzAwIDIwN2wtMjkgMTItMTAgMTMgMTIgOC0xOCA4IDE5IDUgMjYtMXptMCA2MS0zNyAyMS02NSAxMS0xOCAzMmgxMjB6Ii8+CjwvZz4KPHBhdGggZmlsdGVyPSJ1cmwoI2dyYWluKSIgb3BhY2l0eT0iLjA3NSIgZD0iTTAgMGg3MDB2MzMySDB6Ii8+Cjwvc3ZnPgo=") center / 100% 100% no-repeat;position:relative;color:#fff9eb;padding:clamp(24px,2.7vw,40px);isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.scenery:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#103044b3,transparent 63%);z-index:-1}
+.overline{letter-spacing:2px;font-size:11px;color:#ffd5a5;font-weight:660;gap:10px}
+.overline span{width:20px;height:2px;background:#ff8655}
+h1{font:normal clamp(40px,4vw,58px)/1.07 Georgia,serif;letter-spacing:-2.3px;margin:18px 0 1px}
+.sailing{font-size:clamp(38px,3.8vw,53px);font-weight:600;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.sailing span{font-weight:530;font-size:.52em;letter-spacing:-.5px}
+.cutoff{gap:7px;font-size:14px;font-weight:500;margin-top:21px;color:#f8f9f2}
+.cutoff svg{color:#ffad74}
+.timetable{padding:23px 26px 20px}
+.section-head,footer,#label-row{justify-content:space-between}
+h2{font-size:21px;letter-spacing:-.65px;font-weight:650}
+.tabs{padding:4px;background:#edf1ef;border-radius:11px;gap:2px}
+.tabs button{font-size:13px;color:#56686f;font-weight:560;border-radius:8px;height:30px;padding:0 15px}
+.tabs [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #1939451c}
+.table-head,.time{display:grid;grid-template-columns:1.12fr 1fr .8fr .82fr 1.3fr;align-items:center;gap:6px;padding-inline:13px}
+.table-head{font-size:12px;color:var(--faint);font-weight:550;margin:22px 0 9px}
+.table-head>:last-child,.time>:last-child{justify-self:end}
+.time{position:relative;min-height:52px;border-top:1px solid #e6ebe8;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.time span{display:flex;align-items:center;gap:5px}
+.time .extra{color:#577079;font-size:13px}
+.time .extra svg{width:16px;height:16px}
+.time .depart{font-weight:620;font-size:17px}
+.time .margin{border-radius:6px;background:#ecf5f0;color:#176751;font-weight:580;font-size:12.5px;line-height:1.3;padding:5px 8px;letter-spacing:0}
+.time .margin.no{color:#a3482f;background:#fceee7}
+.time.selected{background:#e3f4ec;box-shadow:inset 0 0 0 1px #8acdb5;border-color:transparent;border-radius:10px}
+.time.selected .margin{background:#146a58;color:white}
+.time.selected+.time{border-color:transparent}
+.time svg.arrow{width:16px;color:#94a4a7;margin:auto}
+#schedule-note{font-size:13px;line-height:1.45;margin:10px 0 0;color:#596f76}
+#desk{display:flex;flex-direction:column;min-width:0;height:clamp(630px,calc(100svh - 190px),726px)}
+.desk-head{padding:22px 25px;gap:14px;border-bottom:1px solid var(--line)}
+.phone{background:var(--mint);color:var(--teal);border-radius:50%;display:grid;place-items:center;width:45px;height:45px}
+.phone svg{width:21px;height:21px}
+#status{font-size:13px;color:#60737b;margin-top:4px}
+.bars{display:flex;align-items:center;gap:3px;margin-left:auto;height:37px}
+.bars i{border-radius:5px;background:#299781;width:3px;height:10px}
+.bars i:nth-child(2n){height:16px}.bars i:nth-child(3n){height:23px}.bars i:nth-child(5n){height:30px}
+.bars.speaking i{animation:pulse .55s ease-in-out infinite alternate}
+.bars.speaking i:nth-child(2n){animation-delay:-.2s}.bars.speaking i:nth-child(3n){animation-delay:-.4s}
+@keyframes pulse{from{transform:scaleY(.24)}to{transform:scaleY(1.24)}}
+.history{flex:1;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain;display:flex;flex-direction:column;padding:22px 25px 10px;gap:16px}
+.msg{max-width:90%;flex:none}
+.msg.you{align-self:flex-end}
+.bubble-label{gap:7px;font-weight:600;font-size:12px;color:#62737a;margin-bottom:7px}
+.you .bubble-label{justify-content:flex-end}
+.bubble-label b{color:#487c70;letter-spacing:1px;text-transform:uppercase;font-size:10px}
+.bubble{background:#eff3f2;border-radius:4px 16px 16px 16px;font-size:16px;line-height:1.5;padding:13px 16px;overflow-wrap:anywhere;letter-spacing:-.1px}
+.you .bubble{background:var(--ink);color:white;border-radius:16px 4px 16px 16px}
+.event{text-align:center;display:flex;align-items:center;gap:11px;font-size:12px;color:#ae4a2b;font-weight:600;line-height:1.4}
+.event:before,.event:after{content:'';height:1px;background:#efdad0;flex:1}
+#controls{padding:11px 24px 23px}
+#label-row{min-height:31px;margin-bottom:7px}
+#label-row strong{font-size:13px;color:#61757b;font-weight:560}
+#interrupt{border-radius:8px;padding:7px 10px;color:#a6401e;background:#fff0e8;font-size:13px;font-weight:590}
+#interrupt:hover{background:#ffdfcf}
+#interrupt svg{width:16px;height:16px}
+#suggestions{display:flex;flex-wrap:wrap;gap:7px}
+.choice{padding:9px 13px;font-size:13px;border:1px solid #d1dddb;font-weight:520}
+.choice.primary{background:var(--teal);color:white;border-color:var(--teal)}
+.choice.primary:hover{background:#0e584c}
+.choice.quick{width:100%;justify-content:flex-start;height:49px;text-align:left;gap:12px;padding:0 15px;border-radius:11px;font-size:14px}
+.quick svg:first-child{color:var(--teal)}
+.quick svg:last-child{margin-left:auto;color:#75898e}
+#send{display:flex;align-items:center;gap:5px;margin-top:16px;padding:7px 8px 7px 15px;border-radius:14px;background:#fbfcfa;box-shadow:inset 0 0 0 1px #cfdad7}
+#send:focus-within{box-shadow:inset 0 0 0 1.5px #398776}
+#phrase{flex:1;min-width:0;font-size:16px;background:transparent;border:0;outline:0}
+#phrase::placeholder{color:#77888d}
+#send button{color:white;background:var(--ink);width:38px;height:38px;border-radius:10px}
+#send button svg{width:21px;height:21px}
+#ticket{margin:4px 24px 0;padding:13px 15px;background:#e9f5ee;border:1px solid #bcdfd3;border-radius:12px;color:#11604d;font-size:14px;line-height:1.5}
+.meta{gap:8px;font-weight:650;font-size:16px;letter-spacing:-.35px}
+.meta small{margin-left:auto;font-size:12px;letter-spacing:1px}
+#ticket p{font-size:13px;margin-top:4px}
+#closed{padding:15px 24px 23px}
+#again{background:var(--ink);color:white;width:100%;height:45px;font-weight:560}
+footer{color:#65787c;font-size:12.5px;padding:16px 2px 20px}
+footer button{font-weight:570;padding:7px;color:#3f6167}footer svg{width:15px}
+dialog{border:0;border-radius:18px;padding:25px;width:min(92%,530px);max-height:78vh;color:var(--ink)}
+dialog::backdrop{background:#0a243966}
+dialog p{margin:16px 0;font-size:14px;line-height:1.5;color:var(--faint)}
+#log>div{border-top:1px solid var(--line);font-size:13px;padding:12px 0;line-height:1.6}
+#log small{color:var(--faint);font-size:12px;display:block}
+#notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:min(94%,430px);padding:14px 18px;background:var(--ink);color:white;border-radius:12px;font-size:14px;line-height:1.5;box-shadow:0 6px 28px #122a3633}
+@media(min-width:901px) and (max-height:830px){
+ nav{height:70px} main{margin-top:20px} #desk{height:620px}.scenery{min-height:240px}.operations{gap:16px}.timetable{padding:19px 21px 16px}
+ .time{min-height:49px}.table-head{margin:17px 0 8px}.desk-head{padding:18px 22px}.history{padding:17px 22px 9px;gap:12px}
+ footer{padding:8px 2px}
+}
+@media(max-width:1100px){
+ main{gap:16px;grid-template-columns:1.06fr 1fr}.tagline{display:none}.scenery{background-size:cover;background-position:center}
+ .scenery:before{background:linear-gradient(90deg,#103044ee,transparent 76%)}.timetable{padding-inline:16px}
+ .time,.table-head{padding-inline:8px;gap:4px}.time .margin{font-size:12px}.time .extra{gap:2px}.cutoff{font-size:13px}
+ .desk-head{padding:17px 19px}.history{padding-inline:19px}#controls{padding-inline:18px}.msg{max-width:96%}.quick{gap:8px}
+}
+@media(max-width:900px){
+ nav,main,footer{width:min(94%,660px)}nav{height:68px;gap:8px}.local{font-size:12px}.brand{font-size:23px}.brand img{width:34px;height:34px}
+ main{display:flex;flex-direction:column;margin-top:16px}.operations{display:contents}.timetable{order:3;padding:18px}
+ .scenery{min-height:220px;height:auto;background-size:cover;padding:26px}
+ h1{margin-top:12px}.cutoff{margin-top:15px}#desk{height:570px}.history{gap:12px}.bubble{font-size:15px}.time svg.arrow{margin:0 0 0 10px}
+}
+@media(max-width:600px){
+ nav,main,footer{width:calc(100% - 24px)}nav{gap:6px;height:62px}.brand{margin-right:auto;gap:7px;font-size:22px}.local{display:none}
+ nav button{padding:0 11px;font-size:12px;height:35px}#sound span{display:none}.scenery{min-height:167px;padding:18px;background-size:100% 100%}
+ .scenery:before{background:linear-gradient(90deg,#103044ef,transparent 75%)}
+ h1{font-size:33px;letter-spacing:-1.3px;margin:9px 0 0}.sailing{font-size:30px;letter-spacing:-1px}.cutoff{font-size:11px;gap:4px;margin-top:14px}.cutoff svg{width:14px;height:14px}
+ .overline{font-size:9px;letter-spacing:1.4px}.overline span{width:15px}
+ main{gap:12px;margin-top:12px}.panel,.scenery{border-radius:16px}.desk-head{padding:14px}.phone{width:38px;height:38px}
+ h2{font-size:18px}#status{font-size:12px}#desk{height:clamp(505px,65svh,590px)}
+ .history{padding:14px 13px 8px;gap:11px}.bubble{font-size:14px;padding:10px 13px}.bubble-label{font-size:11px;margin-bottom:5px}
+ #controls{padding:6px 13px 14px}#send{margin-top:12px;padding:6px 7px 6px 11px}#send button{width:34px;height:34px}
+ .choice{font-size:12px;padding:8px 10px}.choice.quick{height:41px;font-size:13px;padding:0 10px;gap:7px;white-space:normal}
+ .time svg.arrow{display:none}.time .extra svg{display:none}.time .margin{font-size:11px;padding:5px}.time,.table-head{padding-inline:6px;grid-template-columns:1fr 1fr .8fr .7fr 1.55fr}
+ .table-head{font-size:11px}.time{font-size:14px}.time .depart{font-size:15px}
+ .tabs button{font-size:12px;padding:0 9px;height:28px}.timetable{padding:13px}.time{min-height:45px}
+ #ticket,#closed{margin-inline:13px}#closed{padding:12px 0}
+ footer{gap:4px;flex-direction:column;text-align:center;line-height:1.5;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.turn-buttons{display:flex;align-items:center;gap:6px}
+#keys-open{font-size:13px;color:var(--teal);background:var(--mint);padding:7px 10px;font-weight:590}
+#keys{width:min(360px,94%)}
+#digits{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+#digits button{font-size:21px;font-weight:600;background:var(--mint);height:46px}
+#digits button:last-child{grid-column:2}
+#digits button:hover{background:var(--teal);color:white}
+footer label{display:flex;gap:8px;align-items:center}
+#mode{color:var(--ink);border:1px solid #c7d7cf;border-radius:7px;background:white;font:inherit;padding:6px}
+footer,#schedule-note,.bubble-label,#label-row strong,#status{color:#50656c}
+#phrase::placeholder{color:#64787b}
+.history:focus-visible{outline:2px solid var(--teal);outline-offset:-3px}
+@media(max-width:780px){footer{flex-wrap:wrap;justify-content:center;gap:8px}}
+@media(max-width:600px){#label-row{gap:5px}#suggest-label{font-size:12px!important}.bars{display:none}.phone{flex-shrink:0}.turn-buttons{gap:4px}#interrupt,#keys-open{padding:7px;font-size:12px}.choice.primary{font-size:13px}}
+
+.tools{display:flex;gap:8px;align-items:center}
+#check-open{background:var(--mint);color:#11604d;padding:9px 12px}
+#check-open:hover{background:#d3e9df}
+#check{width:min(94%,560px);max-height:90svh;overscroll-behavior:contain}
+#check .scope,#check-note{font-size:13px;color:#435d66;margin:12px 0}
+#check .tabs{width:max-content;max-width:100%}
+#check .balance{border-radius:13px;background:var(--ink);color:var(--white);padding:16px 18px;margin-top:14px}
+#check .balance[data-state=warning]{background:#823f29}
+#check-source{display:block;color:#b9efda;font-weight:550;font-size:12px;letter-spacing:.3px;font-variant-numeric:tabular-nums}
+#check-summary{display:block;margin-top:5px;font-size:20px;font-weight:600;letter-spacing:-.45px}
+#check-steps{list-style:none;margin:7px 0 0;padding:0}
+#check-steps li{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:12px;border-bottom:1px solid var(--line);padding:11px 0;font-size:14px;line-height:1.4}
+#check-steps strong{font-weight:610}
+#check-steps small{display:block;font-size:13px;color:#49616b}
+#check-steps .mark{width:25px;height:25px;background:var(--mint);border-radius:50%;display:grid;place-items:center;color:#146752}
+#check-steps .mark svg{width:16px;stroke-width:2.6}
+#check-steps .off .mark{color:#883717;background:#ffe8d7}
+#check-steps .metric{color:#34615e;font-size:12px;font-variant-numeric:tabular-nums;text-align:right}
+#check-run{background:var(--teal);color:white;padding:12px 17px;font-size:14px;font-weight:600;width:100%}
+#check-run:hover{background:#105c50}
+#check button:disabled{opacity:.55;cursor:wait}
+@media(max-width:960px){footer{flex-wrap:wrap;justify-content:center;gap:8px 20px}}
+@media(max-width:600px){
+ #check{padding:16px}#check-summary{font-size:17px}
+ #check-steps li{gap:7px;font-size:13px}
+ #check-steps .metric,#check-source{font-size:11px}
+ #check-steps small,#check .scope,#check-note{font-size:12px}
+ #check .tabs button{font-size:11px;padding:0 8px}
+ #check .balance{padding:13px}
+ .tools{font-size:12px;gap:5px}
+}
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></symbol>
+  <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 1 5 5m0-5-5 5"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 5M4 5v6h6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3H4Q2 3 3 8Q5 18 16 21Q21 22 21 20V16L16 14L14 16Q9 14 8 10L10 8Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 24 24"><path d="M4 10v4m4-8v12m4-15v18m4-13v8m4-6v4M3 21 21 3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z" fill="currentColor"/></symbol>
+  <symbol id="i-seat" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20v-1a7 5 0 0 1 14 0v1"/></symbol>
+  <symbol id="i-lift" viewBox="0 0 24 24"><circle cx="10" cy="4" r="1.8"/><path d="m10 7 1 6h6l3 6 2-1M11 10h5M7 11a5 5 0 1 0 7 5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+</svg>
+<header><nav>
+  <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjEzIiBmaWxsPSIjZjc2NjM3Ii8+CjxnIGZpbGw9IiNmZmY5ZWMiPjxwYXRoIGQ9Ik0xMiAyMFYxMkgxOVY4SDI1VjEySDMyVjIwTDIyIDE2Wk0xNSAxNHYzaDN2LTN6bTExIDB2M2gzdi0zeiIgZmlsbC1ydWxlPSJldmVub2RkIi8+CjxwYXRoIGQ9Ik03IDI0TDIyIDE5TDM3IDI0TDMyIDMxUTI4IDMwIDI3IDI4UTIyIDMyIDE3IDI4UTE1IDMxIDEyIDMxWiIvPgo8cGF0aCBkPSJNOSAzNFExMyAzNiAxNyAzMlEyMiAzNiAyNyAzMlEzMSAzNiAzNSAzNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmOWVjIiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjwvc3ZnPgo=" alt="" width="40" height="40">Pierline</div>
+  <div class="tagline">Shuttle dispatch</div>
+  <span class="local"><i></i>Local simulation</span>
+  <button id="sound" aria-label="Voice off" title="Use only a voice installed on this device" aria-pressed="false"><svg><use href="#i-muted"/></svg><span>Voice off</span></button>
+  <button id="new"><svg><use href="#i-reset"/></svg>New call</button>
+</nav></header>
+<main>
+ <section class="operations" aria-label="Ferry and shuttle schedule">
+  <div class="scenery">
+   <div class="overline"><span></span> PIER 7 &nbsp; / &nbsp; TONIGHT</div>
+   <h1>Last ferry</h1>
+   <div class="sailing">9:00 <span>PM</span></div>
+   <div class="cutoff"><svg><use href="#i-clock"/></svg>Boarding closes at 8:50 PM</div>
+  </div>
+  <div class="timetable panel">
+   <div class="section-head"><h2>Shuttle times</h2>
+    <div class="tabs" role="group" aria-label="View schedule by stop">
+      <button id="market" aria-pressed="true">Market</button><button id="foundry" aria-pressed="false">Foundry</button>
+    </div>
+   </div>
+   <div role="table" aria-label="Fictional departures, all times PM">
+    <div class="table-head" role="row"><span role="columnheader">Pickup</span><span role="columnheader">At pier</span><span role="columnheader">Seats</span><span role="columnheader">Lift</span><span role="columnheader">Boarding</span></div>
+    <div id="times" role="rowgroup"></div>
+   </div>
+   <p id="schedule-note"></p>
+  </div>
+ </section>
+ <section id="desk" class="panel" aria-label="Dispatch line">
+  <div class="desk-head">
+    <div class="phone"><svg><use href="#i-phone"/></svg></div>
+    <div><h2>Dispatch line</h2><div id="status" role="status">Waiting for caller</div></div>
+    <div class="bars" id="bars" aria-hidden="true"></div>
+  </div>
+  <div class="history" id="history" role="log" tabindex="0" aria-live="polite" aria-label="Call transcript"></div>
+  <div id="ticket" role="status" hidden></div>
+  <div id="controls">
+   <div id="label-row"><strong id="suggest-label">Try a request</strong>
+    <div class="turn-buttons"><button id="keys-open" hidden>Keypad</button><button id="interrupt" hidden><svg><use href="#i-cut"/></svg>Interrupt</button></div>
+   </div>
+   <div id="suggestions"></div>
+   <form id="send">
+    <input id="phrase" autocomplete="off" maxlength="400" aria-label="Caller transcript" placeholder="Type what you’d say…" required>
+    <button aria-label="Send caller transcript" type="submit"><svg><use href="#i-up"/></svg></button>
+   </form>
+  </div>
+  <div id="closed" hidden><button id="again">Start another call <svg><use href="#i-arrow"/></svg></button></div>
+ </section>
+</main>
+<footer>
+ <span>Fictional schedule &nbsp;·&nbsp; No phone connection</span>
+ <label>New call mode <select id="mode" aria-label="Start a new call in this mode"><option value="relay">Phone simulation</option><option value="display">Text simulation</option></select></label>
+ <div class="tools">
+ <button id="check-open"><svg aria-hidden="true"><use href="#i-cut"/></svg>Adapter check</button>
+ <button id="trace-open">Turn details <svg><use href="#i-arrow"/></svg></button>
+ </div>
+</footer>
+<dialog id="keys" aria-labelledby="key-title">
+ <div class="section-head"><h2 id="key-title">Phone keypad</h2><button id="keys-close">Close</button></div>
+ <p>Use the number in the latest readback to confirm. Key 2 repeats. Key 0 cancels.</p>
+ <div id="digits"></div>
+</dialog>
+<dialog id="trace" aria-label="Turn details">
+ <div class="section-head"><h2>Turn details</h2><button id="trace-close">Close</button></div>
+ <p>Local processing only. Times exclude speech, playback and network. Similarity measures the closest phrase in the intent model.</p>
+ <div id="log"></div>
+</dialog>
+<dialog id="check" aria-labelledby="check-title">
+ <div class="section-head"><h2 id="check-title">Adapter check</h2><button id="check-close">Close</button></div>
+ <p class="scope">Synthetic caller · Signed local HTTP and WebSockets · No Twilio service</p>
+ <div class="tabs" id="check-options" role="group" aria-label="Choose a check" hidden>
+  <button id="check-recover" aria-pressed="true">Dropped call</button>
+  <button id="check-mine" aria-pressed="false">My conversation</button>
+ </div>
+ <div class="balance" role="status" aria-live="polite">
+  <span id="check-source"></span>
+  <strong id="check-summary"></strong>
+ </div>
+ <ol id="check-steps"></ol>
+ <p id="check-note"></p>
+ <button id="check-run" hidden></button>
+</dialog>
+<script type="application/json" id="recorded">{"mode":"recovery","utc":"2026-12-29T03:23:33.091Z","scope":"Synthetic inputs on signed localhost HTTP and WebSockets. No Twilio service or telephone.","keys":["3","7","4","8"],"receipt":"M2-001","us":{"webhook":12176,"setup":5045,"request":19947,"correction":6433,"recovery":4124,"restatement":1335,"stale":506,"confirmation":529,"duplicate":306,"fallback":1790}}</script>
+<div id="notice" role="status" hidden></div>
+<script type="module">
+// One invented evening. Times are minutes from 8 PM at the harbor.
+const cutoff = 50;
+const runs = Object.freeze([
+  ['M1', 'Market', 5, 30, 4, true],
+  ['M2', 'Market', 20, 45, 2, false],
+  ['M3', 'Market', 30, 55, 4, true],
+  ['F1', 'Foundry', 0, 35, 3, false],
+  ['F2', 'Foundry', 15, 48, 1, true],
+  ['F3', 'Foundry', 25, 58, 4, true],
+].map(([id,pickup,depart,arrive,seats,lift]) => Object.freeze({id,pickup,depart,arrive,seats,lift})));
+const time = m => '8:' + String(m).padStart(2,'0');
+function conflicts(r, prefs, left=r.seats) {
+  const out = [];
+  if (r.arrive > cutoff) out.push('Too late');
+  if (prefs.departure != null && r.depart!==prefs.departure) out.push('Other time');
+  if (prefs.ready != null && r.depart < prefs.ready) out.push('Before ready');
+  if (prefs.lift && !r.lift) out.push('No lift');
+  if (prefs.party && prefs.party > left) out.push(left ? 'Too few seats' : 'Full');
+  return out;
+}
+function chooseRide(prefs, available = r => r.seats) {
+  if (!prefs.pickup || !Number.isInteger(prefs.party) || prefs.party < 1 ||
+      (prefs.ready != null && (!Number.isInteger(prefs.ready) || prefs.ready < 0 || prefs.ready >= 60)) ||
+      (prefs.lift !== undefined && typeof prefs.lift !== 'boolean')) return null;
+  return runs.filter(r => r.pickup === prefs.pickup && !conflicts(r,prefs,available(r)).length)
+    .sort((a,b) => b.depart - a.depart)[0] ?? null;
+}
+
+// Atomic inside one Node process. No mutation between validation and commit can await I/O.
+function inventory() {
+  const receipts = new Map(), remaining = new Map(runs.map(r => [r.id,r.seats]));
+  const available = r => remaining.get(r.id);
+  // Session ownership is per call. Reopening a CallSid supersedes the previous
+  // connection and consumes a new revision. Only completed receipts survive.
+  const calls = new Map();
+  return {
+    begin(sid) {
+      if (typeof sid !== 'string' || !sid.trim()) throw new TypeError('Call identifier required');
+      const call = calls.get(sid) ?? {revision:0,closed:false,retired:new Set()};
+      calls.set(sid,call);
+      const owner = call.owner = Symbol();
+      return {
+        current:()=>call.owner===owner,
+        revision:()=>call.revision,
+        advance:()=>++call.revision,
+        // A rejected number must never become a valid command just because
+        // a retry caused a readback. This set survives replacement sockets.
+        retire(digit) {
+          if(call.owner===owner && /^[13-9]$/.test(digit)) call.retired.add(digit);
+        },
+        issue(digits) {
+          if(call.owner!==owner) return null;
+          const next=[...digits].find(d=>!call.retired.has(d));
+          if(!next) return null;
+          call.retired.add(next);
+          return next;
+        },
+        cancelled:()=>call.closed,
+        cancel:()=>{ if(call.owner===owner) call.closed=true; }
+      };
+    },
+    available, lookup: sid => receipts.get(sid),
+    reserve(sid, prefs, offered) {
+      if (receipts.has(sid)) return receipts.get(sid);
+      if (!sid || calls.get(sid)?.closed) return null;
+      const current = chooseRide(prefs,available);
+      if (!current || current.id !== offered) return null;
+      remaining.set(offered,available(current)-prefs.party);
+      const receipt = Object.freeze({...prefs,ride:offered,
+        code:offered + '-' + String(receipts.size + 1).padStart(3,'0')});
+      receipts.set(sid,receipt);
+      return receipt;
+    }
+  };
+}
+
+// Tiny in-domain nearest-neighbor classifier. All examples authored for this lab.
+// A class can select a clarification, never an inventory operation.
+const corpus = {
+  explain: [
+    'why that one', 'why this ride', 'how many minutes to spare', 'what time do i get to the pier', 'why did you choose that time', 'why so early', 'why not the later one',
+    'how much time do i have to change', 'how much slack', 'when does boarding close',
+    'will i make it', 'is there enough time', 'can i catch the ferry', 'how tight is the connection'
+  ],
+  repeat: [
+    'repeat', 'repeat the offer', 'read that back again', 'say that again', 'read it back', 'can you repeat that please',
+    'come again', 'i missed that', 'what did you say', 'speak slower', 'could you go over that again'
+  ],
+  schedule: [
+    'list the times', 'when can i leave', 'what times are available', 'what are my options',
+    'list departures', 'is there a later shuttle', 'how late can i go', 'anything later',
+    'which buses have lifts', 'what about the earlier departure', 'what else is running'
+  ],
+  help: [
+    'help', 'what do you need from me', 'how does it work', 'what stops do you serve',
+    'where can you pick me up', 'what should i say', 'what do i do', 'how do i book'
+  ],
+  hesitate: [
+    'i need to think', 'maybe', 'uh not sure', 'give me a moment', 'wait',
+    'hold on', 'let me think', 'one moment please', 'give me a minute', 'i do not know yet', 'let me check', 'i have to ask', 'i need a second'
+  ],
+  request: [
+    'one from market', 'there are two of us', 'a shuttle from the foundry', 'three passengers',
+    'we need a lift', 'i get out of work at eight', 'i want a ride', 'i need to change that',
+    'yes', 'no', 'cancel it', 'that sounds fine', 'can you get me to the ferry'
+  ]
+};
+function features(s) {
+  const words = s.split(' ');
+  const result = new Set(words.map(w=>'w:'+w));
+  for(let i=1;i<words.length;i++) result.add(words[i-1]+' '+words[i]);
+  for(const word of words) {
+    const w = '^'+word+'$';
+    for(let i=0;i+3<=w.length;i++) result.add('#'+w.slice(i,i+3));
+  }
+  return result;
+}
+const examples = Object.entries(corpus).flatMap(([label,lines]) => lines.map(line=>({label,terms:features(line)})));
+const df = new Map();
+for(const e of examples) for(const t of e.terms) df.set(t,(df.get(t)||0)+1);
+function vectorize(terms) {
+  const v = new Map();
+  let norm = 0;
+  for(const t of terms) {
+    const val = (t.startsWith('#') ? .52 : 1) * (1+Math.log((examples.length+1)/(1+(df.get(t)||0))));
+    v.set(t,val);
+    norm += val*val;
+  }
+  for (const [t,x] of v) v.set(t,x/Math.sqrt(norm));
+  return v;
+}
+for(const e of examples) e.v = vectorize(e.terms);
+function classify(phrase) {
+  const v = vectorize(features(phrase));
+  let best = 0, intent = 'unknown';
+  for(const e of examples) {
+    let dot = 0;
+    for(const [t,x] of v) dot += x*(e.v.get(t)||0);
+    if(dot > best) { best = dot; intent = e.label; }
+  }
+  return {intent:best < .38 ? 'unknown' : intent, similarity:Math.round(100*best)/100};
+}
+
+// Deliberately narrow harbor English. Unknown or contradictory values must be
+// resolved before confirmation. Never use a model score as a booking decision.
+const small = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+const numbers = new Map(small.map((w,i)=>[w,i]));
+for (const [i,w] of ['twenty','thirty','forty','fifty'].entries()) numbers.set(w,20+i*10);
+const quantity = '(?:[0-9]{1,3}|'+small.join('|')+'|twenty)';
+const number = w => numbers.get(w) ?? Number(w);
+const correction = /\b(?:no|actually|sorry|scratch that|rather|make (?:that|it)|i mean|instead|correction|change (?:that|it) to|switch to|should be|i meant|now|on second thought)\b/;
+const re = pattern => new RegExp(pattern,'g');
+
+function normalize(raw) {
+  return raw.normalize('NFKC').toLowerCase().replace(/[’']/g,'').replace(/\b(0?8|20)\.(\d{2})\b/g,'$1:$2')
+    .replace(/\b(eight|8)[,;]\s*(?=(?:one|two|three|four|\d+) (?:of us|people|riders?|seats?|passengers?|wheelchairs?|strollers?|bags?|adults?|children))/g,'$1 oclock ')
+    .replace(/^no[,;]\s+(?=(?:a |the )?(?:wheelchair )?lift (?:is )?(?:required|needed|necessary)\b)/,'actually ')
+    .replace(/\b(?:p\.\s*m\.?)/g,'pm').replace(/[^a-z0-9:]+/g,' ').trim();
+}
+function resolve(matches,s) {
+  if(!matches.length) return undefined;
+  const last=matches.at(-1);
+  const before=matches.slice(0,-1).findLast(x=>x.value!==last.value);
+  if(!before) return last.value;
+  if(/\b(?:or|either|maybe|possibly)\b/.test(s.slice(before.index,last.index))) return null;
+  if(correction.test(s.slice(before.index,last.index)) || /\b(?:instead|after all)\b/.test(s.slice(last.index))) return last.value;
+  return null;
+}
+function capture(s,pattern,value) {
+  const out=[];
+  for(const m of s.matchAll(pattern)){
+    if(/\b(?:not|instead of|rather than|except|dont want|cant get to|cannot get to|cant use|no longer at|anywhere but|away from) (?:at |the |from |for )*$/.test(s.slice(0,m.index))) continue;
+    out.push({index:m.index,value:value(m)});
+  }
+  return out;
+}
+
+function liftPreference(s) {
+  const words=s
+    .replace(/\b(?:wheel ?chair (?:raising )?platform|boarding platform|mobility ramp|step free(?: access)?|wheel chair(?: lift| access| accessible)?|wheelchair accessible|wheelchair access|power chair|wheelchair lift|accessible (?:shuttle|van|vehicle|ride|bus)|accessibility|chair lift|wheelchair ramp|lift access|accessible lift|lift for (?:a |my |the )?wheelchair)\b/g,'lift')
+    .replace(/\b(?:take|leave) (?:the |that )?lift off\b/g,'remove lift')
+    .replace(/\bno (?:lift|ramp|wheelchair) (?:or|and) (?:lift|ramp|wheelchair)\b/g,'no lift');
+  const mentions=[];
+  for(const m of words.matchAll(/\b(?:lift|wheelchair|ramp|accessible)\b/g)){
+    const pre=words.slice(0,m.index).split(/\b(?:actually|except|but|sorry|instead|correction|i mean|rather)\b/).at(-1).trim();
+    const post=words.slice(m.index+m[0].length).trim();
+    // Resolve the polarity of the requirement as a whole. A negated need in
+    // one subgroup does not tell us whether the rest of the party needs it.
+    const uncertain=/\b(?:not sure|unsure|might|maybe|may|possibly|probably|dont know|whether|can we (?:go|ride) without|can i (?:go|ride) without|do you have|is there|does \w+ have|will \w+ need|do (?:we|i) need)(?: \w+){0,7}$/.test(pre) ||
+      /^(?:or not|might|may|maybe|possibly|is uncertain|if needed|if possible)\b/.test(post);
+    const negative=/\b(?:no|without|skip|remove|drop|forget|cancel|lose|scratch|withdraw|no need for|never mind|forget about|take off|do without|regular instead of|dont need|do not need|wont need|will not need|doesnt need|does not need|not going to need|dont require|do not require|will not require|no longer (?:need|require|want)|dont want|do not want|not using|dont use|no longer using|not requiring|not|doesnt require|no need)(?: to use| a| an| the| my| our| that| any| this| wheelchair| special| extra| access to| accessible){0,3}$/.test(pre)
+      || /\b(?:neither|none|nobody|no one)(?: \w+){0,6} (?:needs?|uses?|requires?|wants?)(?: \w+){0,2}$/.test(pre)
+      || /^(?:(?:is |will be |would be )?(?:not (?:needed|required|necessary)|unnecessary|no longer (?:needed|required|necessary))|isnt (?:needed|required|necessary)|wont be needed|we dont need (?:it|one)|is out|is optional)\b/.test(post);
+    const keep=/\b(?:dont|do not|never) (?:remove|drop|skip|cancel|forget|forget about)(?: the| my| our| that| a)?$/.test(pre) ||
+      /\b(?:cant|cannot|can not) (?:do |travel |ride |go |board )?without(?: a| the)?$/.test(pre) ||
+      /^(?:is )?not optional\b/.test(post) ||
+      /\b(?:but|except|though|sorry|actually|however|yet|and) (?:my |our |the )?(?:one of us|one of them|someone|\w+)(?: still| definitely| actually| really)? (?:does|do|needs? (?:it|one)|requires? (?:it|one))\b/.test(post);
+    const subset=negative && !keep && /\b(?:one|some|one person) of (?:us|them) (?:doesnt|does not|dont|do not|no longer|can|will|won|has)\b/.test(pre) && !/\bno one\b/.test(pre);
+    // A second person's uncertain need is enough to keep the question open.
+    const otherUnclear=negative && /\b(?:but|except|though|sorry|actually|however|yet|and) (?:my |our |the )?(?:one of us|one of them|someone|\w+)(?: still)? (?:might|may|could|isnt sure|is unsure)\b/.test(post);
+    const ambiguous=/\b(?:not|dont|do not|cant|cannot) (?:want |need |go )?(?:a (?:bus|ride|shuttle) )?without(?: a| the)?$/.test(pre) && !keep;
+    mentions.push({index:m.index,value:uncertain || subset || ambiguous || otherUnclear ? null : keep || !negative});
+  }
+  if(mentions.some(x=>x.value===null)) return null;
+  return resolve(mentions,words);
+}
+
+function clockSlots(line) {
+  const values=[];
+  let invalid=false, rejected=false, exact=false;
+  const unit='(?:one|two|three|four|five|six|seven|eight|nine)';
+  const minute='(?:(?:oh |o |zero )?'+unit+'|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|(?:twenty|thirty|forty|fifty)(?: '+unit+')?|[0-5]?[0-9])';
+  const clock=re('\\b(0?8|eight|20)(?:(?::| +)('+minute+'))?(?: (?:o clock|oclock))?(?: *(?:p *m|a *m))?\\b');
+  // Ignore a superseded day only when the speaker explicitly switches
+  // back to tonight. A request for another day still needs clarification.
+  let s=line
+    .replace(/\b(?:(?:was|were) (?:thinking of|looking at|talking about|reading|using)|not) (?:yesterday|tomorrow)(?=(?: \w+){0,3} (?:today|tonight)\b)/g,' ')
+    .replace(/\b(?:a )?(quarter|half|five|ten|fifteen|twenty|twenty five|thirty|[0-5]?\d)(?: minutes?)? (?:after|past) (?:eight|8)\b/g,
+      (_,x)=>'8:'+String(({half:30,quarter:15,'twenty five':25})[x] ?? number(x)).padStart(2,'0'))
+    .replace(/\b(?:a )?(quarter|five|ten|twenty|twenty five) (?:to|till) (?:nine|9)\b/g,
+      (_,x)=>'8:'+String(60-(({quarter:15,'twenty five':25})[x] ?? number(x))))
+    .replace(/\b0?8\s*([0-5])\s*(\d)\b/g,'8:$1$2')
+    .replace(/\b(?:9|nine)(?::00| o clock| oclock)?(?:\s*p\s*m)? (?=(?:last )?(?:boat|ferry|sailing|crossing)\b)/g,' ')
+    .replace(/\b(?:ferry|boat|sailing|crossing) (?:leaves |departs |at |is )*(?:9|nine)(?::00| o clock)?(?:\s*p\s*m)?\b/g,' ');
+  if(/\b(?:tomorrow|yesterday|next week|morning|noon|midnight)\b|(?<!:)\b(?:9|nine|7|seven|[0-6]|1\d|2[1-4])(?::\d+| ?[ap]m)\b|\b(?:after|by|until|at|till|from) (?:nine|9|seven|7)\b/.test(s)) invalid=true;
+  if(/\b(?:arrive|at (?:the )?pier|drop me off|there no later) (?:no later than|by|before|at) (?:8|eight|20)/.test(s)) invalid=true;
+  const outside=re('\\b(?:after|by|until|at|till|from|ready|around|past) (?:seven|nine|ten|eleven|twelve|7|9|10|11|12)\\b(?:(?::| )'+minute+')?(?: [ap] *m)?');
+  s=s.replace(outside,()=>{invalid=true; return ' ';});
+  if(/\b(?:few|some|several|couple of) minutes? (?:after|before|past) (?:eight|8)\b|\b(?:too (?:early|late)|have until|got until)\b/.test(s) && /\b(?:eight|8|20)\b/.test(s)) invalid=true;
+  const original=s;
+  s=s.replace(clock,(all,h,m,index)=>{
+    const before=original.slice(0,index);
+    if (!m && !/\b(?:by|at|after|until|till|from|before|around|past|ready|earliest|starting|off|than|is|since) $/.test(before)
+        && !/(?:clock|p *m|a *m)$/.test(all)) return all;
+    if(/\b(?:leave by|depart by|pick (?:us|me) up by|no later than|maybe|possibly|perhaps|not sure (?:about )?|might be|might be ready at) $/.test(before)) invalid=true;
+    if(/a *m$/.test(all)||(/\b(?:before|earlier than|by about|no later than|around|about) $/.test(before) &&
+        !/\b(?:not|cant|cannot|no|wont|nothing)(?: \w+){0,4} (?:before|earlier than) $/.test(before))) invalid=true;
+    const n=m ? m.split(' ').reduce((a,x)=>a+(['oh','o'].includes(x)?0:number(x)),0) : 0;
+    if(n<0 || n>59 || !Number.isInteger(n)) invalid=true;
+    // This service optimizes for the latest feasible ride. Negative and
+    // exact-time instructions are not permission to book a different one.
+    const negative=/\b(?:not|instead of|rather than|(?:cant|cannot|can not|wont|will not|dont|do not|unable to) (?:make|take|use|catch|do|leave|depart|ride|manage|be ready|be there|go)(?: it| that| the shuttle)?)(?: at| for| on| by| the| that)? $/.test(before);
+    const standalone=/^(?:please |actually |no |yes |instead )*(?:the |that )$/.test(before) ||
+      /^ (?:please|instead)$/.test(original.slice(index+all.length)) && !before.trim();
+    const specific=standalone || /\b(?:switch (?:me|us|it) to|put (?:me|us) on|book(?: me| us)?|reserve(?: me| us)?|take|catch|want|prefer|need the|need exactly|exactly|only|specifically|instead give (?:me|us))(?: a| the| that| at| for)? $/.test(before) ||
+      /^ (?:exactly|only|sharp|shuttle|departure|ride|bus)\b/.test(original.slice(index+all.length));
+    if(specific && !negative && !/\b(?:ready|available|free|start|finish|off) (?:at |from |by )?$/.test(before)) exact=true;
+    if(negative || /^ (?:wont work|doesnt work|will not work|is no good|is impossible|is not possible|isnt possible|isnt an option)\b/.test(original.slice(index+all.length))) rejected=true;
+    else values.push({index,value:n});
+    return ' '.repeat(all.length);
+  });
+  // Never let unsupported clock fragments (including the minutes left over
+  // from a malformed 8:79) turn into a new passenger count.
+  s=s.replace(/(?:\b\d{1,3})?:\s*\d+|\b\d{4,}\b|\b(?:\d+|seven|nine|ten|eleven|twelve) *(?:a *m|p *m)\b|\b(?:after|by|until|at|till|from) (?:nine|9|seven|7)\b/g,()=>{
+    invalid=true;
+    return ' ';
+  });
+  if(/\d+:|:\d+/.test(s)) invalid=true;
+  const ready=resolve(values,original);
+  const free=/\b(any time|anytime|whenever|no time limit|ready now|as early as needed|any departure|no time restriction)\b/.test(s);
+  return {s:s.replace(/\s+/g,' ').trim(),exact,ready:invalid || ready===null || (rejected && !values.length && !free) ? 'invalid' : ready??(free?null:undefined)};
+}
+
+function riderCount(phrase,prior) {
+  const group='('+quantity+') (?:adults?|kids?|children|child|seniors?|riders?|passengers?|friends?|parents?|guests?|students?|people|persons?|seats?|sons?|daughters?|siblings?|colleagues?|coworkers?|toddlers?|babies|baby|teens?)';
+  const add=re('\\b'+group+' (?:(?:and|plus|with) )?'+group+'\\b');
+  const rider='(?:seat|rider|passenger|place|person|adult|ticket|child|kid|friend|senior|toddler|baby|teen)';
+  const items='(?:bags?|backpacks?|boxes|bikes?|bicycles?|suitcases?|pieces? of luggage|packages?|parcels?|miles?|blocks?|strollers?|minutes?|hours?|dollars?|dogs?|pets?|wheelchairs?|mobility scooters?|lifts?|ramps?)';
+  // Numeric words can be gate numbers, objects, or members already counted.
+  const unrelated=re('\\b'+quantity+' (?:folding |small |big |large |heavy |carry on |little |extra |more )*'+items+'\\b(?! (?:passengers?|riders?|users?|seats?|spaces?|places?|travelers?|people)\\b)');
+  const incidental=re('\\b(?:bus|route|line|train|platform|gate|bay|dock|door|entrance|pier|stop|sign|terminal|building|number|block|exit|unit|channel|room|floor|street|highway|track|lane|table|post|marker|stand|shuttle number|shift number) (?:number )?'+quantity+'\\b(?! (?:seats?|riders?|people|persons?|passengers?|of us|adult|kid|child|places?)\\b)');
+  const rel='(?:partner|wife|husband|child|friend|sister|brother|mom|dad|mother|father|spouse|colleague|coworker|kid|son|daughter|parent|aunt|uncle|boyfriend|girlfriend|cousin|roommate|grandma|grandpa|neighbor|mum|companion|toddler|baby|niece|nephew|relative|classmate)';
+  const relation='(?:(?:my |our |a |an )?'+rel+'|me|i|myself)';
+  const three=re('\\b'+relation+' (?:and |plus |with )?'+relation+' (?:and|plus|with) '+relation+'\\b');
+  const subcount=re('\\b(?:including|of whom|of which|among them) (?:a|an|'+quantity+') (?:child|kid|person|adult|wheelchair|user|passenger|rider|student|kids|children|adults|riders|passengers)\\b');
+  const smallerGroup=re('\\b'+quantity+' (?:of (?:us|them|whom) )?(?:needs?|requires?|uses?|wants?|has|is using) (?:a |an |the )?(?=lift|wheelchair|ramp|accessible)');
+  // A subgroup count is not a request to shrink an existing party.
+  // A relative loss requires a new explicit total to avoid guessing.
+  if (/\b(?:one|two|three|four|a|1|2|3|4) (?:passengers?|riders?|people|person|of us|of them) (?:dropped out|cant come|cannot come|cant make it|wont (?:come|make it|join|be coming)|isnt coming|arent coming|left)\b/.test(phrase)) return null;
+  let s=phrase.replace(incidental,' ')
+    .replace(smallerGroup,(text,index,source)=>{
+      if(/\b(?:\d+|one|two|three|four|five|six|seven|eight|nine)\b/.test(source.slice(0,index))) return ' ';
+      if(!prior.party) return text;
+      return number(text.split(' ')[0])<=prior.party ? ' ' : text;
+    })
+    .replace(/\b(?:only |just )?(?:one|1) (?:of (?:us|them) )?(?:still )?(?:needs?|requires?|uses?) (?:one|it)\b/g,t=>prior.party?' ':t)
+    // A ride, trip or shuttle carrying a group is a vehicle, not a rider.
+    .replace(/\b(?:one|1|a) (?:shuttle|ride|trip|bus|van|booking|reservation)\b/g,' ')
+    .replace(re('\\b('+quantity+') other (people|passengers|riders|adults|children|kids|friends)\\b'),'$1 $2')
+    .replace(re('\\b('+quantity+') others\\b'),'$1 people')
+    .replace(subcount,' ')
+    .replace(/\b(?:i am|im|i am traveling|im traveling|im riding|i am riding) with (?=(?:my|a|an|one|two|three|four|\d+)\b)/g,'me with ')
+    // Collapse enumerations first. A relationship is not itself a ticket.
+    .replace(three,'three riders')
+    .replace(unrelated,' ')
+    .replace(/\b(?:and|plus|with) (?:me|myself|i)\b/g,(text,index,source)=>
+      /\b(?:\d+|one|two|three|four|five|six) (?:adults?|friends?|kids?|children|child|people|passengers?|riders?) $/.test(source.slice(0,index))?'and one adult':text)
+    .replace(/\b(?:one|two|three|\d+) (?:back packs?|pieces of luggage|carry ons?|handbags?|laptops?|phones?)\b/g,' ')
+    .replace(/\bno one(?: else|(?= (?:needs|uses|requires|wants|is|can|has|will|in|of)))\b/g,' ')
+    .replace(/\b(?:one|a|1) (?:wheelchair|wheel chair|mobility scooter) (?:passenger|rider|user)\b/g, match=>
+      /\b(?:two|three|four|five|six|\d+) (?:of us|people|persons|riders|passengers|seats)\b/.test(phrase)?' ':match)
+    .replace(/\b(?:one|a) (?:minute|moment|second)\b/g,' ')
+    .replace(/\b(?:bringing|taking|with) a (?:friend|relative|guest)\b/g, match=>
+      /\b(?:two|three|four|\d+) (?:seats|passengers|riders)\b/.test(phrase)?' ':match)
+    .replace(/\b(?:(?:just|only) )?(?:one|1) of (?:us|them) (?:still |really |actually )?(?:needs?|uses?|requires?|wants?) (?:it|one|a lift|the lift|a ramp|a wheelchair|wheelchair access)\b/g,' ')
+    .replace(/\b(?:just|only) (?:the )?(?:one|1) of (?:us|them)\b/g,'one rider')
+    .replace(/\b(?:one|1) of (?:us|them)(?=(?: \w+){0,6} (?:lift|wheelchair|ramp|accessible|access))\b/g,' ')
+    .replace(/\b(?:one|1) (?:that has|with|without) (?:a )?(?=(?:wheelchair|lift|ramp))/g,(w,i)=>
+      /\b(?:send|find|choose|take|another|the|an|have) $/.test(phrase.slice(0,i)) || /\b(?:seats|riders|people|of us)\b/.test(phrase) ? ' ' : w)
+    .replace(/\b(?:needs?|requires?|uses?) one\b/g,(text,i,line)=>
+      /\b(?:lift|wheelchair|ramp)\b/.test(line.slice(0,i)) ? ' ' : text)
+    .replace(/\b(?:needs?|use|want|send|take|have) one\b(?= *$)/g,x=>
+       /\b(?:lift|wheelchair|ramp)\b/.test(phrase) && /\b(?:neither|none|nobody)\b/.test(phrase)?' ':x)
+    // "Make that one [rider]" is a correction. In "why that one?",
+    // "one" refers to the shuttle. Remove only the latter pronoun.
+    .replace(/\bmake that one\b/g,'make that 1')
+    .replace(/\b(?:the|that|this|later|earlier|last|first|which|another|second|next|regular|accessible) one\b(?! (?:riders?|people|person|passengers?|tickets?|places?|seats?|adult|child|in total|of us|in all)\b)/g,' ')
+    .replace(re('\\b(?:my |a |an )?'+rel+' (?:and|plus|with) (?:i|me|myself)\\b'),'two riders')
+    .replace(re('\\b(?:me|myself) (?:and|plus|with) (?:my |a |an )?'+rel+'\\b'),'two riders')
+    .replace(re('\\b(?:my )?'+rel+' (?:and|plus) (?:my )?'+rel+'\\b'),'two riders')
+    .replace(re('\\b(?:my |our |a |an )'+rel+' (?:and|plus|with) (?:my |our )?(?='+quantity+' (?:kids?|friends?|children|child|adults?|passengers?|people|seats?)\\b)'),'one adult and ')
+    .replace(re('\\b(?:and|plus|with) (?:my |our )'+rel+'\\b'),(text,index,source)=>
+      /\b(?:\d+|one|two|three|four|five|six) (?:riders?|adults?|friends?|kids?|children|child|people|passengers?) $/.test(source.slice(0,index))?'and one rider':text)
+    .replace(/\b(?:me|myself) (?:and|plus|with) (?:my |our )?(?=(?:one|two|three|four|\d+) )/g,'one adult and ')
+    .replace(/\b(?:and|plus) (?:my|our) (?=one|two|three|four|\d+)/g,'and ')
+    .replace(re('\\b(?:a|an|single) (?='+rider+'\\b)'),'one ')
+    .replace(/\b(?:not|dont need|do not need|instead of|rather than|no longer need|no longer) (?:for )?(?:one|two|three|four|\d+)\b/g,' ')
+    .replace(/\b(?:by myself|just myself|just me|only me|me only|on my own|alone|solo|only myself|just i|no other riders|(?:the )?only (?:passenger|rider|traveler|traveller)(?! (?:with|using|needing|who|that|in|without))|(?:im|i am) the only one(?: (?:going|riding|traveling|travelling))?$)\b/g,'one')
+    .replace(/\b(?:a couple|a pair|the pair of us|both of us|us both|my partner and i)\b/g,'two')
+    .replace(/\s+/g,' ').trim();
+  // Explicit totals override relative changes, never unchosen alternatives.
+  const uncertain=/\b(?:maybe|possibly|not sure|might be|roughly|around|up to|at least|about|could be|perhaps|probably) (?:if |whether )?(?:we need |we want |for |there are |how many |it is |its )?(?:one|two|three|four|five|six|\d+)\b|\b(?:one|two|three|four|\d+)(?: riders| people| passengers| seats)? (?:maybe|possibly|i guess|i think|or more|or so)\b/.test(s);
+  if(/\b(?:take off|take out|subtract|drop|lose|add|remove) (?:one|two|three|four|\d+) (?:friend|passenger|child|rider|seat|ticket)s?\b/.test(s)) return null;
+  if(uncertain || /\b(?:and a half|half a|(?:one|two|three|\d+) point \w+)\b/.test(s)) return null;
+  for(let i=0;i<3;i++) s=s.replace(add,(_,x,y)=>String(number(x)+number(y))+' riders');
+  const total=s.match(re('\\b'+quantity+' (?:(?:riders|people|passengers|seats) )?(?:in total|in all|altogether|total|all together)\\b'));
+  if(total?.length===1 && !/\b(?:or|either)\b/.test(s)) return number(total[0].split(' ')[0])||null;
+  if(/\b(?:one|two|three|four|\d+) (?:more|additional|extra|fewer|less)\b/.test(s)) return null;
+  if(/\b(?:another|extra|additional|one more|one less|one fewer) (?:seat|passenger|rider|person|friend|ticket)|\b(?:add|remove|drop|bringing) (?:one|a|an) (?:friend|passenger|child|rider|seat|ticket)\b/.test(s)) return null;
+  if(/\b(?:without|dont need|no longer need) one\b/.test(s)) return null;
+  const found=capture(s,re('\\b'+quantity+'\\b'),m=>number(m[0]));
+  if(!found.length && /\b(?:not|wasnt|isnt|arent|dont need|do not need|no longer) (?:for )?(?:one|two|three|four|\d+)\b/.test(phrase)) return null;
+  const result=resolve(found,s);
+  return result===0?null:result;
+}
+
+function parseSlots(line,prior={}) {
+  const {s,ready,exact}=clockSlots(line);
+  const update={},issues=[];
+  if(ready==='invalid') {update.ready=null;update.departure=null;update.impliedReady=false;issues.push('time');}
+  else if(ready!==undefined) {
+    if(exact && ready!==null) {
+      // A request for one specific departure is not permission to silently
+      // change an existing readiness constraint or take a later shuttle.
+      update.departure=ready;
+      if(prior.ready==null || prior.impliedReady) {update.ready=ready; update.impliedReady=true;}
+    } else {
+      update.ready=ready;
+      update.impliedReady=false;
+      if(ready===null) update.departure=null;
+    }
+  }
+  const stops=capture(s,/\b(market|foundry)\b/g,m=>m[0]==='market'?'Market':'Foundry');
+  const uncertainStop=/\b(?:maybe|possibly|not sure|unsure|perhaps|undecided|might be)(?: \w+){0,3} (?:market|foundry)\b|\b(?:market|foundry) (?:maybe|possibly|i guess)(?: please| instead)?$/.test(s);
+  const pickup=uncertainStop?null:resolve(stops,s);
+  if(pickup===null || (!stops.length && /\b(?:market|foundry)\b/.test(s))){
+    update.pickup=null; issues.push('pickup');
+  }else if(pickup) update.pickup=pickup;
+  const lift=liftPreference(s);
+  if(lift===null) issues.push('lift');
+  else if(lift!==undefined) update.lift=lift;
+  const party=riderCount(s,prior);
+  if(party!==undefined) update.party=party;
+  if(party===null) issues.push('party');
+  return {update,issues};
+}
+
+
+const greeting = 'Pierline here. This is a shuttle simulation for the nine o’clock ferry. How many riders, and which stop, Market or Foundry?';
+const clarify = {
+  pickup:'Which pickup should I use, Market or Foundry?',
+  party:'How many riders in total?',
+  time:'What’s the earliest you can leave between 8 and 9 tonight? Or say “anytime”.',
+  lift:'Does anyone need the lift? Say “lift needed” or “no lift”.',
+  change:'I may have missed a change. Tell me what to change, or say “repeat” to check the details.'
+};
+const positive = /^(?:please )?(?:yes|yep|yeah|yup|absolutely|definitely|confirm|confirmed|i confirm|book it|book that|reserve it|go ahead|thats right|that works|sounds good|correct|yes (?:confirm|book it|thats right|go ahead|do it|thats correct|that works|reserve it))(?: please| thanks| thank you)?$/;
+// Informal assent can only ask for the required challenge on the phone.
+const acknowledge=/^(?:(?:yes|yeah|ok|okay|sure) )?(?:thats|that is|sounds|looks|seems) (?:fine|right|good|correct|okay|ok|great|perfect)(?: to me| thanks| thank you)?$/;
+const stop = /^(?:no |ok |okay |alright |actually |please |just |i want to |can you )*(?:cancel|stop|never mind|nevermind|forget it|dont book|do not book|scratch that|quit|end (?:the )?call)(?: (?:it|everything|this|that|the|my|ride|trip|booking|request|shuttle|reservation|please|thanks|thank you|now|(?:whole|entire) (?:thing|ride|booking|request|reservation|trip)))*$/;
+const decline = /^(?:no|nope|nah|not yet|no thanks|no thank you|wait|hold on|thats not right|not that one|dont|not now|hang on|(?:(?:im|i am) )?not sure(?: yet)?|maybe later|not today)$/;
+const uncertain = /\b(?:maybe|perhaps|not sure|uncertain|unsure|i guess|need to think|give me (?:a|one) (?:moment|second|minute)|probably|let me think|hold on a (?:moment|minute)|might|possibly|i dont know)\b/;
+const spokenDigit = /^(?:please )?confirm (one|two|three|four|five|six|seven|eight|nine|zero|[0-9])(?: please)?$/;
+const digitNames = 'zero one two three four five six seven eight nine'.split(' ');
+// A revision label, never a credential. Avoid ambiguous yes/no, reserved keypad
+// actions and recycled digits within a call, even after a transport restart.
+const offerDigits = '37485961';
+const relative = /^(?:no |actually |please |instead |sorry )*(?:(?:i|we) (?:need|want|would like) |(?:can|could) (?:i|we) (?:take|get|have) |(?:give|show) (?:me|us) |(?:switch (?:me|us) )?to )?(?:(?:an?|that|the|something) )?(earlier|later)(?: (?:one|bus|ride|shuttle|time|departure))?(?: instead| please)?$/;
+const lookup = ride => runs.find(r=>r.id===ride);
+const riders = n => n === 1 ? 'one rider' : n+' riders';
+function speech(r,p) {
+  return time(r.depart)+' from '+r.pickup+' for '+riders(p.party)+
+    (p.lift?', lift requested':r.lift?', lift available':', no lift')+
+    '. At the pier by '+time(r.arrive)+', '+(cutoff-r.arrive)+' minutes before boarding closes.';
+}
+function alternatives(prefs,available) {
+  if (!prefs.pickup) return 'I can check Market or Foundry. Which one?';
+  const departures = runs.filter(r=>r.pickup===prefs.pickup && r.arrive<=cutoff && available(r)>0);
+  if (!departures.length) return 'There are no seats left from '+prefs.pickup+'.';
+  return 'From '+prefs.pickup+', ' + departures.map(r=>time(r.depart)+' has '+available(r)+' seat'+
+    (available(r)===1?'':'s')+(r.lift?' and a lift':' without a lift')).join('. ') + '.';
+}
+function blocked(p,available) {
+  const group = runs.filter(r=>r.pickup===p.pickup && r.arrive<=cutoff);
+  const prefix = 'No match. ';
+  if (p.departure!=null) return prefix+'I can’t fit that request at '+time(p.departure)+'. Say “anytime” to release the time limits, or change the request.';
+  const other = p.pickup==='Market' ? 'Foundry' : 'Market';
+  const retry = ' Say “'+other+'” to check that stop, or change the request.';
+  if (p.ready!=null && group.every(r=>r.depart < p.ready))
+    return prefix+'The last shuttle that makes boarding leaves '+p.pickup+' at '+time(group.at(-1).depart)+'. What earlier time works?';
+  const seats = Math.max(0,...group.filter(r=>(!p.lift || r.lift) && r.depart >= (p.ready??0)).map(available));
+  if (p.lift && !seats) return prefix+'There’s no lift available in time.'+retry;
+  if (!seats) return prefix+'That pickup is full.'+retry;
+  return prefix+'There’s room for at most '+seats+(p.lift?' with a lift':'')+' from '+p.pickup+'.'+retry;
+}
+
+// "transcript" is the published benchmark contract. In "display" the visible
+// readback must travel with the click. "relay" can only use a spoken or keyed
+// digit. A model similarity, interrupted readback or partial cannot reserve.
+function newSession(callSid, stock=inventory(), {mode='transcript', now=Date.now}={}) {
+  if (!['transcript','display','relay'].includes(mode)) throw new TypeError('Unknown confirmation mode');
+  const phone = mode==='relay';
+  const call = stock.begin(callSid);
+  const prefs = {pickup:null,party:null,lift:false,ready:null,departure:null,impliedReady:false};
+  const pending = new Set();
+  let state = call.cancelled() ? 'cancelled' : 'ask';
+  let ride = null, receipt = null, model = null, offer = null;
+  let revision = call.revision(), lastTrip;
+  const snapshot = (text,action) => ({...prefs,state,ride,text,action,revision,receipt,model,
+    expires:offer?.until??null, challenge:offer?.digit??null, needs:[...pending]});
+  const closedText = 'That request was cancelled. Start a new call to try again.';
+  function clear() { state='ask'; ride=null; offer=null; }
+  function restore(saved) {
+    clear();
+    receipt = saved.code;
+    for(const k of Object.keys(prefs)) prefs[k] = saved[k];
+    state = 'booked';
+    ride = saved.ride;
+  }
+  function confirmed() { return 'Simulated booking '+receipt+'. '+speech(lookup(ride),prefs); }
+  function cancel(reason='Cancelled. No seats were booked.') {
+    clear();
+    call.cancel();
+    state='cancelled';
+    return snapshot(reason,'cancel');
+  }
+  if(stock.lookup(callSid)) restore(stock.lookup(callSid));
+
+  function readback(prefix='',action='readback') {
+    clear();
+    if (pending.size) return snapshot(prefix+clarify[pending.values().next().value],'clarify');
+    if (!prefs.pickup || !prefs.party)
+      return snapshot(prefix+(!prefs.pickup && !prefs.party ? 'Which stop and how many riders?' :
+        !prefs.pickup ? clarify.pickup : clarify.party),'clarify');
+    const trip = chooseRide(prefs,stock.available);
+    if (!trip) {
+      state = 'blocked';
+      return snapshot(prefix+blocked(prefs,stock.available),'no-match');
+    }
+    const digit = phone ? call.issue(offerDigits) : null;
+    if (phone && !digit)
+      return cancel('We’ve used all the confirmation numbers. Nothing booked. Please start a new call.');
+    revision = call.advance();
+    state = 'offer';
+    ride = trip.id;
+    lastTrip = trip;
+    offer = Object.freeze({...prefs,ride,revision,digit,until:now()+60000});
+    const question = phone ? ' To book, say “confirm '+digitNames[Number(digit)]+'” or press '+digit+'.' : ' Shall I book it?';
+    return snapshot(prefix+speech(trip,prefs)+question,action);
+  }
+
+  function move(direction) {
+    if(!lastTrip || lastTrip.pickup!==prefs.pickup || pending.size)
+      return readback();
+    const delta=direction==='earlier'?-1:1;
+    const flexible={...prefs,departure:null,ready:prefs.impliedReady?null:prefs.ready};
+    const options=runs.filter(r=>r.pickup===prefs.pickup &&
+      (r.depart-lastTrip.depart)*delta>0 && !conflicts(r,flexible,stock.available(r)).length);
+    const next=options.sort((a,b)=>(a.depart-b.depart)*delta)[0];
+    if(!next) return hold('change','No '+direction+' ride fits. Say repeat to review the last choice, or tell me what to change.');
+    prefs.departure=next.depart;
+    if(prefs.impliedReady) prefs.ready=next.depart;
+    return readback();
+  }
+
+  function retireMentions(phrase) {
+    if (phone) for(const mention of phrase.matchAll(/\bconfirm (one|two|three|four|five|six|seven|eight|nine|zero|[0-9])\b/g)) {
+      call.retire(/^\d$/.test(mention[1])?mention[1]:String(digitNames.indexOf(mention[1])));
+    }
+  }
+
+  function confirm(event,digit) {
+    if(phone && digit) call.retire(digit);
+    if (!offer) return readback('Let’s check first. ');
+    if (now()>=offer.until) return readback('That offer expired. ');
+    if ((mode==='display' || event.revision!==undefined) && event.revision!==offer.revision)
+      return readback('That was an older readback. ');
+    if (phone && (!digit || digit!==offer.digit))
+      return readback(digit?'That number no longer applies. ':'I need the number for this ride. ');
+    // Reserve only the immutable terms of the readback. Recheck capacity at
+    // the instant of commit. A different trip always gets its own readback.
+    const {pickup,party,lift,ready,departure,impliedReady} = offer;
+    const saved = stock.reserve(callSid,{pickup,party,lift,ready,departure,impliedReady},offer.ride);
+    if (!saved) return readback('That seat just went. ');
+    restore(saved);
+    return snapshot(confirmed(),'commit');
+  }
+
+  function hold(issue='change',text) {
+    clear();
+    pending.add(issue);
+    const missing=!prefs.party && !prefs.pickup && issue==='change';
+    return snapshot(text??(missing?'I need a rider count and a pickup, Market or Foundry.':clarify[issue]),'clarify');
+  }
+
+  return {
+    get done() { return state==='booked' || state==='cancelled'; },
+    // Only the adapter calls this for a key received during an unfinished
+    // speech turn. No partial transcript becomes a customer preference.
+    // An unfinalized command cannot approve anything. It can only exclude
+    // a number from being issued later if that command arrives again late.
+    observePartial(text) {
+      if (phone && call.current() && !receipt && state!=='cancelled')
+        retireMentions(normalize(text));
+    },
+    suppressDigit(digit) {
+      if (phone && call.current() && !receipt && state!=='cancelled') {
+        call.retire(digit);
+        clear();
+      }
+    },
+    welcome: receipt ? confirmed() : state==='cancelled' ? closedText : greeting,
+    handle(event) {
+      model = null;
+      if (!call.current()) {
+        if (stock.lookup(callSid)) restore(stock.lookup(callSid));
+        else clear();
+        return snapshot(null,'superseded');
+      }
+      if (event?.type==='interrupt') {
+        if (state==='offer') clear();
+        return snapshot(null,'interrupted');
+      }
+      if (event?.type==='prompt' && event.last===false) return snapshot(null,'partial');
+      if (state==='booked') return snapshot(confirmed(),'receipt');
+      if (state==='cancelled') return snapshot(closedText,'closed');
+
+      if (event?.type==='dtmf') {
+        if (event.digit==='0') return cancel();
+        if (event.digit==='2') {
+          pending.delete('change');
+          return readback();
+        }
+        if (typeof event.digit==='string' && /^[1-9]$/.test(event.digit) && (phone || event.digit==='1'))
+          return confirm(event,event.digit);
+        return hold('change','Say repeat to check the ride or press zero to cancel.');
+      }
+      if (event?.type!=='prompt' || event.last!==true || typeof event.voicePrompt!=='string')
+        return hold('change');
+      const raw = event.voicePrompt.trim();
+      if (!raw || raw.length>500) return hold('change','I missed that. Could you say it in a few words?');
+      const phrase = normalize(raw);
+      if (!phrase) return hold('change');
+      model = classify(phrase);
+      // A doubled cancellation remains terminal. Do not take “cancel the lift”
+      // or “don't cancel” down the whole-request path.
+      const cancellation=phrase.replace(/^(?:never mind|nevermind|forget it|no thanks|stop) (?=(?:please )?(?:cancel|stop|forget it|never mind)\b)/,'');
+      if (stop.test(cancellation)) return cancel();
+      const code = phrase.match(spokenDigit)?.[1];
+      // Even a conditional or questioned command can be delivered again as
+      // a bare final. Do not let that digit authorize the next offer.
+      retireMentions(phrase);
+      // Reject questions, conditions, emoji and symbols that normalization can
+      // erase. A longer correction takes the slot path, never this branch.
+      if (positive.test(phrase) || code || (phone && acknowledge.test(phrase))) {
+        if (!/^[a-z0-9\t ,’']+[.!]?$/i.test(raw)) return readback('Nothing booked. ');
+        const digit = code && (/^\d$/.test(code)?code:String(digitNames.indexOf(code)));
+        if (digit && !phone) return readback('Let’s check first. ');
+        return confirm(event,digit);
+      }
+      if (decline.test(phrase)) {
+        clear();
+        return snapshot('Okay, nothing booked. What would you like to change?', 'revoke');
+      }
+      // Never treat a code in a conditional or negative reply as party size.
+      if (/\bconfirm (?:[0-9]|one|two|three|four|five|six|seven|eight|nine|zero)\b/.test(phrase))
+        return hold('change','Nothing booked. Tell me what to change or say repeat.');
+      // A request to leave the plan unchanged must not be parsed as an edit.
+      if(/\b(?:dont|do not|never) (?:change|switch|move|book|reserve|take|pick)\b(?! (?:yet|now|just yet)\b)/.test(phrase))
+        return hold('change','Nothing booked. Say repeat to check your last request, or tell me what to change.');
+      const direction=phrase.match(relative)?.[1];
+      if(direction) return move(direction);
+      const aboutLift = (prefs.lift || pending.has('lift')) &&
+        /\b(?:can|cant|cannot) (?:travel|ride|go|do) without (?:one|it)$/.test(phrase);
+      const slotPhrase = aboutLift ? phrase.replace(/ (?:one|it)$/,' a lift') :
+        pending.has('time') && /^(?:8|eight)(?: oclock)?$/.test(phrase) ? 'ready at '+phrase : phrase;
+      const {update,issues} = parseSlots(slotPhrase,prefs);
+      // A hedge can be separated from its target by an entire clause. A
+      // repeat can dismiss a pause, but cannot resolve an uncertain value.
+      const hedge=slotPhrase.search(uncertain);
+      if(hedge>=0) {
+        const tentative=parseSlots(slotPhrase.slice(hedge),prefs);
+        for(const field of ['pickup','party','lift','ready','departure']) {
+          if(!Object.hasOwn(tentative.update,field) || !Object.hasOwn(update,field)) continue;
+          const issue=['ready','departure'].includes(field)?'time':field;
+          if(!issues.includes(issue)) issues.push(issue);
+          if(field==='lift') delete update.lift;
+          else if(issue==='time') Object.assign(update,{ready:null,departure:null,impliedReady:false});
+          else update[field]=null;
+        }
+      }
+      const changed = Object.keys(update);
+      if (changed.length) pending.delete('change');
+      for (const key of changed) pending.delete(key==='ready'||key==='departure'?'time':key);
+      Object.assign(prefs,update);
+      for (const issue of issues) pending.add(issue);
+      if (issues.length) return readback();
+      if (uncertain.test(phrase)) {
+        clear();
+        pending.add('change');
+        return snapshot('Take your time. Tell me what to change or say repeat when you’re ready.', 'pause');
+      }
+      if (changed.length) return readback();
+
+      // Soft intent classification can choose a reversible response only.
+      switch (model.intent) {
+        case 'explain':
+          return readback(prefs.departure!=null?'I’m checking the time you requested. ':'Boarding closes at 8:50. I pick the latest ride that fits. ','explain');
+        case 'repeat':
+          pending.delete('change');
+          return readback();
+        case 'schedule': {
+          if (phone && offer) clear();
+          return snapshot(alternatives(prefs,stock.available)+(prefs.party?' Say repeat to hear the offer again.':''),'schedule');
+        }
+        case 'help':
+          if (phone && offer) clear();
+          return snapshot('Say your stop, party size, and any lift or pickup time you need. Press 2 to repeat or 0 to cancel.', 'help');
+        case 'hesitate':
+          clear();
+          pending.add('change');
+          return snapshot('Take your time. Say repeat when you’re ready.', 'pause');
+        default:
+          return hold('change');
+      }
+    }
+  };
+}
+
+(() => {
+
+const $ = id=>document.getElementById(id);
+const icon = name=>'<svg aria-hidden="true"><use href="#i-'+name+'"/></svg>';
+let session, now, phone=true, previewStop, audible=false, speaking=false, generation=0, noticeTimer;
+let expiry, timeline=[];
+const speech = window.speechSynthesis;
+const bars=$('bars');
+for(let i=0;i<15;i++) bars.append(document.createElement('i'));
+function node(tag,cls='',value=''){
+  const el=document.createElement(tag);
+  el.className=cls;
+  el.textContent=value;
+  return el;
+}
+function notice(s) {
+  clearTimeout(noticeTimer);
+  $('notice').textContent=s;
+  $('notice').hidden=false;
+  noticeTimer=setTimeout(()=>$('notice').hidden=true,4200);
+}
+function hush() {
+  generation++;
+  if(speaking) speech?.cancel();
+  speaking=false;
+  bars.classList.remove('speaking');
+}
+function say(text) {
+  if(!text || !audible) return;
+  const voice=speech?.getVoices().find(v=>v.localService && /^en[-_]US/i.test(v.lang)) ??
+    speech?.getVoices().find(v=>v.localService && /^en/i.test(v.lang));
+  if(!voice) {
+    setAudio(false);
+    notice('No local English voice found. You can still use the text simulator.');
+    return;
+  }
+  hush();
+  const seq=generation;
+  const u=new SpeechSynthesisUtterance(text);
+  u.voice=voice;
+  u.rate=1.04;
+  u.onend=()=>{if(generation===seq) {speaking=false;bars.classList.remove('speaking')}};
+  u.onerror=()=>{if(generation===seq) {setAudio(false);notice('Speech playback unavailable. The transcript is still active.')}};
+  speaking=true;
+  bars.classList.add('speaking');
+  speech.speak(u);
+}
+function setAudio(on) {
+  hush();
+  audible=on;
+  $('sound').setAttribute('aria-pressed',String(on));
+  $('sound').setAttribute('aria-label',on?'Voice on':'Voice off');
+  $('sound').innerHTML=icon(on?'audio':'muted')+'<span>Voice '+(on?'on':'off')+'</span>';
+}
+$('sound').onclick=()=>{
+  setAudio(!audible);
+  if(audible) say(now.text||'Ready.');
+};
+speech?.getVoices();
+window.addEventListener('pagehide',hush);
+
+function schedule(name) {
+  previewStop=name;
+  $('market').setAttribute('aria-pressed',String(previewStop==='Market'));
+  $('foundry').setAttribute('aria-pressed',String(previewStop==='Foundry'));
+  const table=$('times');
+  table.replaceChildren();
+  for(const r of runs.filter(r=>r.pickup===previewStop)) {
+    const chosen = r.id===now.ride;
+    const row=node('div','time'+(chosen?' selected':''));
+    const delta=cutoff-r.arrive;
+    const why=conflicts(r,now);
+    const badge=chosen ? (now.state==='booked'?'Booked':'Offered') : delta<0 ?
+      -delta+' min late' : why[0]??delta+' min early';
+    const pickup=node('span','depart',time(r.depart));
+    pickup.insertAdjacentHTML('beforeend','<svg class="arrow"><use href="#i-arrow"/></svg>');
+    const seats=node('span','extra');
+    seats.innerHTML=icon('seat')+r.seats;
+    const lift=node('span','extra');
+    lift.innerHTML=(r.lift?icon('lift'):'')+(r.lift?'Yes':'No');
+    row.append(pickup,node('span','',time(r.arrive)),seats,lift,node('span','margin'+(why.length?' no':''),badge));
+    row.setAttribute('role','row');
+    for (const cell of row.children) cell.setAttribute('role','cell');
+    table.append(row);
+  }
+  const booked=now.state==='booked';
+  const trip=runs.find(r=>r.id===now.ride && r.pickup===previewStop);
+  $('schedule-note').textContent=trip ?
+    (booked?'Reserved':now.departure!=null?'Requested time':'Latest match')+' · '+time(trip.depart)+' PM from '+previewStop+' leaves '+(cutoff-trip.arrive)+' min before boarding closes.' :
+    (now.pickup && now.pickup!==previewStop ? 'Viewing '+previewStop+' only. Your pickup is still '+now.pickup+'.' :
+      'All times PM. Shuttles must reach Pier 7 by 8:50.');
+}
+$('market').onclick=()=>schedule('Market');
+$('foundry').onclick=()=>schedule('Foundry');
+function transcript(who,line,tag) {
+  const msg=node('div','msg '+who);
+  const label=node('div','bubble-label',who==='you'?'Caller':'Pierline');
+  if(tag) label.append(node('b','',tag));
+  msg.append(label,node('div','bubble',line));
+  $('history').append(msg);
+}
+function record(event,result,elapsed) {
+  const row=node('div');
+  row.append(node('strong','',event+'  →  '+result.action+'  ·  '+result.state));
+  row.append(node('small','',[result.pickup||'Pickup unknown',result.party?result.party+' riders':'Party unknown',
+    result.lift?'Lift needed':'No lift request',result.departure!=null?'Departure '+time(result.departure)+(!result.impliedReady && result.ready!=null?' · ready '+time(result.ready):''):
+    result.ready!=null?'Ready '+time(result.ready):'Any time',result.ride||'No offer'].join(' / ')));
+  if(result.challenge) row.append(node('small','','Current key '+result.challenge+' · readback '+result.revision));
+  if(result.needs.length) row.append(node('small','','Still unresolved · '+result.needs.join(', ')));
+  if(result.model) row.append(node('small','',result.model.intent+' · similarity '+result.model.similarity.toFixed(2)+
+    ' · '+(elapsed<.1?'<0.1':elapsed.toFixed(1))+' ms · readback '+result.revision));
+  $('log').prepend(row);
+}
+function choice(title,phrase,kind='',symbol) {
+  const btn=node('button','choice '+kind);
+  if(symbol) btn.insertAdjacentHTML('beforeend',icon(symbol));
+  btn.append(document.createTextNode(title));
+  if(kind==='quick') btn.insertAdjacentHTML('beforeend',icon('arrow'));
+  const view=now.revision, origin=session;
+  btn.onclick=()=>{ if(session===origin) turn(phrase,view); };
+  $('suggestions').append(btn);
+}
+function render() {
+  const {state,pickup,party,lift,ready,action,revision}=now;
+  clearTimeout(expiry);
+  if(state==='offer') {
+    const owner=session, due=now.expires;
+    expiry=setTimeout(()=>{
+      if(session!==owner || now.revision!==revision || now.state!=='offer') return;
+      if(Date.now()<due) return render();
+      if($('keys').open) $('keys').close();
+      hush();
+      processEvent({type:'interrupt'},'expired');
+      $('history').append(node('div','event','Offer expired · request a new readback'));
+      render();
+    },Math.max(0,due-Date.now()));
+  }
+  const done=state==='booked'||state==='cancelled';
+  schedule(pickup||previewStop);
+  $('status').textContent=({booked:'Simulated booking complete',cancelled:'Cancelled · no seats reserved',
+    blocked:'No matching shuttle',offer:'Readback '+revision+' · awaiting confirmation',
+    ask:action==='expired'?'Offer expired · nothing booked':action==='interrupted'?'Interrupted · confirmation cleared':action==='start'?'Waiting for caller':'Waiting for details'})[state];
+  $('ticket').hidden=state!=='booked';
+  $('closed').hidden=!done;
+  $('controls').hidden=done;
+  $('interrupt').hidden=state!=='offer';
+  $('keys-open').hidden=!phone || done || action==='start';
+  $('suggestions').replaceChildren();
+  if(state==='booked') {
+    const r=runs.find(x=>x.id===now.ride);
+    const meta=node('div','meta');
+    meta.innerHTML=icon('check')+'Simulated ticket';
+    meta.append(node('small','',now.receipt));
+    $('ticket').replaceChildren(meta,node('p','',pickup+' '+time(r.depart)+' PM → Pier 7 '+time(r.arrive)+' PM · '+
+      party+(party===1?' rider':' riders')+(lift?' · Lift requested':'')));
+  } else if(action==='start') {
+    $('suggest-label').textContent='Try a request';
+    choice('Two at Market, with a lift','My partner and I need the wheelchair lift at Market.','quick','seat');
+    choice('One from Foundry, with a lift','One from Foundry, with a lift.','quick','lift');
+    choice('Market for two, ready at 8:25','Market for two, ready at 8:25.','quick','clock');
+  } else if(state==='offer') {
+    $('suggest-label').textContent='Your reply';
+    if (phone) choice('Press '+now.challenge,{type:'dtmf',digit:now.challenge},'primary','check');
+    else choice('Confirm','Confirm.','primary','check');
+    choice('Why this ride?','Why that one?');
+    choice(lift?'No lift needed':'Add a lift',lift?'No lift needed.':'We need a wheelchair lift.');
+    choice('Cancel','Cancel.');
+  } else if(state==='blocked') {
+    $('suggest-label').textContent='Change the request';
+    if(ready!=null || now.departure!=null) choice('Any time','Anytime.');
+    if(party>1) choice('Just me','Just me.');
+    const other=pickup==='Foundry'?'Market':'Foundry';
+    choice('Try '+other,other+' instead.');
+    choice('Cancel','Cancel.');
+  } else if(!done) {
+    $('suggest-label').textContent=action==='interrupted'?'Correct the details or hear a fresh offer':'Continue the call';
+    if(!pickup) {choice('Market','Market.');choice('Foundry','Foundry.')}
+    if(!party) {choice('Just me','Just me.');choice('Two riders','Two riders.')}
+    if (now.needs?.includes('time')) {choice('Any time','Anytime.'); choice('Ready by 8:10','Ready by 8:10.');}
+    if (now.needs?.includes('lift')) {choice('Lift needed','Lift needed.'); choice('No lift','No lift.');}
+    if(party && pickup && !now.needs?.some(k=>k==='lift'||k==='time')) {
+      choice(lift?'No lift needed':'Add a lift',lift && party===2?'Turns out neither of us needs that lift.':lift?'No lift needed.':'Actually, we need a wheelchair lift.');
+      choice('Repeat offer','Repeat.');
+      if(action==='interrupted') choice('Say “yes”','Yes.');
+    }
+    choice('Cancel','Cancel.');
+  }
+  const chat=$('history');
+  chat.scrollTop=chat.scrollHeight;
+}
+function processEvent(e,reason) {
+  const t=performance.now();
+  now=session.handle(e);
+  const elapsed=performance.now()-t;
+  if(reason) now.action=reason;
+  if(phone && timeline.length<=24) timeline.push([e.type,e.voicePrompt??e.digit??'',now.text]);
+  record(e.type,now,elapsed);
+}
+function interrupt() {
+  hush();
+  processEvent({type:'interrupt'});
+  $('history').append(node('div','event','Interrupted · previous offer cleared'));
+  render();
+}
+function turn(phrase,revision=now.revision) {
+  const keyed=typeof phrase!=='string';
+  if(!keyed && !phrase.trim()) return;
+  if(speaking && now.state==='offer') interrupt();
+  else hush();
+  $('phrase').value='';
+  transcript('you',keyed?'Pressed '+phrase.digit:phrase,keyed?'Keypad':'');
+  processEvent(keyed?phrase:{type:'prompt',last:true,voicePrompt:phrase,revision});
+  if(now.text) transcript('them',now.text,now.action==='readback'?'Readback '+now.revision:'');
+  render();
+  say(now.text);
+}
+function begin() {
+  hush();
+  phone=$('mode').value==='relay';
+  timeline=[];
+  session=newSession('preview',undefined,{mode:phone?'relay':'display'});
+  now={state:'ask',text:session.welcome,action:'start',revision:0};
+  $('phrase').value='';
+  $('history').replaceChildren();
+  $('log').replaceChildren(node('div','',(phone?'Phone simulation':'Text simulation')+' · fresh inventory'));
+  previewStop='Market';
+  transcript('them',now.text);
+  render();
+  say(now.text);
+}
+$('mode').onchange=begin;
+$('keys-open').onclick=()=>$('keys').showModal();
+$('keys-close').onclick=()=>$('keys').close();
+for (const digit of '1234567890') {
+  const button=node('button','',digit);
+  button.onclick=()=>{$('keys').close();turn({type:'dtmf',digit});};
+  $('digits').append(button);
+}
+$('interrupt').onclick=interrupt;
+$('send').onsubmit=e=>{e.preventDefault();turn($('phrase').value.trim())};
+$('again').onclick=$('new').onclick=begin;
+$('trace-open').onclick=()=>$('trace').showModal();
+$('trace-close').onclick=()=>$('trace').close();
+
+// Opening the standalone file only reads an embedded, previously measured run.
+// A local preview can drive the actual HTTP/WS adapter with a fresh fixture.
+const localCheck=!$('recorded').textContent && location.protocol==='http:' && location.hostname==='127.0.0.1';
+const steps=$('check-steps'), runButton=$('check-run');
+const ms=us=>us<10?'<0.01 ms':(us/1000).toFixed(2)+' ms';
+let checking=false, checkMode='recovery';
+function message(kind,title,detail,state='') {
+  $('check-source').textContent=kind;
+  $('check-summary').textContent=title;
+  $('check-note').textContent=detail;
+  $('check-summary').parentElement.dataset.state=state;
+  steps.replaceChildren();
+}
+function step(title,description,value,passed=true) {
+  const item=node('li',passed?'':'off');
+  const mark=node('span','mark');
+  if(passed) mark.innerHTML=icon('check'); else mark.textContent='!';
+  const body=node('div');
+  body.append(node('strong','',title),node('small','',description));
+  item.append(mark,body,node('span','metric',value));
+  steps.append(item);
+}
+function stamp(result) { return result.utc.slice(0,10)+' · '+result.utc.slice(11,19)+' UTC'; }
+function showRecovery(result,recorded) {
+  const {keys:[first,old,renewed,final],us}=result;
+  const label=(recorded?'Recorded':'Ran locally')+' · '+stamp(result);
+  message(label,'One interruption, one drop, one ticket',
+    'Each row totals local round trips. Speech and telephone delay are excluded.'+(recorded?
+      ' To run this again or replay your call, start node server.mjs and open the local URL it prints.':''));
+  step('Connected to the receiver','Signed webhook, socket and welcome.',ms(us.webhook+us.setup));
+  step('Changed the ride','8:05 with a lift → 8:20 without one. Key '+first+' retired.',ms(us.request+us.correction));
+  step('Recovered after a drop','A signed callback opened a fresh session.',ms(us.recovery));
+  step('Refused the old key','Key '+old+' failed after reconnect. Key '+renewed+' changed to '+final+'.',ms(us.restatement+us.stale));
+  step('Issued '+result.receipt,'Duplicate approval returned the same ticket.',ms(us.confirmation+us.duplicate+us.fallback));
+  steps.lastElementChild.querySelector('small').textContent+=' The callback returned it too.';
+}
+function showReplay(result) {
+  const all=result.aligned && result.matched===result.rows.length;
+  const title=all?'All '+result.matched+' events matched':result.matched+' of '+result.rows.length+' matched'+(result.aligned?'':' · extra reply');
+  message('Ran locally · '+stamp(result),title,
+    'Text replies include the spoken form of the ticket. Interruption times cover the send only. Replays skip pauses and represent an expired offer as an interruption.',all?'':'warning');
+  step('New synthetic call','Signed webhook to welcome.',ms(result.setup));
+  result.rows.forEach((row,i)=>{
+    const title=({dtmf:'Keypad',prompt:'Caller',interrupt:'Interrupted'})[row.kind];
+    const detail=row.match?(row.kind==='interrupt'?'No reply sent':'Matching reply text'):'Reply differed from the screen';
+    step((i+1)+' · '+title,detail,ms(row.us),row.match);
+  });
+}
+function controls() {
+  const mine=checkMode==='replay';
+  $('check-options').hidden=!localCheck;
+  $('check-mine').setAttribute('aria-pressed',String(mine));
+  $('check-recover').setAttribute('aria-pressed',String(!mine));
+  for(const id of ['check-recover','check-mine','check-run']) $(id).disabled=checking;
+  runButton.hidden=!localCheck || (mine && (!phone || !timeline.length || timeline.length>24));
+  runButton.textContent=checking?'Running…':mine?'Replay on localhost':'Run again';
+}
+async function checkNow() {
+  if(checking) return;
+  const mine=checkMode==='replay';
+  checking=true;
+  controls();
+  message('Local test','Checking the receiver…','No phone call will be placed.');
+  try {
+    const response=await fetch('/check',{
+      method:'POST',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(9000),
+      headers:{'Content-Type':'application/json','X-Pierline-Local':'1'},
+      body:JSON.stringify(mine?{mode:checkMode,events:timeline}:{mode:checkMode})
+    });
+    if(!response.ok) throw new Error('Unavailable');
+    const result=await response.json();
+    if(result.mode!==checkMode) throw new Error('Wrong response');
+    if(mine) showReplay(result); else showRecovery(result,false);
+  } catch {
+    message('Local run incomplete','Couldn’t verify this run','Check that the preview server is running. Wait for any other test to finish, then try again.','warning');
+  } finally { checking=false;controls(); }
+}
+function selectCheck(mode) {
+  checkMode=mode;
+  controls();
+  if(!localCheck) return showRecovery(JSON.parse($('recorded').textContent),true);
+  if(mode==='recovery') return checkNow();
+  const reason=!phone?'Switch to Phone simulation for a new call.':!timeline.length?'Start with a request on the dispatch line.':
+    timeline.length>24?'Start a new call to replay up to 24 events.':'';
+  message('Compare the screen with the receiver',reason?'No replay available':timeline.length+' events ready to replay',
+    reason||'Use fictional details only. Replay sends the current conversation to this computer’s preview server. It compares each reply with a fresh adapter session, then closes it. No transcript is saved.');
+}
+$('check-open').onclick=()=>{
+  $('check').showModal();
+  if(!checking) selectCheck('recovery');
+};
+$('check-close').onclick=()=>$('check').close();
+$('check-mine').onclick=()=>selectCheck('replay');
+$('check-recover').onclick=()=>selectCheck('recovery');
+runButton.onclick=checkNow;
+begin();
+
+})();
+</script>
+</body>
+</html>
