@@ -49,13 +49,18 @@
   <noscript>This press needs JavaScript to draw your print.</noscript>
   <main id="studio" class="wrap">
     <section class="proof" aria-label="Postcard preview">
-      <figure>
+      <div class="press-bed">
+        <figure>
         <div class="picture">
           <canvas width="1240" height="900" id="art" role="img" aria-label="A coastal landscape"></canvas>
+          <canvas width="1240" height="900" id="beforeInk" hidden aria-hidden="true"></canvas>
+          <span id="roller" hidden aria-hidden="true"></span>
           <span id="impression" aria-hidden="true"></span>
         </div>
-        <figcaption><span id="printTitle">Morning at Lantern Point</span><span class="folio">Coast series &nbsp; / &nbsp; Nº 01</span></figcaption>
-      </figure>
+        <figcaption><span id="printTitle">Morning at Lantern Point</span><span class="folio"><span>Coast series</span> Nº <b id="folio">001</b></span></figcaption>
+        </figure>
+        <div id="proofs" aria-hidden="true"></div>
+      </div>
       <div class="tools">
         <fieldset class="palette">
           <legend>Ink</legend>

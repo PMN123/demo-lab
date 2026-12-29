@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="Repair a lighthouse cue, inspect the Sentry SDK traces and see why a fast frame lookup fooled a tiny probabilistic agent.">
   <title>Afterlight · Six missing frames</title>
   <link rel="icon" href="static/mark.svg">
@@ -46,12 +46,31 @@
     <p id="failure" role="alert" hidden></p>
     <section class="bench" aria-label="Film restoration comparison">
       <div class="viewer">
-        <div class="screen">
+        <div class="screen" id="screen">
           <img src="static/art/light-on.png" id="plate" width="960" height="540" alt="Lighthouse casting a golden beam over a sailboat at dusk.">
+          <div id="originalView" aria-hidden="true">
+            <img src="static/art/light-on.png" id="originalPlate" width="960" height="540" alt="">
+          </div>
+          <div id="divider" hidden>
+            <input type="range" id="split" min="0" max="100" value="50" aria-label="Lamp comparison divider">
+            <span aria-hidden="true" class="blade">
+              <svg width="21" height="17" viewBox="0 0 21 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                <path d="m7 4-4 4.5L7 13M14 4l4 4.5L14 13"/>
+              </svg>
+            </span>
+          </div>
+          <span id="sourceLabel" class="slate" hidden></span>
+          <button type="button" id="compare" aria-pressed="false" aria-controls="divider" title="Compare the lamp with its original frame">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M10 1v18M7 4H2v12h5M13 4h5v12h-5"/>
+            </svg>
+            <span id="compareLabel">Compare lamp</span>
+          </button>
           <span id="slate" class="slate">F096 · LIT</span>
           <span id="clipLabel" class="clip">Phase 00 / 6 reads max</span>
         </div>
         <div class="transport">
+          <div class="runner" aria-hidden="true"><i id="pointer"></i></div>
           <div class="strip" id="strip" role="group" aria-label="Frame scrubber. Use arrow keys to move."></div>
           <div class="player">
             <button class="play" id="play" aria-label="Play once in slow motion" title="Play once in slow motion">
@@ -150,7 +169,7 @@
     <h2 id="guideTitle">Read the light.</h2>
     <p>Frames 105–110 lack their lamp cue. The agent knows a 24-frame cycle, but it doesn’t know where the blink starts. It only sees the evidence it asks for.</p>
     <ol>
-      <li><b>Play or scrub.</b> Select any of the six cells to compare the patch with the held-out original. Lit cells have a sun, dark cells a dash. A hatch means missing.</li>
+      <li><b>Play or scrub.</b> Drag across the filmstrip or use the arrow keys. Choose Compare lamp to inspect a repair against the original, then drag the divider or focus it and use the arrow keys. Lit cells have a sun, dark cells a dash. A hatch means missing.</li>
       <li><b>Look at read two.</b> Before, the cache rounds to seconds. Guard only rejects a mismatched frame. Fixed keys each read by its exact frame and keeps the guard.</li>
       <li><b>Try two reads.</b> The model issues a patch only if its whole-sequence probability reaches 97%. Otherwise it can hold for review.</li>
     </ol>

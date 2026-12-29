@@ -40,6 +40,41 @@ function scrollToSection(section){
   $(section).scrollIntoView({block:"start",behavior:"instant"});
 }
 
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const comparing = () => !$("divider").hidden;
+const strip = $("strip");
+function positionSplit(){
+  const percent=Number($("split").value);
+  // Keep both extreme positions reachable by touch without clipping the grip.
+  const position=8+percent*.84;
+  $("screen").style.setProperty("--split",position+"%");
+  $("split").setAttribute("aria-valuetext", $("slate").textContent+", "+Math.round(position)+"% shown. "+
+    $("sourceLabel").textContent+", "+Math.round(100-position)+"% shown.");
+}
+function setCompare(enabled){
+  $("divider").hidden=$("sourceLabel").hidden=!enabled;
+  $("clipLabel").hidden=enabled;
+  $("screen").classList.toggle("comparing",enabled);
+  $("compare").setAttribute("aria-pressed",enabled);
+  label("compareLabel",enabled?"Full frame":"Compare lamp");
+  $("compare").title=enabled?"Show the whole frame":"Compare the lamp with its original frame";
+}
+function compareLamp(){
+  pause();
+  const next=!comparing();
+  setCompare(next);
+  if(next && state.layer==="truth") state.layer="patch";
+  if(next) $("split").value="50";
+  const i=state.cursor;
+  const t=current();
+  // Start outside the gap? Lead with a mismatch when there is one.
+  const first=t.patch==="HOLD"?-1:[...t.patch].findIndex((b,j)=>b!==t.expected[j]);
+  setCursor(next && (i<105||i>110)?105+Math.max(first,0):i);
+  if(next) {
+    announce($("split").getAttribute("aria-valuetext")+" Use the slider to compare.");
+    $("split").focus({preventScroll:true});
+  }
+}
 function setupPlayer() {
   for (let n=96; n<120; n++){
     const btn=element("button", "cel" + (n>=105 && n<=110 ? " gap":""));
@@ -56,6 +91,37 @@ function setupPlayer() {
     });
     $("strip").append(btn);
   }
+  $("compare").onclick=compareLamp;
+  $("split").oninput=positionSplit;
+  $("split").addEventListener("keydown",e=>{
+    if(e.key!=="Escape") return;
+    e.preventDefault();
+    setCompare(false);
+    setCursor(state.cursor);
+    $("compare").focus({preventScroll:true});
+  });
+  let scrub=null;
+  function drag(e){
+    if(e.pointerId!==scrub) return;
+    const box=strip.getBoundingClientRect();
+    const frame=Math.max(0,Math.min(23,Math.floor(24*(e.clientX-box.left)/box.width)));
+    if(state.cursor!==96+frame) setCursor(96+frame);
+  }
+  strip.addEventListener("pointerdown",e=>{
+    if(e.button!==0 || !e.isPrimary || scrub!==null) return;
+    pause();
+    scrub=e.pointerId;
+    strip.setPointerCapture(scrub);
+    drag(e);
+  });
+  strip.addEventListener("pointermove",drag);
+  strip.addEventListener("pointerup",e=>{
+    if(e.pointerId!==scrub) return;
+    drag(e);
+    strip.children[state.cursor-96].focus({preventScroll:true});
+  });
+  strip.addEventListener("lostpointercapture",()=>{scrub=null;});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden) pause();});
   $("play").onclick=()=>{
     if(state.timer) {pause();return;}
     setCursor(96);
@@ -91,7 +157,18 @@ function setCursor(n){
   const url="static/art/light-"+plates[val]+".png";
   if($("plate").getAttribute("src")!==url) $("plate").src=url;
   $("plate").alt=descriptions[val];
-  label("slate",frame(n)+" · "+light(val));
+  if (state.layer==="truth" && comparing()) setCompare(false);
+  $("screen").dataset.light=val;
+  $("pointer").style.transform="translateX("+((n-96)*100)+"%)";
+  const side=state.layer==="gap"?"Damaged":"Patch";
+  label("slate",frame(n)+" · "+(comparing()?side+" ":"")+light(val));
+  if(comparing()){
+    const truth = n>=105 && n<=110?t.expected[n-105]:val;
+    const original="static/art/light-"+plates[truth]+".png";
+    if($("originalPlate").getAttribute("src")!==original) $("originalPlate").src=original;
+    label("sourceLabel","Original "+light(truth));
+    positionSplit();
+  }
   label("clipLabel","Phase "+pad(t.phase)+" / "+t.budget+(t.budget===1?" read max":" reads max"));
   pressed("[data-layer]","layer",state.layer);
   for(const cell of $("strip").children){
@@ -299,7 +376,7 @@ async function run(e){
     } else result=getSaved(phase,budget);
     Object.assign(state,result,{cursor:105,layer:"patch"});
     display("before");
-    if(!live) $("play").click();
+    if(!live && !still.matches) $("play").click();
   }catch{
     $("failure").hidden=false;
     label("failure","No new result. Restart the local viewer or open index.html directly to explore saved traces.");

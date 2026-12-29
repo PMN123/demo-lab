@@ -58,15 +58,58 @@ function prepareButtons() {
   });
 }
 
+// The preview and PNG stay authoritative during a pull. Only an inert copy
+// of the previous print is covered; a fast second selection cancels the first.
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let pulls = [];
+function clearPull() {
+  for (const animation of pulls) animation.cancel();
+  pulls = [];
+  $('beforeInk').hidden = $('roller').hidden = true;
+}
+function pullPrint() {
+  clearPull();
+  const paper = $('beforeInk'), roller = $('roller');
+  const animate = lastPaint && !reducedMotion.matches && paper.animate && !document.hidden;
+  if (animate) {
+    paper.getContext('2d', { alpha:false }).drawImage($('art'), 0, 0);
+  }
+  paint($('art'), state);
+  document.documentElement.dataset.ink = palettes[state.ink].name.toLowerCase();
+  // A base-three index gives each of the 243 prints its own catalogue number.
+  const edition = state.choices.reduce((n,c)=>3*n+c,state.ink) + 1;
+  $('folio').textContent = String(edition).padStart(3, '0');
+  if (!animate) return;
+  paper.hidden = roller.hidden = false;
+  const timing = { duration:425, easing:'cubic-bezier(.34,.14,.24,1)', fill:'both' };
+  pulls = [
+    paper.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(100% 0 0 0)'}],timing),
+    roller.animate([{transform:'translateY(-2%)'},{transform:'translateY(102%)'}],timing),
+  ];
+  pulls[1].onfinish = event => { if (pulls[1] === event.target) clearPull(); };
+}
+function stampProofs() {
+  const rack = $('proofs');
+  while (rack.childElementCount > state.plate) rack.lastChild.remove();
+  while (rack.childElementCount < state.plate) {
+    const index = rack.childElementCount;
+    const proof = document.createElement('span');
+    proof.append(icon(plates[index].icons[state.choices[index]]));
+    rack.append(proof);
+  }
+}
+reducedMotion.addEventListener('change',()=>{ clearPull(); progress?.cancel(); });
+document.addEventListener('visibilitychange',clearPull);
 function redraw() {
   const key = state.ink + '-' + state.choices.join('');
   if (lastPaint !== key) {
-    paint($('art'), state);
+    pullPrint();
     $('art').setAttribute('aria-label', describe(state));
     $('printTitle').textContent = titleFor(state);
     chips.forEach((chip, i) => chip.setAttribute('aria-pressed', String(state.ink === i)));
     lastPaint = key;
   }
+  stampProofs();
   if (done(state)) return;
   const plate = plates[state.plate];
   const change = lastPlate !== state.plate;
@@ -115,13 +158,25 @@ function render() {
   $('scan').setAttribute('aria-checked', String(cycle));
 }
 
-function schedule() {
+let progress;
+function endCountdown() {
   clearTimeout(scanTimer);
+  progress?.cancel();
+  progress = null;
+}
+
+function schedule() {
+  endCountdown();
   if (!cycle || done(state) || hasDialog() || document.hidden) return;
+  const duration = scanIntervals.includes(+$('pace').value) ? +$('pace').value : 4000;
+  const current = $('steps').querySelector('.current');
+  if (!reducedMotion.matches && current?.animate) {
+    progress = current.animate([{transform:'scaleX(.04)'},{transform:'scaleX(1)'}], { duration, easing:'linear' });
+  }
   scanTimer = setTimeout(() => {
     if (hasDialog() || document.hidden || !cycle || done(state)) return;
     select('next');
-  }, scanIntervals.includes(+$('pace').value) ? +$('pace').value : 4000);
+  }, duration);
 }
 
 function select(command, index) {
@@ -137,9 +192,17 @@ function stamp() {
   if (done(state) || hasDialog() || document.hidden) return;
   const printed = choiceLabel(state);
   state = updatePress(state, 'stamp');
+  clearPull();
+  if (!reducedMotion.matches && $('art').animate) {
+    const figure = $('art').closest('figure');
+    figure.animate([
+      { transform:'scale(1)' },{ transform:'scale(.977)',offset:.24 },
+      { transform:'scale(1.005)',offset:.69 },{ transform:'scale(1)' }
+    ],{ duration:320,easing:'ease-in-out' });
+  }
   if (done(state)) {
     cycle = false;
-    clearTimeout(scanTimer);
+    endCountdown();
     render();
     $('save').focus({ preventScroll: true });
     return;
@@ -154,7 +217,7 @@ function stamp() {
 }
 function openInfo(section, heading) {
   if (hasDialog()) return;
-  clearTimeout(scanTimer);
+  endCountdown();
   for (const id of ['instructions', 'privacyNotes', 'technical']) pane(id, section === id);
   $('infoTitle').textContent = heading;
   $('info').showModal();
@@ -162,7 +225,7 @@ function openInfo(section, heading) {
 }
 
 function reset() {
-  clearTimeout(scanTimer);
+  endCountdown();
   state = fresh();
   cycle = false;
   lastPlate = -1;
@@ -232,7 +295,7 @@ document.addEventListener('keydown', e => {
 });
 
 document.addEventListener('visibilitychange', schedule);
-window.addEventListener('pagehide', () => clearTimeout(scanTimer));
+window.addEventListener('pagehide', endCountdown);
 window.addEventListener('pageshow', schedule);
 
 prepareButtons();

@@ -10,7 +10,7 @@ const root = path.resolve(__dirname,'../docs');
 const prefix = '/demo-lab/';
 const live = process.argv.includes('--live');
 const site = 'https://pmn123.github.io';
-const mime = {html:'text/html',js:'text/javascript',mjs:'text/javascript',css:'text/css',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',json:'application/json',mp4:'video/mp4',vtt:'text/vtt'};
+const mime = {html:'text/html',js:'text/javascript',mjs:'text/javascript',css:'text/css',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',json:'application/json',mp4:'video/mp4',vtt:'text/vtt',woff2:'font/woff2',webp:'image/webp'};
 const server = http.createServer((req,res)=>{
   const pathname=new URL(req.url,'http://localhost').pathname;
   const file=path.resolve(root, pathname.slice(prefix.length)+(pathname.endsWith('/')?'index.html':''));
@@ -36,7 +36,7 @@ async function interact(page, slug) {
     assert.doesNotMatch(await ticket.innerText(),/R24\/F2/);
     await page.locator('#budget').fill('1');
     assert.match(await ticket.innerText(),/No connection/);
-    await page.getByText('Reset',{exact:true}).click();
+    await page.getByRole('button',{name:'Reset',exact:true}).click();
     await page.waitForFunction(()=>document.querySelector('#ticket').innerText.includes('R24/F2'));
   } else if(slug==='unit-audit') {
     for(const [i,right] of [1,0,0,1].entries()){

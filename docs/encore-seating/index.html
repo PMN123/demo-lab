@@ -3,100 +3,270 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<title>Encore</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Encore · Theatre seating</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='9' fill='%233a111c'/%3E%3Cpath stroke='%23ffd98a' stroke-width='2' fill='none' d='M5 11h34v7a4 4 0 0 0 0 8v7H5v-7a4 4 0 0 0 0-8ZM27 11v22M11 19h10m-10 6h10'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
-main{width:min(1120px,92%);margin:auto;padding-bottom:30px}
-header,.row,footer{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
-header{padding:20px 0;margin-bottom:32px;border-bottom:1px solid var(--edge)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:735;font-size:21px;letter-spacing:-.04em}
-.brand svg{width:36px;height:36px;border-radius:10px;color:var(--button);background:var(--accent)}
-.kicker,footer,.muted,small,.help{color:var(--muted)}
-.kicker{font-size:11px;letter-spacing:.13em;font-weight:700;text-transform:uppercase}
+:root{--paper:#fff3d7;--gilt:#ffd98a;--ink:#30131a;--ruby:#9f182f;--edge:#634344;--muted:#d7bcb3;--sash:#ffb688}
+body{margin:0;background:#1d0c13;color:var(--paper);font:15px/1.47 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(93%,1350px);margin:auto;padding-bottom:28px}
+header,footer,.brand,#reset,.stub,.actions,.legend,.key{display:flex;gap:11px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--edge);height:83px;margin-bottom:30px}
+.brand{font:italic bold 39px/1 Georgia,serif;letter-spacing:-.07em;color:var(--gilt)}
+.brand svg{width:50px;transform:rotate(-10deg)}
+.kicker,.screen{text-transform:uppercase;letter-spacing:.29em;font-size:11px;font-weight:630}
+.kicker{position:absolute;left:50%;transform:translateX(-50%);color:var(--muted)}
+button,input,select{font:inherit;color:inherit;cursor:pointer;accent-color:var(--ruby)}
+button{border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #ffcc61;outline-offset:3px}
+.ticket :focus-visible{outline-color:#8e1833}
+#reset{font-size:15px;gap:7px;min-height:44px}
+#reset svg{width:19px}
+#reset:hover{color:var(--gilt)}
+.grid{display:grid;grid-template-columns:minmax(306px,1fr) minmax(0,2.15fr);gap:23px clamp(31px,4.2vw,75px);align-items:start}
+.question,.ticket,.house{min-width:0}
+.question{grid-column:1;grid-row:1}
 h1,h2,h3,p{margin:0}
-h1{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.05em;line-height:1.08;font-weight:710}
-h2{font-size:21px;letter-spacing:-.03em;line-height:1.25;font-weight:670}
-h3{font-size:16px;letter-spacing:-.01em}
-.lede{font-size:17px;color:var(--muted);max-width:750px;margin:11px 0 28px}
-.card{background:var(--card);border-radius:17px;border:1px solid var(--edge);padding:23px;min-width:0}
-.grid{display:grid;grid-template-columns:minmax(260px, .78fr) minmax(0,1.75fr);gap:20px;align-items:start}
-.stack{display:grid;gap:18px;min-width:0}
-.help,small{display:block;font-size:13px;line-height:1.5}
-button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--edge);background:var(--card);border-radius:9px;min-height:42px;padding:8px 12px}
-input,select,textarea{width:100%;min-width:0;background:var(--field);font-size:16px}
-input[type=range]{padding:0;min-height:20px;accent-color:var(--accent)}
-textarea{resize:vertical;line-height:1.55;min-height:86px}
-:is(button,input,select,textarea):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-button,select,input[type=range]{cursor:pointer}
-button{font-size:14px;font-weight:620}
-button:hover,.choice:hover{border-color:var(--accent)}
-strong{font-weight:670}
-button.action,button[aria-pressed=true]{background:var(--accent);color:var(--button);border-color:var(--accent)}
-button:disabled{opacity:.55;cursor:default}
-label{display:grid;gap:7px;font-size:14px;font-weight:600}
-label input,label textarea,label select{font-weight:420}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.sep{padding-top:16px;border-top:1px solid var(--edge)}
-.stat{font-size:38px;line-height:1.1;font-weight:700;letter-spacing:-.05em}
-.status{padding:13px 16px;border-radius:11px;background:var(--tint);line-height:1.5}
+h1{font:normal clamp(42px,4.28vw,68px)/1.035 Georgia,serif;letter-spacing:-.052em;color:#fff0d9;text-wrap:balance}
+h1 em{display:block;color:var(--sash)}
+.question p{font-size:16px;color:#f1d6c8;margin-top:13px;max-width:34em}
+h2{font:normal 24px/1.1 Georgia,serif;letter-spacing:-.035em}
+h3{font-size:14px;font-weight:650;margin-bottom:10px}
+.help,footer{font-size:13px;line-height:1.47;color:var(--muted)}
+.ticket{grid-column:1;grid-row:2;position:relative;background:var(--paper);color:var(--ink);box-shadow:0 10px 20px #0d000326;border-radius:6px;overflow:hidden}
+.ticket:before{content:"";position:absolute;inset:6px;border:1px solid #af775a70;pointer-events:none}
+.stub{margin:0 22px;border-bottom:1px solid #c48569;padding:22px 0 13px;color:#82112a}
+.stub span{font-size:20px}
+.fields{padding:16px 23px 18px;display:grid;gap:13px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px;min-width:0}
+input,select{width:100%;border-radius:3px;border:1px solid #caab8d;background:#fff8e7;color:var(--ink);height:41px;font-size:16px;font-weight:450;min-width:0;padding:0 10px}
+input{cursor:text}
+.ticket .help{color:#62453f}
+.presets{margin:0;padding:16px 23px 23px;border-top:1.5px dashed #b49273;position:relative}
+.presets:before,.presets:after{content:"";position:absolute;top:-11px;left:-11px;width:22px;height:22px;border-radius:50%;background:#1d0c13}
+.presets:after{left:auto;right:-11px}
+.actions{gap:8px 14px;justify-content:start}
+.actions button{font-size:14px;font-weight:540;line-height:1.65;color:#8d1232;text-decoration:underline 1px #ba6273;text-underline-offset:4px}
+.actions button:hover{color:#24101c}
+.house{grid-column:2;grid-row:1/3;position:relative}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:17px;gap:0;border-bottom:1px solid var(--edge)}
+.mode{font-size:16px;color:#dec0b5;padding:6px 0 14px;display:grid;align-items:center;grid-template-columns:max-content 1fr;grid-template-areas:"label label" "total desc";gap:3px 8px;text-align:left;position:relative}
+.mode b{grid-area:total;font-size:clamp(21px,2.4vw,35px);font-weight:640;letter-spacing:-.06em;line-height:1.14}
+.mode small{grid-area:desc;font-size:13px;color:inherit;white-space:normal;margin-top:4px}
+.mode[aria-pressed=true],.mode:hover{color:var(--gilt)}
+.mode[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:currentColor}
+.mode[aria-pressed=true]:before{content:"✓";position:absolute;right:7px;top:8px;font-size:13px;width:18px;height:18px;border-radius:50%;background:var(--gilt);color:#280c14;display:grid;place-items:center}
+.auditorium{position:relative;isolation:isolate;border:1px solid #7c442e;border-radius:5px;overflow:hidden}
+.proscenium{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.proscenium svg{width:100%;height:100%;display:block}
+.stage{position:relative;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:clamp(11px,1.45vw,22px);padding:clamp(81px,8.5vw,124px) 13.5% clamp(33px,3.25vw,55px);min-height:clamp(335px,32vw,490px);container-type:inline-size}
+.stage .screen{position:absolute;top:8.4%;color:#fff1ca;letter-spacing:.4em;text-shadow:1px 2px 5px #2a0209;background:#480e1a;border-block:1px solid #e7a955;padding:3px 14px 3px 18px}
+.stage[data-many] {padding-top:clamp(118px,10.4vw,148px)}
+.seat:not([data-free]){cursor:pointer}
+.seats{display:flex;justify-content:center;gap:clamp(4px,1.8cqw,14px);position:relative;width:100%;transform:scale(var(--scale));transform-origin:center}
+.seats:before{content:attr(data-id);font-weight:700;font-size:13px;position:absolute;left:0;top:50%;transform:translateY(-50%);width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:#270e17;color:#ffdf9c}
+.seat{width:min(calc((100cqw - 14cqw - 32px) / var(--max,5)),13cqw,86px);aspect-ratio:1.18;position:relative;flex:none}
+.cushion{--color:#68333f;--tone:#efd3c8;position:absolute;inset:0 5% 8%;display:grid;place-items:center;font-size:clamp(10px,3.8cqw,19px);line-height:1;font-weight:730;border-radius:28% 28% 15% 15% / 22% 22% 21% 21%;background:linear-gradient(120deg,#fff2,transparent 63%),linear-gradient(180deg,#fff3 0%,transparent 8%,#2100170c 58%,#22041926 69%,#0004 72%,#ffeed74a 75%,transparent 84%,#340c1626 92%),var(--color);color:var(--tone);box-shadow:inset 0 1px 0 #fff5,0 2px 0 #0005,0 7px 6px #0007;border-bottom:3px solid #1509164a;padding-bottom:9%}
+.cushion:before,.cushion:after{content:"";position:absolute;top:47%;bottom:1%;width:13%;border-radius:38% 38% 30% 30%;background:linear-gradient(#fffff232 0%,#36132a25 54%,#23051965),var(--color);box-shadow:0 2px 2px #2307145e,inset 0 1px #fff5}
+.cushion:before{left:-7%}
+.cushion:after{right:-7%}
+.seat[data-free] .cushion{font-size:clamp(16px,3.7cqw,26px)}
+.seat[data-muted] .cushion{opacity:.36}
+.seat[data-lit] .cushion{outline:2px solid #ffe891;outline-offset:3px;box-shadow:0 0 24px #ffc3668c}
+.legend{justify-content:start;gap:6px 20px;margin:15px 0}
+.key{display:inline-flex;gap:9px;font-size:14px;min-height:38px;border-bottom:1px solid transparent}
+.key[aria-pressed=true],.key:hover{border-bottom-color:#ecb979;color:var(--gilt)}
+.swatch{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#231221;font-weight:720;font-size:13px}
+#delta{font-size:18px;font-weight:510;letter-spacing:-.018em;line-height:1.37;margin:9px 0}
+#results[hidden]{display:block!important;opacity:.32;pointer-events:none;filter:grayscale(1)}
+.notice{z-index:2;position:absolute;top:15%;left:7%;right:7%;background:#ffecc9;color:#761928;border-left:6px solid #db5166;padding:17px 23px;font-size:16px}
+details{margin-top:30px;padding-top:21px;border-top:1px solid var(--edge)}
+summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--gilt)}
+details p{margin:12px 0;max-width:780px}
+footer{margin-top:25px}
 [hidden]{display:none!important}
-footer{margin-top:28px;border-top:1px solid var(--edge);padding-top:17px;font-size:12px}
-.notice{font-size:14px;color:var(--warn);font-weight:600}
-@media(max-width:820px){
- .grid{grid-template-columns:1fr}
- .card{padding:18px}
- header{margin-bottom:24px;padding:14px 0}
- .lede{font-size:16px;margin-bottom:21px}
+@media(max-width:1130px){
+ .mode{display:flex;align-items:start;flex-direction:column}
+ .mode small{font-size:12px;margin:0}
+ .mode[aria-pressed=true]:before{font-size:13px;top:7px}
+ .grid{column-gap:28px}
+ .seats{gap:1.85cqw}
 }
-@media(max-width:460px){.card{padding:14px}.stack{gap:14px}.brand{font-size:19px}header>.kicker{display:none}.stat{font-size:30px}}
-:root{--ink:#291e29;--bg:#f9f6f0;--accent:#9a2843;--button:white;--edge:#e3dcd6;--card:#fffefa;--field:#fbf9f5;--muted:#70626a;--warn:#a31b3c;--tint:#f9ebec}
-h1{font-family:Georgia,serif;font-weight:500}
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.mode{text-align:left;padding:14px;font-size:14px}
-.mode b{display:block;font-size:26px;letter-spacing:-.04em}
-.mode small{font-size:12px;color:inherit}
-.stage{display:grid;gap:15px;padding:19px 10px 26px;background:#2c2231;color:#fffaf5;border-radius:14px}
-.screen{width:76%;justify-self:center;text-align:center;border-top:3px solid #f9d19a;border-radius:50%;color:#f8d59f;letter-spacing:.36em;font-size:10px;padding-top:9px;box-shadow:0 -5px 12px -7px #ffcc9a}
-.seats{display:grid;grid-template-columns:repeat(var(--n),minmax(0,49px));gap:clamp(3px,.8vw,9px);justify-content:center;padding-inline:22px;position:relative}
-.seats::before{content:attr(data-id);position:absolute;left:2px;top:50%;transform:translateY(-50%);color:#dfd2dd;font-size:12px;font-weight:650}
-.seat{background:var(--color,#463a4c);color:var(--tone,#cabfce);border-radius:8px 8px 4px 4px;aspect-ratio:1.2;display:grid;place-items:center;box-shadow:inset 0 -4px #0002;font-weight:700;font-size:clamp(10px,2.5vw,14px)}
-.legend{display:flex;flex-wrap:wrap;gap:10px 18px}
-.key{display:flex;align-items:center;gap:7px;font-size:14px}
-.swatch{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-weight:700;color:#241d2b}
-@media(max-width:490px){.modes{gap:5px}.mode{font-size:12px;padding:9px 6px}.mode b{font-size:19px}.mode small{font-size:11px}.seats{padding-inline:15px}}
+@media(max-width:890px){
+ .grid{grid-template-columns:1fr;row-gap:23px}
+ .house,.ticket,.question{grid-column:1;grid-row:auto}
+ .ticket{width:100%}.fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+ .ticket .help{order:1}
+ .mode{display:grid}
+ .stage{min-height:clamp(295px,52vw,430px);padding-top:15%;padding-bottom:6%}
+ header{height:72px;margin-bottom:22px}
+ h1{font-size:clamp(34px,6vw,53px);text-wrap:initial}h1 em{display:inline}
+ .question p{max-width:none;margin-top:8px}
+}
+@media(max-width:570px){
+ main{width:91%}
+ header{height:66px;margin-bottom:17px}
+ .brand{font-size:32px}.brand svg{width:39px}
+ .grid{row-gap:18px}
+ .kicker{display:none}
+ h1{font-size:clamp(35px,8.4vw,43px);text-wrap:balance}h1 em{display:block}
+ .question p{font-size:15px}
+ .mode{display:flex;gap:3px;font-size:14px}
+ .mode[aria-pressed=true]:before{font-size:14px;top:29px;right:5px}
+ .mode b{font-size:22px}
+ .modes{gap:8px;margin-bottom:13px}
+ .mode small{font-size:11px}
+ .fields{grid-template-columns:1fr}
+ .ticket .help{order:initial}
+ .auditorium{margin-inline:-4.5%;border-inline:0;border-radius:0}
+ .stage{min-height:clamp(235px,60vw,335px);padding-top:17%;padding-bottom:7%;gap:12px}
+ .stage .screen{font-size:10px;padding:2px 9px 2px 12px;top:6%}
+ .stage[data-many]{padding-top:81px}
+ .seats:before{font-size:10px;width:12px;height:14px}
+ .cushion{font-size:clamp(10px,4.3cqw,16px);border-bottom-width:2px}
+ .legend{gap:2px 15px;margin-block:10px}
+ #delta{font-size:16px}
+ .key{font-size:13px;gap:6px}
+ .swatch{width:25px;height:25px;font-size:12px}
+}
+@media(max-width:365px){
+ .mode{font-size:13px}.mode b{font-size:19px}.mode small{font-size:11px}
+ .mode[aria-pressed=true]:before{display:none}
+ .seats{gap:1.45cqw}
+ .cushion{font-size:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .beam{transform-origin:175px 56px;animation:sweep 1.7s ease-out both}
+ .key,.mode,.cushion{transition:color .18s,opacity .24s,border-color .18s}
+ .mode[aria-pressed=true]:after{animation:underline .34s cubic-bezier(.2,.85,.26,1) both}
+ @keyframes underline{from{transform:scaleX(.2)}}
+ @keyframes sweep{from{opacity:.1;transform:rotate(24deg)}to{opacity:1;transform:rotate(0deg)}}
+}
 </style>
 </head>
 <body>
 <main>
-<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><g fill="currentColor"><rect x="9" y="7" width="18" height="15" rx="5"/><rect x="6" y="17" width="4" height="9" rx="2"/><rect x="26" y="17" width="4" height="9" rx="2"/><rect x="10" y="23" width="16" height="4" rx="1"/></g></svg>Encore</div><span class="kicker">Seating planner</span><button id="reset">↺ &nbsp;Reset</button></header>
-<h1>Can everyone sit together?</h1>
-<p class="lede">Compare three ways to fill the same open rows. Each party needs consecutive seats in one block.</p>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 58 38" fill="none" stroke="currentColor" stroke-width="1.7">
+      <path d="M2 3h54v10a6 6 0 0 0 0 12v10H2V25a6 6 0 0 0 0-12Z"/>
+      <path d="M7 8h40M7 30h40M42 3v32" stroke-dasharray="3 2"/>
+      <path fill="currentColor" stroke="none" d="m24 8 2.1 8.7L35 19l-8.9 2.2L24 30l-2.2-8.8L13 19l8.8-2.3z"/>
+    </svg>Encore
+  </div>
+  <span class="kicker">Theatre seating</span>
+  <button id="reset"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10a7.3 7.3 0 1 1 1 5M4 4v6h6"/></svg>Reset</button>
+</header>
 <div class="grid">
-<section class="card stack">
-<h2>Set the room</h2>
-<label>Seats in each block<input id="runs" value="5, 4, 3" maxlength="34" autocomplete="off"></label>
-<label>Party sizes, oldest first<input id="sizes" value="2, 2, 5, 3" maxlength="76" autocomplete="off"></label>
-<p class="help">Separate numbers with commas. Use up to six blocks of 1–8 seats and 24 parties of 1–6 people.</p>
-<label>Required party for optimal seating<select id="required"></select></label>
-<div class="stack sep"><h3>Try a different queue</h3><div class="actions">
-<button id="family">Family of five</button><button id="trade">Priority tradeoff</button><button id="aisle">Across an aisle</button>
-</div></div>
-<p class="help">First fit uses the earliest block. Tightest fit takes the smallest block that works. Optimal fills the most seats, then prefers the earliest waiting party when plans tie.</p>
-</section>
-<section class="card stack"><div class="row"><h2>Seat map</h2><small>Choose a policy to inspect</small></div>
-<p id="error" role="alert" class="notice" hidden></p>
-<div id="results" class="stack">
-<div class="modes" id="modes"></div>
-<div id="map" class="stage"></div>
-<div class="legend" id="legend"></div>
-<p class="status" id="delta" aria-live="polite"></p>
+ <div class="question">
+   <h1>Can everyone <em>sit together?</em></h1>
+   <p>Compare three seating plans. Every party needs consecutive seats in one block.</p>
+ </div>
+ <section class="house" aria-label="Seat map">
+   <p id="error" role="alert" class="notice" hidden></p>
+   <div id="results">
+    <div class="modes" id="modes" role="group" aria-label="Seating policy"></div>
+    <div class="auditorium">
+      <div class="proscenium" aria-hidden="true">
+        <svg viewBox="0 0 1000 520" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <linearGradient id="wood" x2="0" y2="1">
+   <stop stop-color="#4d2027"/><stop offset=".12" stop-color="#a83839"/><stop offset=".15" stop-color="#5d1b26"/><stop offset=".51" stop-color="#170c15"/><stop offset="1" stop-color="#160b12"/>
+  </linearGradient>
+  <linearGradient id="velvet" x2="1" y2=".02">
+   <stop stop-color="#310314"/><stop offset=".12" stop-color="#690c21"/><stop offset=".24" stop-color="#9f142a"/><stop offset=".37" stop-color="#570317"/><stop offset=".43" stop-color="#32020d"/><stop offset=".55" stop-color="#7c1123"/><stop offset=".68" stop-color="#ac1e2c"/><stop offset=".8" stop-color="#7d0619"/><stop offset=".91" stop-color="#410215"/><stop offset="1" stop-color="#290713"/>
+  </linearGradient>
+  <linearGradient id="hem" x2=".2" y2="1">
+   <stop stop-color="#3c0610"/><stop offset=".45" stop-color="#851625"/><stop offset=".65" stop-color="#bd2931"/><stop offset=".92" stop-color="#51071a"/><stop offset="1" stop-color="#300210"/>
+  </linearGradient>
+  <linearGradient id="gilt" x2="0" y2="1">
+   <stop stop-color="#7f421f"/><stop offset=".2" stop-color="#ffce78"/><stop offset=".37" stop-color="#b86b32"/><stop offset=".78" stop-color="#f9c876"/><stop offset="1" stop-color="#975324"/>
+  </linearGradient>
+  <linearGradient id="beam" x2=".28" y2="1">
+   <stop stop-color="#fff4ba" stop-opacity=".39"/><stop offset=".6" stop-color="#ffebbc" stop-opacity=".085"/><stop offset="1" stop-color="#fff4c0" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="hall">
+   <stop stop-color="#a85442" stop-opacity=".79"/><stop offset="1" stop-color="#e18b5f" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="lamp">
+   <stop stop-color="#fffde8"/><stop offset=".14" stop-color="#ffdd86"/><stop offset=".25" stop-color="#ffad59" stop-opacity=".8"/><stop offset="1" stop-color="#f58152" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="bulbs" width="28" height="12" patternUnits="userSpaceOnUse"><circle cx="14" cy="6" r="2.5" fill="#ffd496"/></pattern>
+  <pattern id="folds" width="23" height="90" patternUnits="userSpaceOnUse"><rect width="23" height="90" fill="url(#velvet)"/></pattern>
+  <g id="side">
+   <path fill="url(#velvet)" d="M0 0h207C185 88 148 152 66 206q-10 58 73 252Q35 494 0 470Z"/>
+   <path fill="url(#hem)" d="M117 0h79Q165 147 55 203Q126 116 117 0Z"/>
+   <path fill="url(#velvet)" d="M-6 0h130Q111 142 50 211Q10 237 111 475Q35 520-5 500Z"/>
+   <path fill="url(#hem)" opacity=".57" d="M4 1h57Q28 123 39 201Q-3 110 4 1"/>
+   <path fill="url(#velvet)" d="M32 225Q50 221 61 229Q91 388 142 476L85 489Q57 316 32 225"/>
+   <path fill="url(#velvet)" d="M0 222Q22 230 33 224Q57 389 75 495Q10 520 0 510Z"/>
+   <path stroke="#eb7a45" opacity=".5" d="M128 0Q104 166 47 207M29 231Q54 360 70 496M141 475Q80 341 64 220"/>
+   <path stroke="url(#gilt)" stroke-width="4" d="M196 0Q157 162 66 204Q91 359 146 476"/>
+   <path stroke="#b97c40" stroke-width="1.5" d="M190 0Q162 144 57 202Q88 372 138 469"/>
+   <path fill="url(#gilt)" d="M0 192Q33 211 66 198L72 222Q31 233 0 213Z"/>
+   <path stroke="#ffcd80" stroke-width="2.5" d="M0 214Q27 229 64 220Q76 230 86 260M62 217Q79 222 96 241"/>
+   <path fill="url(#gilt)" d="M81 269Q83 249 91 264L104 301L87 305ZM90 245Q89 233 98 240L113 268L100 274Z"/>
+   <path fill="url(#hem)" d="M8-24H394Q143 92 8 69Z"/>
+   <path fill="url(#hem)" stroke="#ae6e3b" stroke-width="2" d="M0 0V131Q159 138 331 0Z"/>
+   <path fill="url(#hem)" stroke="#6a0a1d" stroke-width="3" d="M0 0V111Q151 113 301 0Z"/>
+   <path fill="url(#hem)" d="M0 0V78Q150 102 273 0Z"/>
+   <path stroke="#f5bd74" stroke-width="3" d="M0 134Q155 142 331 0"/>
+   <path stroke="#95572b" stroke-dasharray="3 4" stroke-width="7" d="M0 138Q155 146 334 0"/>
+   <path fill="url(#hem)" d="M167-8Q282 116 513 0Z"/>
+   <path stroke="#ecae62" stroke-width="3" d="M167-8Q282 116 513 0"/>
+   <path stroke="#935638" stroke-width="2" d="M171-11Q287 100 505 0"/>
+   <g transform="translate(173 60)">
+    <circle r="34" fill="url(#lamp)"/><circle r="3.8" fill="#fff5c6"/>
+   </g>
+  </g>
+  <g id="dust" fill="#facc90">
+   <circle cx="194" cy="162" r="1.4"/><circle cx="227" cy="123" r="1.2"/><circle cx="241" cy="186" r="1.4"/><circle cx="356" cy="210" r=".8"/><circle cx="304" cy="143" r=".85"/><circle cx="285" cy="151" r=".9"/><circle cx="183" cy="119" r=".9"/><circle cx="192" cy="193" r=".7"/><circle cx="324" cy="100" r="1.6"/>
+  </g>
+ </defs>
+ <rect width="1000" height="520" fill="url(#wood)"/>
+ <rect width="1000" height="101" fill="url(#folds)"/>
+ <path d="M135 92Q500 45 865 92L901 116Q500 76 100 116Z" fill="#692429"/>
+ <path d="M130 107Q500 67 870 107" stroke="#ffbf6d" stroke-width="1.5"/>
+ <path d="M130 115Q500 75 870 115" stroke="#6e4131" stroke-width="4"/>
+ <rect x="94" y="96" width="813" height="12" fill="url(#bulbs)"/>
+ <ellipse cx="500" cy="197" rx="466" ry="301" fill="url(#hall)"/>
+ <g class="beam"><path d="M169 53L182 58L812 482 300 509Z" fill="url(#beam)"/><use xlink:href="#dust"/></g>
+ <g transform="translate(1000 0) scale(-1 1)"><g class="beam"><path d="M169 53L182 58L812 482 300 509Z" fill="url(#beam)"/><use xlink:href="#dust"/></g></g>
+ <use xlink:href="#side"/>
+ <use xlink:href="#side" transform="translate(1000 0) scale(-1 1)"/>
+ <path d="M353-16Q500 66 647-16Z" fill="url(#hem)" stroke="#d8914f" stroke-width="3"/>
+</svg>
+
+      </div>
+      <div id="map" class="stage"></div>
+    </div>
+    <div class="lower">
+      <div class="legend" id="legend" role="group" aria-label="Highlight a party"></div>
+      <p id="delta" aria-live="polite"></p>
+      <p class="help">Select a party to find their seats. A dot marks an open seat. Each row is a separate block.</p>
+    </div>
+   </div>
+ </section>
+ <section class="ticket">
+  <div class="stub"><h2>Set the room</h2><span aria-hidden="true">✦</span></div>
+  <div class="fields">
+   <label>Seats in each block<input id="runs" value="5, 4, 3" maxlength="34" autocomplete="off"></label>
+   <label>Party sizes, oldest first<input id="sizes" value="2, 2, 5, 3" maxlength="76" autocomplete="off"></label>
+   <p class="help">Separate numbers with commas. Use up to six blocks of 1–8 seats and 24 parties of 1–6 people.</p>
+   <label>Required party for optimal seating<select id="required"></select></label>
+  </div>
+  <div class="presets">
+   <h3>Try a different queue</h3>
+   <div class="actions"><button id="family">Family of five</button><button id="trade">Priority tradeoff</button><button id="aisle">Across an aisle</button></div>
+  </div>
+ </section>
 </div>
-<p class="help">A dot marks an open seat. Each row is a separate block. The model assumes all assigned parties accept their seats.</p>
-</section>
-</div>
-<footer><span>Runs in your browser · No network or saved inputs</span><span>Built with assistance from OpenAI Codex</span></footer>
+<details>
+ <summary>How the three plans work</summary>
+ <p>First fit uses the earliest block. Tightest fit takes the smallest block that works. Optimal fills the most seats, then prefers the earliest waiting party when plans tie. The simulation assumes that all assigned parties accept their seats.</p>
+</details>
+<footer><span>Fictional queues · No network or saved inputs</span><span>Built with assistance from OpenAI Codex</span></footer>
 </main>
 <script>
 'use strict';
@@ -238,7 +408,7 @@ const node = (tag, text, cls) => {
   if (cls) el.className = cls;
   return el;
 };
-const palette = ['#ffbc85','#9edbce','#f5a6be','#b3c4ff','#f9dc83','#dfbef7'];
+const palette = ['#ffc276','#85dfcb','#fc899d','#b9a9fc','#f9dc83','#90cbff'];
 const names = {fifo:'First fit',best:'Tightest fit',optimal:'Optimal'};
 let mode = 'optimal';
 const total = seats => seats.reduce((sum,seat) => sum + seat.size, 0);
@@ -249,15 +419,97 @@ function parse(id, limit, max) {
   }
   return parts.map(Number);
 }
+// Physical seat positions stay put. Move each party's colour with its reservation.
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+let highlighted = '';
+const places = () => Array.from($('map').querySelectorAll('.seat'));
+function markParty(id) {
+  highlighted = id;
+  for(const seat of places()) {
+    seat.toggleAttribute('data-muted', !!id && seat.dataset.party!==id);
+    seat.toggleAttribute('data-lit', !!id && seat.dataset.party===id);
+  }
+  for(const item of $('legend').children)
+    item.setAttribute('aria-pressed',String(item.dataset.party===id));
+}
+function anchors(){
+  const old = new Map();
+  if (!reduce.matches && !$('results').hidden) {
+    for(const seat of places()) {
+      const box = seat.firstElementChild.getBoundingClientRect();
+      old.set(seat.dataset.slot, [box.x,box.y]);
+    }
+  }
+  return old;
+}
+function showSeats(runs,queue,selected,old) {
+  const stage = $('map'), legend=$('legend');
+  stage.replaceChildren(node('div','STAGE','screen'));
+  stage.style.setProperty('--max',Math.max(1,...runs.map(run=>run.count)));
+  stage.toggleAttribute('data-many',runs.length>4);
+  legend.replaceChildren();
+  const colors=Object.fromEntries(queue.map((p,i)=>[p.id,palette[i%palette.length]]));
+  for (const [k,run] of runs.entries()) {
+    const row=node('div',null,'seats');
+    row.style.setProperty('--scale',1-(runs.length-1-k)*.026);
+    row.dataset.id=run.row;
+    for(let i=1;i<=run.count;i++){
+      const match=selected?.find(p=>p.row===run.row && p.start<=i && i<p.start+p.size);
+      const seat=node('span',null,'seat');
+      const cover=node('span',match?.id || '·','cushion');
+      seat.dataset.party=match?.id || '';
+      seat.dataset.slot=match?match.id+'-'+(i-match.start):'empty-'+run.row+i;
+      seat.title=run.row+i+' · '+(match?.id || 'Open');
+      seat.setAttribute('role','img');seat.setAttribute('aria-label',seat.title);
+      if(match){
+        cover.style.setProperty('--color',colors[match.id]);
+        cover.style.setProperty('--tone','#241322');
+      }else seat.dataset.free='';
+      seat.append(cover);row.append(seat);
+    }
+    stage.append(row);
+  }
+  if(selected)for(const p of queue){
+    const placed=selected.find(x=>x.id===p.id);
+    const key=node('button',null,'key'), tile=node('span',p.id,'swatch');
+    key.type='button';
+    key.dataset.party=p.id;
+    tile.style.background=colors[p.id];
+    const location=placed ? placed.row+placed.start+(p.size>1?'–'+(placed.start+p.size-1):'') : 'Waiting';
+    key.append(tile,node('span',location));
+    key.title='Find '+p.id+' · '+location;
+    key.onclick=()=>markParty(highlighted===p.id?'':p.id);
+    legend.append(key);
+  }
+  markParty(highlighted && selected?.some(p=>p.id===highlighted)?highlighted:'');
+  if(reduce.matches)return;
+  const spots=places().map(seat=>({seat,rect:seat.firstElementChild.getBoundingClientRect()}));
+  for(const [i,{seat,rect}] of spots.entries()){
+    const origin=old.get(seat.dataset.slot);
+    if(origin && Math.abs(origin[0]-rect.x)<1 && Math.abs(origin[1]-rect.y)<1)continue;
+    const from=origin?
+       {transform:'translate('+(origin[0]-rect.x)+'px,'+(origin[1]-rect.y)+'px) scale(.91)',opacity:.9}:
+       {transform:'translateY(-12px) scale(.85)',opacity:0};
+    seat.firstElementChild.animate([from,{transform:'translate(0,0) scale(1)',opacity:seat.hasAttribute('data-muted')?.36:1}],
+      {duration:origin?530:380,delay:Math.min(300,i*(old.size?12:24)),easing:'cubic-bezier(.16,.83,.18,1)',fill:'backwards'});
+  }
+}
+reduce.addEventListener('change',()=>{if(reduce.matches)for(const animation of document.getAnimations())animation.cancel()});
+$('map').addEventListener('click',event=>{
+  const seat=event.target.closest('.seat');
+  if(seat)markParty(seat.dataset.party===highlighted?'':seat.dataset.party);
+});
+
 function update() {
+  const old=anchors();
   let runs, queue;
   try {
     runs=parse('runs',6,8).map((count,i)=>({row:String.fromCharCode(65+i),start:1,count}));
     queue=parse('sizes',24,6).map((size,i)=>({id:'P'+(i+1),size}));
   } catch (error) {
-    $('error').textContent=error.message; $('error').hidden=false; $('results').hidden=true; return;
+    $('error').textContent=error.message; $('error').hidden=false; $('results').hidden=true; $('results').inert=true; return;
   }
-  $('error').hidden=true; $('results').hidden=false;
+  $('error').hidden=true; $('results').hidden=false; $('results').inert=false;
   const required=$('required').value;
   $('required').replaceChildren(new Option('No requirement',''),...queue.map(p=>new Option(p.id+' · '+p.size+' seats',p.id)));
   if (queue.some(p=>p.id===required)) $('required').value=required;
@@ -278,27 +530,8 @@ function update() {
     b.querySelector('small').textContent=plan ? 'seats filled' : must+' cannot fit';
   }
   const selected=options[mode];
-  $('map').replaceChildren(node('div','STAGE','screen')); $('legend').replaceChildren();
-  const colors=Object.fromEntries(queue.map((p,i)=>[p.id,palette[i%palette.length]]));
-  for (const run of runs) {
-    const row=node('div',null,'seats'); row.style.setProperty('--n',run.count); row.dataset.id=run.row;
-    for(let i=1;i<=run.count;i++){
-      const match=selected?.find(p=>p.row===run.row && p.start<=i && i<p.start+p.size);
-      const seat=node('span',match?.id || '·','seat');
-      seat.title=run.row+i+' · '+(match?.id || 'Open');
-      if(match){seat.style.setProperty('--color',colors[match.id]);seat.style.setProperty('--tone','#241d2b')}
-      row.append(seat);
-    }
-    $('map').append(row);
-  }
+  showSeats(runs,queue,selected,old);
   if(!selected){$('delta').textContent=must+' cannot fit in any single block. Choose another party or remove the requirement.';return}
-  for(const p of queue){
-    const placed=selected.find(x=>x.id===p.id);
-    const key=node('div',null,'key'), tile=node('span',p.id,'swatch');
-    tile.style.background=colors[p.id];
-    const location=placed ? placed.row+placed.start+(p.size>1?'–'+(placed.start+p.size-1):'') : 'Waiting';
-    key.append(tile,node('span',location)); $('legend').append(key);
-  }
   const gain=total(pack(runs,queue))-total(selected), waiting=queue.length-selected.length;
   $('delta').textContent=names[mode]+' seats '+selected.length+' of '+queue.length+' parties. '+(gain ? 'Unconstrained optimal seating fills '+gain+' more seat'+(gain===1?'':'s')+'.' : waiting ? 'No plan can fill more seats without splitting a party.' : 'Everyone gets a seat.')+(must && mode!=='optimal'?' Only the optimal policy requires '+must+'.':'');
 }
