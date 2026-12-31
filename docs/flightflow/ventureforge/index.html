@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlightFlow · VentureForge</title>
+<meta name="description" content="The lowest fare could get a student to check-in 20 minutes late. Compare four routes to Flatiron, then add a delay.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f8fe;color:#102440;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1220px;width:92%;margin:0 auto;padding:24px 0 45px}
+header,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;justify-content:space-between}
+header{border-bottom:1px solid #cedef4;padding-bottom:18px}
+strong{font-size:25px;letter-spacing:-1px;display:inline-flex;align-items:center;gap:10px}
+svg{width:32px;height:32px}
+a{color:#104aac;text-underline-offset:.2em;font-weight:600}
+a:hover{text-decoration-thickness:2px}
+nav a:last-child{background:#1359cf;border-radius:8px;color:white;text-decoration:none;padding:10px 15px}
+nav a:last-child:hover{background:#10429b}
+nav{font-size:15px}
+h1{font-size:clamp(33px,4vw,54px);line-height:1.1;letter-spacing:-.045em;margin:33px 0 10px}
+h1 em{font-style:normal;color:#1359cf}
+p{color:#405573;margin:0 0 20px;max-width:76ch}
+.view{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(280px,1fr);gap:20px}
+video{display:block;width:100%;aspect-ratio:16/9;box-shadow:0 4px 15px #0d316315;border-radius:12px;background:#e6eef9}
+section{display:flex;flex-direction:column;background:white;border:1px solid #cedef4;border-radius:12px;min-height:0;min-width:0}
+h2{font-size:17px;margin:14px 18px 11px;letter-spacing:-.02em}
+ol{flex:1 1 0;margin:0;overflow:auto;padding:0 10px 10px;list-style:none;scrollbar-color:#a0bce3 white}
+li{border-top:1px solid #e2ebf7}
+li:has([aria-current]){background:#eff5ff;border-radius:8px}
+button{display:flex;gap:10px;padding:12px 9px 3px;width:100%;font:inherit;font-size:15px;color:#123972;text-align:left;font-weight:650;background:transparent;border:none;cursor:pointer}
+button:hover span{text-decoration:underline}
+time{font:14px/1.5 ui-monospace,monospace;color:#1359cf}
+li p{font-size:14px;padding:0 9px 0 53px;line-height:1.38;margin:0 0 13px}
+:focus-visible{outline:3px solid #e07830;outline-offset:2px}
+footer{font-size:14px;padding:16px 0;color:#405573;border-bottom:1px solid #cedef4}
+.credits{font-size:14px;max-width:96ch;margin:17px 0 0}
+@media(max-width:880px){.view{grid-template-columns:1fr}ol{flex:none;max-height:260px}main{padding-top:16px}h1{margin-top:23px}}
+@media(max-width:470px){nav{font-size:14px;width:100%;gap:10px}li p{padding-left:9px}main{width:91%}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <strong><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#125de2" d="M1 14 35 2 18 34l-4-14Z"/><path fill="#093783" d="m14 20 21-18-17 32Z"/><path fill="#fa8135" d="m1 25 10-4 1 4-10 4Z"/></svg>FlightFlow</strong>
+    <nav aria-label="FlightFlow"><a href="FlightFlow-brief.pdf">One-page brief</a><a href="../">Try the comparison ↗</a></nav>
+  </header>
+  <h1>Can the <em>$98 flight</em> make a 2 p.m. check-in?</h1>
+  <p>A flight to Newark looks like the cheapest way to get to a hackathon. Watch what happens when a student counts the time to leave the terminal and reach Flatiron.</p>
+  <div class="view">
+    <video id="film" controls preload="metadata" playsinline aria-label="FlightFlow demonstration, silent with on-screen captions" poster="preview.jpg">
+      <source src="FlightFlow-VentureForge.mp4" type="video/mp4">
+      <a href="FlightFlow-VentureForge.mp4">Watch the video</a>
+    </video>
+    <section aria-labelledby="chapters">
+      <h2 id="chapters">Jump to a scene</h2>
+      <ol><li><button type="button" aria-controls="film" data-start="0"><time datetime="PT0S">0:00</time><span>Would you book the $98 flight?</span></button><p>A student needs to reach a hackathon in Flatiron by 2 p.m. The lowest fare from Chicago goes to Newark.</p></li>
+<li><button type="button" aria-controls="film" data-start="6"><time datetime="PT6S">0:06</time><span>A missed check-in can cost a spot.</span></button><p>At TAMUhack 2026, missing the check-in deadline meant losing your reserved place.</p></li>
+<li><button type="button" aria-controls="film" data-start="12"><time datetime="PT12S">0:12</time><span>75 minutes to spare?</span></button><p>The flight reaches the gate by 12:45 p.m. in this example. The clock keeps running after landing.</p></li>
+<li><button type="button" aria-controls="film" data-start="18"><time datetime="PT18S">0:18</time><span>Compare the whole trip.</span></button><p>Switch to Door to door. Two of the four routes now fit. Newark drops from first to third.</p></li>
+<li><button type="button" aria-controls="film" data-start="24"><time datetime="PT24S">0:24</time><span>Newark could run 20 minutes over.</span></button><p>Allow up to 30 minutes to exit the terminal and 65 more for the trip into Manhattan.</p></li>
+<li><button type="button" aria-controls="film" data-start="30"><time datetime="PT30S">0:30</time><span>See the calculation.</span></button><p>Add those 95 minutes to 12:45. The latest arrival at the door becomes 2:20 p.m. You can inspect every assumption.</p></li>
+<li><button type="button" aria-controls="film" data-start="36"><time datetime="PT36S">0:36</time><span>JFK leaves 25 minutes.</span></button><p>Both top routes fit. JFK has the lower maximum trip cost at $196, compared with $205 via Midway and LaGuardia.</p></li>
+<li><button type="button" aria-controls="film" data-start="43"><time datetime="PT43S">0:43</time><span>Now add 30 minutes.</span></button><p>Only Midway to LaGuardia still fits. Even the late end of its arrival window leaves 35 minutes.</p></li>
+<li><button type="button" aria-controls="film" data-start="49"><time datetime="PT49S">0:49</time><span>At 70 minutes, none fit.</span></button><p>Every route could miss check-in. FlightFlow clears the recommendation so the student can try an earlier departure.</p></li>
+<li><button type="button" aria-controls="film" data-start="55"><time datetime="PT55S">0:55</time><span>What changed?</span></button><p>FlightFlow already searched flights. The new comparison tests deadlines across 11 fictional routes. It has no live fares or booking.</p></li>
+<li><button type="button" aria-controls="film" data-start="61"><time datetime="PT61S">1:01</time><span>Would organizers pay?</span></button><p>Keep student access free. Test a $49 event page with a shared venue and deadline. Compare real arrivals with estimates, with permission.</p></li>
+<li><button type="button" aria-controls="film" data-start="69"><time datetime="PT69S">1:09</time><span>Try the Chicago trip.</span></button><p>Switch between Airport only and Door to door. Which flight would you choose?</p></li></ol>
+    </section>
+  </div>
+  <footer><span>1 min 16 sec · Silent with captions · Simulated trips</span><a href="FlightFlow-VentureForge.mp4">Open the MP4</a></footer>
+  <p class="credits">Praniil Nagaraj · VentureForge · Everyday Life and Learning. The earlier FlightFlow client supported flight search. The new comparison ranks trips by cost and door arrival, then checks the effect of delays. OpenAI Codex assisted with the implementation, tests, brief and demo. The examples use fictional fares and travel times. <a href="https://github.com/PMN123/flightflow">Source and credits</a></p>
+  <p id="warning" role="status"></p>
+</main>
+<script>
+const video = document.querySelector('video')
+const chapters = [...document.querySelectorAll('ol button')]
+const list = document.querySelector('ol')
+let active
+function highlight() {
+  const button = chapters.filter(b => +b.dataset.start <= video.currentTime).at(-1)
+  if (!button || active === button) return
+  if (active) active.removeAttribute('aria-current')
+  button.setAttribute('aria-current', 'time')
+  active = button
+  if (list.matches(':hover,:focus-within')) return
+  const bounds = list.getBoundingClientRect(), row = button.closest('li').getBoundingClientRect()
+  if (row.top < bounds.top || row.bottom > bounds.bottom) list.scrollTop += row.top - bounds.top
+}
+chapters.forEach(button => button.addEventListener('click', async () => {
+  video.currentTime = +button.dataset.start
+  highlight()
+  try {
+    await video.play()
+    document.querySelector('#warning').textContent = ''
+  } catch {
+    document.querySelector('#warning').textContent = 'Press play in the video or open the MP4 to watch.'
+  }
+}))
+video.addEventListener('timeupdate', highlight)
+highlight()
+</script>
+</body>
+</html>
